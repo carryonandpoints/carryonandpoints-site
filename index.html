@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry-on and Points</title>
+<meta name="description" content="Pick every airline on your trip and see the one bag size that fits them all. Dated airline limits, honest bag guides and points know-how.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel tool, calm and exact, like good airport wayfinding
+   IDEA the metal bag sizer at the gate, plus airport signage
+   PICTURE live sizer: every airline's frame drawn to scale with your bag inside it
+   COLOUR white ground, signage yellow fields, near-black ink, blue fits, red does not
+   TYPE Albert Sans 800 for headings, Albert Sans for text
+   LAYOUT yellow band with title and tool (controls left, sizer right); stacks title, sizer, controls on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#f1f2f4);--mut:light-dark(#555b64,#a6acb6);--line:light-dark(#d9dce1,#2b3038);--panel:light-dark(#f4f5f7,#171a1f);--card:light-dark(#ffffff,#15181d);--sign:#ffcc00;--sink:#121417;--ok:light-dark(#0a5fe0,#6aa6ff);--no:light-dark(#c8102e,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(5vw,16px);background:var(--sign);color:var(--sink);border-bottom:1px solid rgba(0,0,0,.12)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;padding:8px 0;display:inline-block}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<header class="nav">
+  <a class="logo" href="#checker" aria-label="Carry-on and Points home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="8" width="18" height="19" rx="3" fill="#121417"/><rect x="11" y="3" width="8" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.4"/><rect x="10" y="13" width="10" height="2.4" rx="1.2" fill="#ffcc00"/></svg>
+    Carry-on and Points
+  </a>
+  <nav><ul>
+    <li><a href="#checker">Bag checker</a></li>
+    <li><a href="#limits">Airline limits</a></li>
+    <li><a href="#bags">Bags</a></li>
+    <li><a href="#points">Points</a></li>
+    <li><a href="#how">How we check</a></li>
+  </ul></nav>
+</header>
+
+<style>
+.hero{background:var(--sign);color:var(--sink);padding-top:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);max-width:18ch}
+.hero .lede{font-size:18px;max-width:58ch;margin:12px 0 24px}
+.tool{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:stretch}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ctrl label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--panel)}
+.seg button{font:600 15px "Albert Sans",sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:16px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.dims input,.wt input{width:100%;font:500 16px "Albert Sans",sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.dims span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font:600 14px "Albert Sans",sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.grp{font-size:13px;color:var(--mut);margin:8px 0 6px}
+.reset{font:600 14px "Albert Sans",sans-serif;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.out{display:grid;grid-template-rows:auto minmax(260px,1fr) auto;gap:12px}
+.verdict{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.box{font-size:15px;margin-top:4px}
+.box b{white-space:nowrap}
+.fig{position:relative;min-height:280px;background:var(--panel);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%}
+.res .why{font-size:14px;color:var(--mut)}
+.res .tag{font-weight:700;white-space:nowrap}
+.fit .dot{background:var(--ok)}.fit .tag{color:var(--ok)}
+.no .dot{background:var(--no)}.no .tag{color:var(--no)}
+.open .dot{background:var(--mut)}.open .tag{color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+</style>
+<section class="band hero" id="checker">
+  <div class="wrap">
+    <h1>Will your bag fit every flight on your trip?</h1>
+    <p class="lede">Pick each airline you are flying. We find the one size that clears all of them, so a cheap connecting flight never turns into a gate fee.</p>
+    <div class="tool">
+      <div class="card ctrl">
+        <div class="row">
+          <div><span class="lab">Bag type</span>
+            <div class="seg" id="mode"><button type="button" data-v="ci" aria-pressed="true">Overhead carry-on</button><button type="button" data-v="pi" aria-pressed="false">Under-seat bag</button></div>
+          </div>
+          <div><span class="lab">Units</span>
+            <div class="seg" id="unit"><button type="button" data-v="cm" aria-pressed="true">cm</button><button type="button" data-v="in" aria-pressed="false">in</button></div>
+          </div>
+        </div>
+        <span class="lab">Your bag, packed, wheels and handles included</span>
+        <div class="dims">
+          <div><input id="d0" type="number" inputmode="decimal" min="0" step="0.5" aria-label="Height"><span>Height</span></div>
+          <div><input id="d1" type="number" inputmode="decimal" min="0" step="0.5" aria-label="Width"><span>Width</span></div>
+          <div><input id="d2" type="number" inputmode="decimal" min="0" step="0.5" aria-label="Depth"><span>Depth</span></div>
+        </div>
+        <div class="wt" style="margin-bottom:16px"><label for="wt">Packed weight, optional (<span id="wu">kg</span>)</label><input id="wt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Leave blank to skip"></div>
+        <span class="lab">Airlines on your trip</span>
+        <div id="air"></div>
+        <button type="button" class="reset" id="reset">Reset to the example trip</button>
+      </div>
+      <div class="card out" aria-live="polite">
+        <div><div class="verdict" id="verdict"></div><div class="box" id="boxline"></div></div>
+        <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Your bag drawn inside each airline's size frame"></svg></div>
+        <p class="small" style="margin:-4px 0 0"><span style="display:inline-block;width:18px;height:10px;border:2px dashed #e0b000;background:rgba(255,204,0,.22);vertical-align:middle"></span> The size that fits every airline you picked. Thin grey lines are each airline's own frame.</p>
+        <ul class="res" id="res"></ul>
+        <p class="small" style="margin:0">Example trip shown: American to Europe, then a Lufthansa hop and a Ryanair flight. Limits last checked December 2026. Always confirm on the airline's site before you fly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.limits table{width:100%;border-collapse:collapse;font-size:15px}
+.limits th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:10px 8px;white-space:nowrap}
+.limits td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.limits td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.limits .rg td{background:var(--panel);font-weight:700;padding:8px}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-left:4px solid var(--sign);background:var(--panel);border-radius:0 10px 10px 0;margin:18px 0 0;max-width:80ch}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:20px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.limits table{font-size:13px}.limits th,.limits td{padding:7px 5px}}
+</style>
+<section class="band limits" id="limits">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Every limit we use, with the fare rule that catches people</h2>
+      <p class="mut" style="margin:0">Size is only half of it. The cheapest fare on many airlines drops the overhead bag entirely, so the notes column matters as much as the numbers.</p>
+    </div>
+    <div class="scroll"><table id="tbl"><thead><tr><th>Airline</th><th>Overhead carry-on</th><th>Under-seat bag</th><th>Watch for</th></tr></thead><tbody></tbody></table></div>
+    <p class="note"><span><b>Spirit Airlines stopped flying on May 2, 2026.</b> Older bag charts still list it. If a guide you are reading includes Spirit's bag rules as current, its other numbers may be out of date too.</span></p>
+  </div>
+</section>
+
+<style>
+.bags{background:var(--panel)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.cat{background:var(--card);border-radius:14px;padding:18px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
+.cat svg{width:100%;height:110px;display:block}
+.cat p{margin:0;font-size:15px}
+.cat .rule{font-size:14px;font-weight:700;white-space:nowrap}
+</style>
+<section class="band bags" id="bags">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Shop by the rule you need to beat</h2>
+      <p class="mut" style="margin:0">Every bag guide starts from a real airline frame and the bag's full size, wheels and handles included. Guides publish as each one is ready.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<style>
+.pts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.pts ol{margin:0;padding-left:1.2em;display:grid;gap:12px}
+.pts li b{display:block}
+@media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="points">
+  <div class="wrap pts">
+    <div>
+      <h2>Points for people who pack light</h2>
+      <p>A carry-on traveller has a real edge with points: no checked bag means easier same-day changes, quicker connections and more of the cheap award seats on partner airlines. Our points guides are written for that traveller.</p>
+      <p class="small">Card offers change often. Every offer we mention will carry the date we last checked it, and we only link cards we can explain plainly, including the fees.</p>
+    </div>
+    <ol>
+      <li><b>Which cards waive bag fees, and when that beats a cheaper fare</b><span class="mut">The maths of a basic fare plus a bag versus a standard fare.</span></li>
+      <li><b>Booking partner awards with only a carry-on</b><span class="mut">Why light packers can take tighter connections.</span></li>
+      <li><b>Lounge access when you fly budget airlines</b><span class="mut">What works in Europe when your flight has no lounge of its own.</span></li>
+      <li><b>Upgrades and bag rules in premium cabins</b><span class="mut">Business class often allows two bags and higher weights.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.how{background:var(--ink);color:var(--bg)}
+.how .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px;margin-top:22px}
+.how p{margin:6px 0 0;opacity:.85}
+.how h3{color:var(--sign)}
+.mail{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:flex-end}
+.mail input{font:16px "Albert Sans",sans-serif;padding:10px 12px;min-height:46px;border-radius:8px;border:1px solid transparent;width:min(100%,320px)}
+.mail button{font:700 16px "Albert Sans",sans-serif;min-height:46px;padding:0 18px;border:0;border-radius:8px;background:var(--sign);color:var(--sink);cursor:pointer}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How we keep this honest</h2>
+    <div class="g">
+      <div><h3>Dated limits</h3><p>Every airline rule shows when we last checked it. Rules are rechecked every month and whenever an airline announces a change.</p></div>
+      <div><h3>Full size, not marketing size</h3><p>We use a bag's full size with wheels and handles, because that is how the gate sizer judges it, and we flag soft bags that grow when packed.</p></div>
+      <div><h3>No paid placements</h3><p>Brands cannot buy a spot in a guide. If a bag fails a common frame, we say so.</p></div>
+      <div><h3>How we earn</h3><p>Some links pay us a commission if you buy, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. It never changes what we recommend.</p></div>
+    </div>
+    <form class="mail" id="mail" novalidate>
+      <div><label for="em" style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">Get an email when an airline changes its bag rules</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <button type="submit">Notify me</button>
+      <p id="mailmsg" class="small" style="color:inherit;opacity:.85;width:100%;margin:0"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly.</span><span>Preview build, December 2026</span></div></footer>
+
+<script>
+{
+const A=[
+{n:"American",r:"United States",ci:[56,36,23],pi:[45,35,20],w:"Carry-on included even on Basic Economy."},
+{n:"Delta",r:"United States",ci:[56,36,23],pi:null,w:"Under-seat bag has no set size; it must fit under the seat."},
+{n:"United",r:"United States",ci:[56,36,23],pi:[43,25,22],w:"Basic Economy is under-seat bag only on most domestic routes."},
+{n:"Southwest",r:"United States",ci:[61,41,25],pi:[41,34,20],w:"Most generous overhead size of the big US airlines."},
+{n:"JetBlue",r:"United States",ci:[56,36,23],pi:[43,33,20],w:"Carry-on included even on Blue Basic."},
+{n:"Alaska",r:"United States",ci:[56,36,23],pi:null,w:"Under-seat bag has no set size."},
+{n:"Frontier",r:"United States",ci:[61,41,25],ciKg:16,pi:[46,36,20],w:"Overhead bag is paid on most fares; under-seat bags are sized at boarding."},
+{n:"Air Canada",r:"United States",ci:[55,40,23],pi:[43,33,16],w:"Small under-seat allowance at 16 cm deep."},
+{n:"British Airways",r:"Europe",ci:[56,45,25],ciKg:23,pi:[40,30,15],w:"Overhead bag included on standard economy fares."},
+{n:"Air France",r:"Europe",ci:[55,35,25],ciKg:12,pi:[40,30,15],w:"12 kg is for both bags combined."},
+{n:"KLM",r:"Europe",ci:[55,35,25],ciKg:12,pi:[40,30,15],w:"Economy Basic is under-seat bag only."},
+{n:"Lufthansa",r:"Europe",ci:[55,40,23],ciKg:8,pi:[40,30,15],w:"Economy Basic on European routes is under-seat bag only."},
+{n:"Ryanair",r:"Europe",ci:[55,40,20],ciKg:10,pi:[40,30,20],w:"Overhead bag needs Priority; the free bag is sized strictly."},
+{n:"easyJet",r:"Europe",ci:[56,45,25],pi:[45,36,20],piKg:15,w:"Most generous free under-seat bag of the budget airlines."},
+{n:"Wizz Air",r:"Europe",ci:[55,40,23],pi:[40,30,20],w:"Overhead bag needs Wizz Priority."}
+];
+const DEF={mode:"ci",unit:"cm",bag:[55,35,23],kg:"",sel:["American","Lufthansa","Ryanair"]};
+let st=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem("cop-state")||"null");if(s&&Array.isArray(s.bag))st=Object.assign(st,s)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toU=cm=>st.unit=="in"?Math.round(cm/2.54*10)/10:Math.round(cm*10)/10;
+const fromU=v=>st.unit=="in"?v*2.54:v;
+const fmt=d=>d.map(toU).join(" × ")+" "+st.unit;
+const both=d=>d?`${d.join(" × ")} cm<br><span class="mut">${d.map(x=>(x/2.54).toFixed(1)).join(" × ")} in</span>`:'<span class="mut">No set size</span>';
+const sides=["height","width","depth"];
+function save(){try{localStorage.setItem("cop-state",JSON.stringify(st))}catch(e){}}
+function check(a){
+  const lim=a[st.mode],kgLim=st.mode=="ci"?a.ciKg:a.piKg;
+  if(!lim)return{s:"open",t:"No set size",y:"Must fit under the seat in front"};
+  const b=[...st.bag].sort((x,y)=>y-x),l=[...lim].sort((x,y)=>y-x);
+  let worst=0,wi=0;b.forEach((v,i)=>{const o=v-l[i];if(o>worst){worst=o;wi=i}});
+  const kg=parseFloat(st.kg);
+  if(worst>0.05){const amt=st.unit=="in"?(worst/2.54).toFixed(1)+" in":Math.round(worst*10)/10+" cm";return{s:"no",t:"Too big",y:`${amt} over on the ${["longest","middle","shortest"][wi]} side. Limit ${fmt(lim)}`}}
+  if(kgLim&&kg>0&&kg>kgLim){return{s:"no",t:"Too heavy",y:`Limit ${st.unit=="in"?Math.round(kgLim*2.2046)+" lb":kgLim+" kg"}`}}
+  return{s:"fit",t:"Fits",y:`Limit ${fmt(lim)}`+(kgLim?`, ${st.unit=="in"?Math.round(kgLim*2.2046)+" lb":kgLim+" kg"}`:"")};
+}
+function renderAir(){
+  const regs=[...new Set(A.map(a=>a.r))];
+  $("air").innerHTML=regs.map(r=>`<div class="grp">${esc(r)}</div><div class="chips">${A.filter(a=>a.r==r).map(a=>`<button type="button" class="chip" data-a="${esc(a.n)}" aria-pressed="${st.sel.includes(a.n)}">${esc(a.n)}</button>`).join("")}</div>`).join("");
+}
+function renderInputs(){
+  [0,1,2].forEach(i=>{$("d"+i).value=toU(st.bag[i])});
+  $("wu").textContent=st.unit=="in"?"lb":"kg";
+  $("wt").value=st.kg===""?"":(st.unit=="in"?Math.round(parseFloat(st.kg)*2.2046*10)/10:st.kg);
+  document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==st.mode));
+  document.querySelectorAll("#unit button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==st.unit));
+}
+function render(){
+  const sel=A.filter(a=>st.sel.includes(a.n));
+  const rs=sel.map(a=>({a,c:check(a)}));
+  const fails=rs.filter(x=>x.c.s=="no");
+  const sized=sel.filter(a=>a[st.mode]).map(a=>[...a[st.mode]].sort((x,y)=>y-x));
+  const box=sized.length?[0,1,2].map(i=>Math.min(...sized.map(d=>d[i]))):null;
+  const kgs=sel.map(a=>st.mode=="ci"?a.ciKg:a.piKg).filter(Boolean);
+  if(!sel.length){$("verdict").textContent="Pick the airlines on your trip";$("boxline").textContent="";}
+  else if(!fails.length){$("verdict").textContent=sel.length==1?`Your bag fits ${sel[0].n}`:`Your bag fits all ${sel.length} airlines`;}
+  else{$("verdict").textContent=`Fails on ${fails.map(f=>f.a.n).join(" and ")}`;}
+  if(sel.length)$("boxline").innerHTML=box?`The size that clears this whole trip: <b>${esc(fmt(box))}</b>${kgs.length?` and under <b>${st.unit=="in"?Math.round(Math.min(...kgs)*2.2046)+" lb":Math.min(...kgs)+" kg"}</b>`:""}`:"None of these airlines publish a fixed size for this bag.";
+  $("res").innerHTML=rs.map(({a,c})=>`<li class="${c.s}"><span class="dot"></span><span><b>${esc(a.n)}</b> <span class="why">${esc(c.y)}</span></span><span class="tag">${esc(c.t)}</span></li>`).join("");
+  draw(sized,box);
+}
+const sv=$("sv");
+function draw(sized,box){
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+  const cs=getComputedStyle(document.body);
+  const b=[...st.bag].sort((x,y)=>y-x);
+  const views=[{n:"Front",w:1,lab:i=>i},{n:"Side",w:2}];
+  const mh=Math.max(b[0],...sized.map(d=>d[0]),1);
+  const mw=Math.max(b[1],...sized.map(d=>d[1]),1),md=Math.max(b[2],...sized.map(d=>d[2]),1);
+  const pad=22,gap=Math.max(28,W*.08),bot=26;
+  const sc=Math.min((W-pad*2-gap)/(mw+md),(H-pad-bot-14)/mh);
+  const tot=(mw+md)*sc+gap,xs=[(W-tot)/2,(W-tot)/2+mw*sc+gap],y0=H-bot;
+  const badW=box&&(b[0]>box[0]+.05||b[1]>box[1]+.05),badD=box&&b[2]>box[2]+.05;
+  let s=`<line x1="${pad/2}" y1="${y0}" x2="${W-pad/2}" y2="${y0}" stroke="var(--mut)" stroke-width="1.5"/>`;
+  views.forEach((v,k)=>{
+    const x0=xs[k],dw=k?2:1,bwid=b[dw],col=(k?badD:badW)?"var(--no)":"var(--ok)";
+    sized.forEach(d=>{s+=`<rect x="${x0}" y="${y0-d[0]*sc}" width="${d[dw]*sc}" height="${d[0]*sc}" fill="none" stroke="var(--mut)" stroke-width="1.5" opacity=".55"/>`});
+    if(box)s+=`<rect x="${x0}" y="${y0-box[0]*sc}" width="${box[dw]*sc}" height="${box[0]*sc}" fill="#ffcc00" fill-opacity=".22" stroke="#e0b000" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+    const by=y0-b[0]*sc;
+    s+=`<rect x="${x0+3}" y="${by}" width="${bwid*sc}" height="${b[0]*sc}" rx="${k?4:6}" fill="${col}" fill-opacity=".85"/>`;
+    if(!k)s+=`<rect x="${x0+3+bwid*sc*.32}" y="${by-11}" width="${bwid*sc*.36}" height="11" rx="4" fill="none" stroke="${col}" stroke-width="3"/>`;
+    if(bwid*sc>64&&b[0]*sc>40)s+=`<text x="${x0+3+bwid*sc/2}" y="${by+b[0]*sc/2}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-weight="700" font-size="14">${esc(k?toU(b[2]):toU(b[0])+" × "+toU(b[1]))}</text>`;
+    s+=`<text x="${x0+Math.max(bwid,(k?md:mw))*sc/2}" y="${y0+18}" text-anchor="middle" fill="var(--mut)" font-size="13" font-weight="600">${v.n}</text>`;
+  });
+  sv.innerHTML=s;
+}
+const ro=new ResizeObserver(()=>render());ro.observe($("fig"));
+function renderTable(){
+  const regs=[...new Set(A.map(a=>a.r))];
+  document.querySelector("#tbl tbody").innerHTML=regs.map(r=>`<tr class="rg"><td colspan="4">${esc(r)}</td></tr>`+A.filter(a=>a.r==r).map(a=>`<tr><td><b>${esc(a.n)}</b></td><td class="n">${both(a.ci)}${a.ciKg?`<br>${a.ciKg} kg`:""}</td><td class="n">${both(a.pi)}${a.piKg?`<br>${a.piKg} kg`:""}</td><td>${esc(a.w)}</td></tr>`).join("")).join("");
+}
+const CATS=[
+{t:"Under-seat bags for budget airlines",r:"40 × 30 × 20 cm",p:"The free bag on Ryanair and Wizz Air. Bags that stay inside it when packed for three or four days.",d:[40,30,20]},
+{t:"One carry-on for every airline",r:"55 × 35 × 20 cm",p:"The smallest overhead size that clears the strict European frames and the US majors.",d:[55,35,20]},
+{t:"Buy-once premium luggage",r:"Lifetime warranties",p:"For people who want the best and keep it ten years. We cover repairs and warranty claims, not just looks.",d:[56,36,23]},
+{t:"Lighter-footprint bags",r:"Recycled and repairable",p:"Bags made from recycled materials or built to be repaired, judged on how long they last as well as what they are made of.",d:[52,34,20]}
+];
+$("cats").innerHTML=CATS.map((c,i)=>{const h=c.d[0],w=c.d[1],k=90/58;return `<div class="cat"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/><rect x="${100-w*k/2}" y="${104-h*k}" width="${w*k}" height="${h*k}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><rect x="${100-w*k/2+4}" y="${104-h*k+6}" width="${w*k-8}" height="${h*k-6}" rx="5" fill="${i%2?"var(--ink)":"#ffcc00"}"/></svg><h3>${esc(c.t)}</h3><p class="mut">${esc(c.p)}</p><span class="rule">${esc(c.r)}</span></div>`}).join("");
+document.addEventListener("click",e=>{
+  const ch=e.target.closest(".chip");
+  if(ch){const n=ch.dataset.a;st.sel=st.sel.includes(n)?st.sel.filter(x=>x!=n):[...st.sel,n];ch.setAttribute("aria-pressed",st.sel.includes(n));save();render();return}
+  const m=e.target.closest("#mode button");if(m){st.mode=m.dataset.v;renderInputs();save();render();return}
+  const u=e.target.closest("#unit button");if(u){st.unit=u.dataset.v;renderInputs();save();render();return}
+  if(e.target.id=="reset"){st=JSON.parse(JSON.stringify(DEF));renderAir();renderInputs();save();render()}
+});
+[0,1,2].forEach(i=>$("d"+i).addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){st.bag[i]=fromU(v);save();render()}}));
+$("wt").addEventListener("input",e=>{const v=parseFloat(e.target.value);st.kg=v>0?(st.unit=="in"?v/2.2046:v):"";save();render()});
+$("mail").addEventListener("submit",e=>{e.preventDefault();const v=$("em").value.trim();$("mailmsg").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Thanks. This is a preview, so sign-ups connect to the email list when the site launches.":"Please enter a full email address."});
+renderAir();renderInputs();renderTable();render();
+}
+</script>
+</body>
+</html>
