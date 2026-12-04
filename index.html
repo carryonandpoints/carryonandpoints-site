@@ -184,7 +184,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 .use .item h3{font-size:24px}
 .use .kind{font-size:14px;color:var(--mut);margin:2px 0 8px}
 .use .item p{margin:0 0 8px;font-size:16px}
-.use .fits{font-size:15px}
+.use .fits{font-size:15px}.buy{display:inline-block;margin-top:10px;background:#ffcc00;color:#111;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:4px;font-size:15px}.buy:hover{background:#111;color:#ffcc00}
 .use .fits b{color:var(--ok)}
 .use .fits .x{color:var(--no);font-weight:700}
 </style>
@@ -361,12 +361,12 @@ const CATS=[
 ];
 const USE=[
 {t:"Kono Travel Backpack 24L",k:"Under-seat bag, for budget airlines",d:[40,30,20],m:"pi",p:"Bought for Ryanair. Built exactly to the free-bag frame and weighs half a kilo, so it does its one job well."},
-{t:"S-ZONE canvas weekender",k:"Soft duffel",d:[45,30,22],m:"ci",p:"A soft canvas weekender. Fits overhead almost everywhere. As a free under-seat bag it's a little deep, unless packed light."},
-{t:"Solgaard Carry-On Closet Plus",k:"Hard-shell carry-on",d:[57,37,24],m:"ci",p:"The one with shelves that hang in the closet. This is Solgaard's larger size, and on paper it's a centimetre over most airlines' limit. Their smaller size fits nearly everywhere."},
-{t:"Samsonite Freeform Carry-On",k:"Hard-shell carry-on",d:[58.4,38.1,25.4],m:"ci",p:"Sold as \"airline approved.\" Samsonite's own measurements put it 2.4 cm taller than the standard carry-on limit. The exact gap this site exists to show."}
+{t:"S-ZONE canvas weekender",a:"B07GSRJFY4",k:"Soft duffel",d:[45,30,22],m:"ci",p:"A soft canvas weekender. Fits overhead almost everywhere. As a free under-seat bag it's a little deep, unless packed light."},
+{t:"Solgaard Carry-On Closet (22.4 in)",a:"B0HB5SFJD6",k:"Hard-shell carry-on",d:[57,37,24],m:"ci",p:"The one with shelves that hang in the closet. This is Solgaard's full-size version, and on paper it's a centimetre over most airlines' limit. Their smaller size fits nearly everywhere."},
+{t:"Samsonite Freeform Carry-On",a:"B07BKLHKD9",k:"Hard-shell carry-on",d:[58.4,38.1,25.4],m:"ci",p:"Sold as \"airline approved.\" Samsonite's own measurements put it 2.4 cm taller than the standard carry-on limit. The exact gap this site exists to show."}
 ];
 function fitsList(d,m){const ok=[],no=[];A.forEach(a=>{const l=a[m];if(!l)return;const b=[...d].sort((x,y)=>y-x),s=[...l].sort((x,y)=>y-x);(b.every((v,i)=>v<=s[i]+.05)?ok:no).push(a.n)});return{ok,no}}
-$("uselist").innerHTML=USE.map(u=>{const f=fitsList(u.d,u.m);const what=u.m=="pi"?"free under-seat bag":"overhead carry-on";return `<div class="item"><h3>${esc(u.t)}</h3><div class="kind">${esc(u.k)}, ${esc(u.d.join(" × "))} cm</div><p>${esc(u.p)}</p><div class="fits">${f.ok.length?`<b>Fits as ${what}:</b> ${esc(f.ok.join(", "))}`:`<span class="x">Over the ${what} limit at every airline we track</span>`}${f.ok.length&&f.no.length?`<br><span class="x">Too big:</span> ${esc(f.no.join(", "))}`:""}</div></div>`}).join("");
+$("uselist").innerHTML=USE.map(u=>{const f=fitsList(u.d,u.m);const what=u.m=="pi"?"free under-seat bag":"overhead carry-on";return `<div class="item"><h3>${esc(u.t)}</h3><div class="kind">${esc(u.k)}, ${esc(u.d.join(" × "))} cm</div><p>${esc(u.p)}</p><div class="fits">${f.ok.length?`<b>Fits as ${what}:</b> ${esc(f.ok.join(", "))}`:`<span class="x">Over the ${what} limit at every airline we track</span>`}${f.ok.length&&f.no.length?`<br><span class="x">Too big:</span> ${esc(f.no.join(", "))}`:""}</div>${u.a?`<a class="buy" href="https://www.amazon.com/dp/${u.a}?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>`:""}</div>`}).join("");
 $("cats").innerHTML=CATS.map((c,i)=>{const h=c.d[0],w=c.d[1],k=90/58;return `<div class="cat"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/><rect x="${100-w*k/2}" y="${104-h*k}" width="${w*k}" height="${h*k}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><rect x="${100-w*k/2+4}" y="${104-h*k+6}" width="${w*k-8}" height="${h*k-6}" rx="5" fill="${i%2?"var(--ink)":"#ffcc00"}"/></svg><h3>${c.u?`<a href="${c.u}" style="text-decoration:none">${esc(c.t)}</a>`:esc(c.t)}</h3><p class="mut">${esc(c.p)}</p>${c.u?`<a class="rule" href="${c.u}">${esc(c.r)}</a>`:`<span class="rule">${esc(c.r)}</span>`}</div>`}).join("");
 document.addEventListener("click",e=>{
   const ch=e.target.closest(".chip");
