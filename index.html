@@ -7,7 +7,7 @@
 <meta name="description" content="Pick every airline on your trip and see the one bag size that fits them all. Dated airline limits, honest bag guides and points know-how.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday travel tool, calm and exact, like good airport wayfinding
    IDEA the metal bag sizer at the gate, plus airport signage
@@ -20,8 +20,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1;letter-spacing:0;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,50px)}h3{font-size:24px;font-weight:600}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -55,10 +55,10 @@ a{color:inherit}
 
 <style>
 .hero{background:var(--sign);color:var(--sink);padding-top:clamp(20px,3vw,40px)}
-.hero h1{font-size:clamp(34px,4.6vw,52px);max-width:18ch}
+.hero h1{font-size:clamp(44px,6vw,72px);max-width:16ch}
 .hero .lede{font-size:18px;max-width:58ch;margin:12px 0 24px}
 .tool{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:stretch}
-.card{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card{background:var(--card);color:var(--ink);border-radius:4px;padding:20px;border:1px solid rgba(0,0,0,.18)}
 .ctrl label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--panel)}
 .seg button{font:600 15px "Albert Sans",sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
@@ -69,7 +69,8 @@ a{color:inherit}
 .dims span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chip{font:600 14px "Albert Sans",sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip{font:600 14px "Albert Sans",sans-serif;min-height:38px;padding:0 12px 0 22px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;position:relative}
+.chip::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;border:1.5px solid currentColor;opacity:.6}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:hover{border-color:var(--ink)}
 .grp{font-size:13px;color:var(--mut);margin:8px 0 6px}
@@ -78,10 +79,10 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 .verdict{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .box{font-size:15px;margin-top:4px}
 .box b{white-space:nowrap}
-.fig{position:relative;min-height:280px;background:var(--panel);border-radius:10px}
+.fig{position:relative;min-height:280px;background:var(--panel);border-radius:2px;border:5px solid #9ba1a8;box-shadow:inset 0 0 0 1px #c9cdd2}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .res{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:15px}
+.res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px}
 .dot{width:12px;height:12px;border-radius:50%}
 .res .why{font-size:14px;color:var(--mut)}
 .res .tag{font-weight:700;white-space:nowrap}
@@ -94,7 +95,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 <section class="band hero" id="checker">
   <div class="wrap">
     <h1>Will your bag fit every flight on your trip?</h1>
-    <p class="lede">Pick each airline you are flying. We find the one size that clears all of them, so a cheap connecting flight never turns into a gate fee.</p>
+    <p class="lede">Add every airline on your trip. You'll see the one bag size that clears all of them, before you get to the gate.</p>
     <div class="tool">
       <div class="card ctrl">
         <div class="row">
@@ -128,6 +129,26 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 </section>
 
 <style>
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px 56px;align-items:start;border-bottom:1px solid var(--line)}
+.why .body p{margin:0 0 14px;font-size:18px;line-height:1.6;max-width:60ch}
+.why .body p.last{font-weight:700;margin:0}
+.why .gate{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(40px,5vw,64px);line-height:.95;font-weight:700}
+.why .gate span{display:block;color:var(--mut);font-size:.5em;font-weight:600;margin-top:10px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why">
+  <div class="wrap why">
+    <p class="gate">Almost fits is the most expensive size there is.<span>Why this site exists</span></p>
+    <div class="body">
+      <p>You know the moment. The line is moving, someone at the gate points at the metal frame, and your bag goes in, then stops. Almost. Now you're paying more for the bag than you paid for the seat, or unpacking your things in front of a line of strangers.</p>
+      <p>Most of the time it isn't careless packing. It's that the rules change from one airline to the next on the same trip. The big airline that flew you across the ocean was fine with your bag. The budget hop the next morning isn't. And nobody puts those rules side by side for you.</p>
+      <p>That's what we do here. Put in every flight on your trip and see the one bag that clears all of them. Then find a bag that actually stays inside that size once it's packed, not just on the box.</p>
+      <p class="last">Pack once. Walk past the sizer.</p>
+    </div>
+  </div>
+</section>
+
+<style>
 .limits table{width:100%;border-collapse:collapse;font-size:15px}
 .limits th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:10px 8px;white-space:nowrap}
 .limits td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
@@ -151,7 +172,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 .bags{background:var(--panel)}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
-.cat{background:var(--card);border-radius:14px;padding:18px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
+.cat{background:var(--card);border-radius:4px;border:1px solid var(--line);padding:18px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
 .cat svg{width:100%;height:110px;display:block}
 .cat p{margin:0;font-size:15px}
 .cat .rule{font-size:14px;font-weight:700;white-space:nowrap}
