@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carry-on and Points</title>
 <meta name="description" content="Pick every airline on your trip and see the one bag size that fits them all. Dated airline limits, honest bag guides and points know-how.">
+<link rel="canonical" href="https://carryonandpoints.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Will your bag fit every flight on your trip?">
+<meta property="og:description" content="Add every airline on your trip and see the one bag size that clears all of them.">
+<meta property="og:url" content="https://carryonandpoints.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carry-on and Points">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -165,6 +173,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
       <p class="mut" style="margin:0">Size is only half of it. The cheapest fare on many airlines drops the overhead bag entirely, so the notes column matters as much as the numbers.</p>
     </div>
     <div class="scroll"><table id="tbl"><thead><tr><th>Airline</th><th>Overhead carry-on</th><th>Under-seat bag</th><th>Watch for</th></tr></thead><tbody></tbody></table></div>
+    <p class="note"><span><b>Europe's bag rules change in October 2027.</b> A free under-seat bag up to 40 × 30 × 15 cm becomes a legal right on flights from the EU. <a href="/guides/eu-cabin-bag-rules-2027/">What changes and what to buy now</a>.</span></p>
     <p class="note"><span><b>Spirit Airlines stopped flying on May 2, 2026.</b> Older bag charts still list it. If a guide you are reading includes Spirit's bag rules as current, its other numbers may be out of date too.</span></p>
   </div>
 </section>
@@ -225,7 +234,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
       <div><h3>Dated limits</h3><p>Every airline rule shows when we last checked it. Rules are rechecked every month and whenever an airline announces a change.</p></div>
       <div><h3>Full size, not marketing size</h3><p>We use a bag's full size with wheels and handles, because that is how the gate sizer judges it, and we flag soft bags that grow when packed.</p></div>
       <div><h3>No paid placements</h3><p>Brands cannot buy a spot in a guide. If a bag fails a common frame, we say so.</p></div>
-      <div><h3>How we earn</h3><p>Some links pay us a commission if you buy, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. It never changes what we recommend.</p></div>
+      <div><h3>How we earn</h3><p>Some links may pay us a commission if you buy, at no extra cost to you. It never changes what we recommend. <a href="/disclosure/">Read the full disclosure</a>.</p></div>
     </div>
     <form class="mail" id="mail" novalidate>
       <div><label for="em" style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">Get an email when an airline changes its bag rules</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div>
@@ -238,28 +247,15 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{color:inherit}
 </style>
-<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly.</span><span>Preview build, December 2026</span></div></footer>
+<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
 
+<script src="/data/airlines.js"></script>
 <script>
 {
-const A=[
-{n:"American",r:"United States",ci:[56,36,23],pi:[45,35,20],w:"Carry-on included even on Basic Economy."},
-{n:"Delta",r:"United States",ci:[56,36,23],pi:null,w:"Under-seat bag has no set size; it must fit under the seat."},
-{n:"United",r:"United States",ci:[56,36,23],pi:[43,25,22],w:"Basic Economy is under-seat bag only on most domestic routes."},
-{n:"Southwest",r:"United States",ci:[61,41,25],pi:[41,34,20],w:"Most generous overhead size of the big US airlines."},
-{n:"JetBlue",r:"United States",ci:[56,36,23],pi:[43,33,20],w:"Carry-on included even on Blue Basic."},
-{n:"Alaska",r:"United States",ci:[56,36,23],pi:null,w:"Under-seat bag has no set size."},
-{n:"Frontier",r:"United States",ci:[61,41,25],ciKg:16,pi:[46,36,20],w:"Overhead bag is paid on most fares; under-seat bags are sized at boarding."},
-{n:"Air Canada",r:"United States",ci:[55,40,23],pi:[43,33,16],w:"Small under-seat allowance at 16 cm deep."},
-{n:"British Airways",r:"Europe",ci:[56,45,25],ciKg:23,pi:[40,30,15],w:"Overhead bag included on standard economy fares."},
-{n:"Air France",r:"Europe",ci:[55,35,25],ciKg:12,pi:[40,30,15],w:"12 kg is for both bags combined."},
-{n:"KLM",r:"Europe",ci:[55,35,25],ciKg:12,pi:[40,30,15],w:"Economy Basic is under-seat bag only."},
-{n:"Lufthansa",r:"Europe",ci:[55,40,23],ciKg:8,pi:[40,30,15],w:"Economy Basic on European routes is under-seat bag only."},
-{n:"Ryanair",r:"Europe",ci:[55,40,20],ciKg:10,pi:[40,30,20],w:"Overhead bag needs Priority; the free bag is sized strictly."},
-{n:"easyJet",r:"Europe",ci:[56,45,25],pi:[45,36,20],piKg:15,w:"Most generous free under-seat bag of the budget airlines."},
-{n:"Wizz Air",r:"Europe",ci:[55,40,23],pi:[40,30,20],w:"Overhead bag needs Wizz Priority."}
-];
+const A=window.AIRLINES||[];
 const DEF={mode:"ci",unit:"cm",bag:[55,35,23],kg:"",sel:["American","Lufthansa","Ryanair"]};
 let st=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("cop-state")||"null");if(s&&Array.isArray(s.bag))st=Object.assign(st,s)}catch(e){}
@@ -337,12 +333,12 @@ function renderTable(){
   document.querySelector("#tbl tbody").innerHTML=regs.map(r=>`<tr class="rg"><td colspan="4">${esc(r)}</td></tr>`+A.filter(a=>a.r==r).map(a=>`<tr><td><b>${esc(a.n)}</b></td><td class="n">${both(a.ci)}${a.ciKg?`<br>${a.ciKg} kg`:""}</td><td class="n">${both(a.pi)}${a.piKg?`<br>${a.piKg} kg`:""}</td><td>${esc(a.w)}</td></tr>`).join("")).join("");
 }
 const CATS=[
-{t:"Under-seat bags for budget airlines",r:"40 × 30 × 20 cm",p:"The free bag on Ryanair and Wizz Air. Bags that stay inside it when packed for three or four days.",d:[40,30,20]},
+{t:"Under-seat bags for budget airlines",r:"Read the guide",u:"/guides/underseat-bags-40x30x20/",p:"The free bag on Ryanair and Wizz Air is 40 × 30 × 20 cm. Three bags that fit it, and the full-service airlines they don't.",d:[40,30,20]},
 {t:"One carry-on for every airline",r:"55 × 35 × 20 cm",p:"The smallest overhead size that clears the strict European frames and the US majors.",d:[55,35,20]},
 {t:"Buy-once premium luggage",r:"Lifetime warranties",p:"For people who want the best and keep it ten years. We cover repairs and warranty claims, not just looks.",d:[56,36,23]},
 {t:"Lighter-footprint bags",r:"Recycled and repairable",p:"Bags made from recycled materials or built to be repaired, judged on how long they last as well as what they are made of.",d:[52,34,20]}
 ];
-$("cats").innerHTML=CATS.map((c,i)=>{const h=c.d[0],w=c.d[1],k=90/58;return `<div class="cat"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/><rect x="${100-w*k/2}" y="${104-h*k}" width="${w*k}" height="${h*k}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><rect x="${100-w*k/2+4}" y="${104-h*k+6}" width="${w*k-8}" height="${h*k-6}" rx="5" fill="${i%2?"var(--ink)":"#ffcc00"}"/></svg><h3>${esc(c.t)}</h3><p class="mut">${esc(c.p)}</p><span class="rule">${esc(c.r)}</span></div>`}).join("");
+$("cats").innerHTML=CATS.map((c,i)=>{const h=c.d[0],w=c.d[1],k=90/58;return `<div class="cat"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/><rect x="${100-w*k/2}" y="${104-h*k}" width="${w*k}" height="${h*k}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><rect x="${100-w*k/2+4}" y="${104-h*k+6}" width="${w*k-8}" height="${h*k-6}" rx="5" fill="${i%2?"var(--ink)":"#ffcc00"}"/></svg><h3>${c.u?`<a href="${c.u}" style="text-decoration:none">${esc(c.t)}</a>`:esc(c.t)}</h3><p class="mut">${esc(c.p)}</p>${c.u?`<a class="rule" href="${c.u}">${esc(c.r)}</a>`:`<span class="rule">${esc(c.r)}</span>`}</div>`}).join("");
 document.addEventListener("click",e=>{
   const ch=e.target.closest(".chip");
   if(ch){const n=ch.dataset.a;st.sel=st.sel.includes(n)?st.sel.filter(x=>x!=n):[...st.sel,n];ch.setAttribute("aria-pressed",st.sel.includes(n));save();render();return}
