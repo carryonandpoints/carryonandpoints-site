@@ -56,6 +56,7 @@ a{color:inherit}
     <li><a href="#checker">Bag checker</a></li>
     <li><a href="#limits">Airline limits</a></li>
     <li><a href="#bags">Bags</a></li>
+    <li><a href="#use">What I use</a></li>
     <li><a href="#points">Points</a></li>
     <li><a href="#how">How we check</a></li>
   </ul></nav>
@@ -175,6 +176,27 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
     <div class="scroll"><table id="tbl"><thead><tr><th>Airline</th><th>Overhead carry-on</th><th>Under-seat bag</th><th>Watch for</th></tr></thead><tbody></tbody></table></div>
     <p class="note"><span><b>Europe's bag rules change in October 2027.</b> A free under-seat bag up to 40 × 30 × 15 cm becomes a legal right on flights from the EU. <a href="/guides/eu-cabin-bag-rules-2027/">What changes and what to buy now</a>.</span></p>
     <p class="note"><span><b>Spirit Airlines stopped flying on May 2, 2026.</b> Older bag charts still list it. If a guide you are reading includes Spirit's bag rules as current, its other numbers may be out of date too.</span></p>
+  </div>
+</section>
+
+<style>
+.use .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;margin-top:20px}
+.use .item{border-top:2px solid var(--ink);padding:14px 0 18px}
+.use .item h3{font-size:24px}
+.use .kind{font-size:14px;color:var(--mut);margin:2px 0 8px}
+.use .item p{margin:0 0 8px;font-size:16px}
+.use .fits{font-size:15px}
+.use .fits b{color:var(--ok)}
+.use .fits .x{color:var(--no);font-weight:700}
+</style>
+<section class="band use" id="use">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What I actually travel with</h2>
+      <p class="mut" style="margin:0">My own bags, run through the same airline limits as the checker. Some of them surprised me.</p>
+    </div>
+    <div class="list" id="uselist"></div>
+    <p class="small" style="margin-top:6px">Sizes are each maker's published outside measurements, wheels and handles included. Results update when airline limits change.</p>
   </div>
 </section>
 
@@ -338,6 +360,14 @@ const CATS=[
 {t:"Buy-once premium luggage",r:"Lifetime warranties",p:"For people who want the best and keep it ten years. We cover repairs and warranty claims, not just looks.",d:[56,36,23]},
 {t:"Lighter-footprint bags",r:"Recycled and repairable",p:"Bags made from recycled materials or built to be repaired, judged on how long they last as well as what they are made of.",d:[52,34,20]}
 ];
+const USE=[
+{t:"Kono Travel Backpack 24L",k:"Under-seat bag, for budget airlines",d:[40,30,20],m:"pi",p:"Bought for Ryanair. Built exactly to the free-bag frame and weighs half a kilo, so it does its one job well."},
+{t:"S-ZONE canvas weekender",k:"Soft duffel",d:[45,30,22],m:"ci",p:"A soft canvas weekender. Fits overhead almost everywhere. As a free under-seat bag it's a little deep, unless packed light."},
+{t:"Solgaard Carry-On Closet Plus",k:"Hard-shell carry-on",d:[57,37,24],m:"ci",p:"The one with shelves that hang in the closet. This is Solgaard's larger size, and on paper it's a centimetre over most airlines' limit. Their smaller size fits nearly everywhere."},
+{t:"Samsonite Freeform Carry-On",k:"Hard-shell carry-on",d:[58.4,38.1,25.4],m:"ci",p:"Sold as \"airline approved.\" Samsonite's own measurements put it 2.4 cm taller than the standard carry-on limit. The exact gap this site exists to show."}
+];
+function fitsList(d,m){const ok=[],no=[];A.forEach(a=>{const l=a[m];if(!l)return;const b=[...d].sort((x,y)=>y-x),s=[...l].sort((x,y)=>y-x);(b.every((v,i)=>v<=s[i]+.05)?ok:no).push(a.n)});return{ok,no}}
+$("uselist").innerHTML=USE.map(u=>{const f=fitsList(u.d,u.m);const what=u.m=="pi"?"free under-seat bag":"overhead carry-on";return `<div class="item"><h3>${esc(u.t)}</h3><div class="kind">${esc(u.k)}, ${esc(u.d.join(" × "))} cm</div><p>${esc(u.p)}</p><div class="fits">${f.ok.length?`<b>Fits as ${what}:</b> ${esc(f.ok.join(", "))}`:`<span class="x">Over the ${what} limit at every airline we track</span>`}${f.ok.length&&f.no.length?`<br><span class="x">Too big:</span> ${esc(f.no.join(", "))}`:""}</div></div>`}).join("");
 $("cats").innerHTML=CATS.map((c,i)=>{const h=c.d[0],w=c.d[1],k=90/58;return `<div class="cat"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/><rect x="${100-w*k/2}" y="${104-h*k}" width="${w*k}" height="${h*k}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><rect x="${100-w*k/2+4}" y="${104-h*k+6}" width="${w*k-8}" height="${h*k-6}" rx="5" fill="${i%2?"var(--ink)":"#ffcc00"}"/></svg><h3>${c.u?`<a href="${c.u}" style="text-decoration:none">${esc(c.t)}</a>`:esc(c.t)}</h3><p class="mut">${esc(c.p)}</p>${c.u?`<a class="rule" href="${c.u}">${esc(c.r)}</a>`:`<span class="rule">${esc(c.r)}</span>`}</div>`}).join("");
 document.addEventListener("click",e=>{
   const ch=e.target.closest(".chip");
