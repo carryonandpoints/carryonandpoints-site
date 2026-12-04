@@ -49,3 +49,16 @@ a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .buy{display:inline-block;margin-top:10px;background:#ffcc00;color:#111;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:4px;font-size:15px}.buy:hover{background:#111;color:#ffcc00}
+.finder{border:2px solid #121417;border-radius:4px;padding:16px;margin:20px 0}
+.finder .fl{font-weight:700;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1.5px solid #121417;border-radius:999px;background:#fff;color:#121417;cursor:pointer}
+.chip[aria-pressed="true"]{background:#121417;color:#ffcc00}
+.only{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.fb{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.fb .pic svg,.fb .pic img{width:100%;height:auto;display:block}
+.fb .ok{color:#1d6b3a;font-weight:600;font-size:15px;margin:4px 0}
+.fb .part{color:#8a5a00;font-size:15px;margin:4px 0}
+.fb .bad{color:#a12a1f;font-size:15px;margin:4px 0}
+.label.mine{background:#ffcc00;border-color:#121417}
+@media(max-width:560px){.fb{grid-template-columns:1fr}.fb .pic{max-width:180px}}
