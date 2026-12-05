@@ -1,0 +1,489 @@
+"""Builds the guide and info pages for carryonandpoints.com from one shared shell.
+Run: python3 build.py  (writes into /home/claude/carryonandpoints)"""
+import pathlib
+
+SITE = pathlib.Path("/home/claude/carryonandpoints")
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
+LOGO = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="8" width="18" height="19" rx="3" fill="#121417"/><rect x="11" y="3" width="8" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.4"/><rect x="10" y="13" width="10" height="2.4" rx="1.2" fill="#ffcc00"/></svg>'
+
+
+def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
+    url = "https://carryonandpoints.com/" + path
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{h1}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Carry-on and Points">
+{FONTS}
+<link rel="stylesheet" href="/assets/site.css">
+{extra_head}
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/">{LOGO} Carry-on and Points</a>
+  <nav><ul>
+    <li><a href="/#checker">Bag checker</a></li>
+    <li><a href="/airlines/">Airline limits</a></li>
+    <li><a href="/bags/">Bags that fit</a></li>
+    <li><a href="/#points">Points</a></li>
+    <li><a href="/#how">How we check</a></li>
+  </ul></nav>
+</header>
+<section class="head"><div class="in">
+  <h1>{h1}</h1>
+  <p class="dek">{dek}</p>
+  <p class="meta">{meta}</p>
+</div></section>
+<main class="art">
+{body}
+</main>
+<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
+{scripts}
+</body>
+</html>
+"""
+    out = SITE / path / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+    return out
+
+
+# ---------- Guide: under-seat bags 40 x 30 x 20 ----------
+UNDERSEAT = """
+<div class="short">
+<p><b>The short answer.</b> On Ryanair and Wizz Air the free bag is 40 × 30 × 20 cm. Any bag at or under that size works there. The catch is the full-service airlines: British Airways, Air France, KLM and Lufthansa allow only 15 cm of depth for the under-seat bag. If your trip mixes the two, you want a bag that can shrink to 15 cm.</p>
+</div>
+
+<h2>The three bags, compared</h2>
+<p>These are compared on the size each maker publishes, wheels and handles included where they apply. We have not packed and flown with them yet; when we do, this page will say so and add what we found.</p>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>Cabin Max Metz 18–24L Expandable</h3>
+<div class="spec"><span>Size: <b>40 × 30 × 15 cm</b>, expands to <b>40 × 30 × 20 cm</b></span><span>Capacity: <b>18 L / 24 L</b></span><span>Warranty: <b>3 years</b></span></div>
+<p><b>Best for mixed trips.</b> Zipped closed it meets the strict 15 cm depth of BA, Air France, KLM and Lufthansa. Unzip the expander and you get the full Ryanair and Wizz Air size. It's made from recycled plastic bottles, which also puts it in our lighter-footprint category.</p>
+<p><b>Watch for:</b> the 18 L mode is small. Pack the trip at 15 cm first, and expand only on the budget leg.</p>
+<div class="scroll"><table data-bag="40,30,15" data-name="Metz zipped (15 cm)"></table></div>
+<div class="scroll"><table data-bag="40,30,20" data-name="Metz expanded (20 cm)"></table></div>
+<p class="src">Size and warranty from <a href="https://cabinmax.com/products/metz-18-24l-expandable-cabin-backpack-40x30x15-40x30x20-cm">Cabin Max</a>.</p>
+</div>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>CabinZero Classic 28L</h3>
+<div class="spec"><span>Size: <b>39 × 29.5 × 20 cm</b></span><span>Capacity: <b>28 L</b></span><span>Weight: <b>600 g</b></span><span>Warranty: <b>lifetime</b></span></div>
+<p><b>Best for budget airlines.</b> A centimetre under the Ryanair frame on two sides gives a little room for a full bag. Opens flat like a suitcase. Light enough that it barely counts against a weight limit.</p>
+<p><b>Watch for:</b> at 20 cm deep it is too deep for the BA, Air France, KLM and Lufthansa under-seat size, and too wide for United's.</p>
+<p><a class="buy" href="https://www.amazon.com/dp/B0F3DC34G6?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+<div class="scroll"><table data-bag="39,29.5,20" data-name="CabinZero Classic 28L"></table></div>
+<p class="src">Size, weight and warranty from <a href="https://www.cabinzero.com/products/classic-cabin-backpack-28l-meadow-green">CabinZero</a>.</p>
+</div>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>American Tourister Take2Cabin Backpack S/M</h3>
+<div class="spec"><span>Size: <b>40 × 30 × 20 cm</b></span><span>Capacity: <b>26.5 L</b></span><span>Weight: <b>0.6 kg</b></span></div>
+<p><b>Best known brand.</b> Built exactly to the Ryanair and Wizz Air frame, with a sleeve that slides over a suitcase handle and a 15.6 inch laptop pocket. The fabric is made from recycled bottles.</p>
+<p><b>Watch for:</b> it sits right on the limit, so an overstuffed front pocket can push it over. Same full-service airline caveat as the CabinZero.</p>
+<div class="scroll"><table data-bag="40,30,20" data-name="Take2Cabin S/M"></table></div>
+<p class="src">Size, capacity and weight from <a href="https://americantourister.co.uk/take2cabin-backpack-s-m-black/150909-1041.html">American Tourister</a>.</p>
+</div>
+
+<h2>Why bags fail the sizer even when the label says they fit</h2>
+<ul>
+<li><b>Soft bags grow.</b> A backpack listed at 20 cm deep can measure 23 cm stuffed. Pack it, then measure it.</li>
+<li><b>Front pockets count.</b> So do bottles in side pockets and anything clipped on the outside.</li>
+<li><b>Depth is the usual problem.</b> Height and width rarely fail on these bags. Depth does.</li>
+<li><b>The frame is the rule, not the website.</b> Gate staff check the metal sizer. If it goes in without forcing, you're fine.</li>
+</ul>
+
+<h2>Check your own bag</h2>
+<p>Put your bag's packed size and every airline on your trip into the <a href="/#checker">bag checker</a>. It shows the one size that clears them all.</p>
+<a class="cta" href="/#checker">Open the bag checker</a>
+"""
+
+FIT_SCRIPT = """<script src="/data/airlines.js?v=20261204"></script>
+<script>
+{
+const A=window.AIRLINES||[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fit(bag,lim){if(!lim)return["open","No set size"];const b=[...bag].sort((x,y)=>y-x),l=[...lim].sort((x,y)=>y-x);let w=0,wi=0;b.forEach((v,i)=>{const o=v-l[i];if(o>w){w=o;wi=i}});return w>0.05?["nope",`${Math.round(w*10)/10} cm too ${["long","wide","deep"][wi]}`]:["yes","Fits"]}
+document.querySelectorAll("table[data-bag]").forEach(t=>{
+  const bag=t.dataset.bag.split(",").map(Number);
+  t.innerHTML=`<caption style="text-align:left;font-weight:700;padding:0 0 6px">${esc(t.dataset.name)} against each airline's under-seat size</caption><thead><tr><th>Airline</th><th>Under-seat limit</th><th>Result</th></tr></thead><tbody>`+A.map(a=>{const [c,txt]=fit(bag,a.pi);return `<tr><td>${esc(a.n)}</td><td class="n">${a.pi?a.pi.join(" × ")+" cm":"Must fit under the seat"}</td><td class="${c}">${esc(txt)}</td></tr>`}).join("")+"</tbody>";
+});
+}
+</script>"""
+
+page("guides/underseat-bags-40x30x20",
+     "Under-seat bags for Ryanair and Wizz Air",
+     "The free bag on Ryanair and Wizz Air is 40 x 30 x 20 cm. Three bags that fit it, checked against 15 airlines, and the one that also fits BA, Air France, KLM and Lufthansa.",
+     "Under-seat bags that fit Ryanair and Wizz Air for free",
+     "Three bags built for the 40 × 30 × 20 cm free-bag frame, each checked against every airline we track, including the full-service airlines where they don't fit.",
+     "Last checked December 2026",
+     UNDERSEAT, scripts=FIT_SCRIPT)
+
+# ---------- Guide: EU rules 2027 ----------
+EU = """
+<div class="short">
+<p><b>The short answer.</b></p>
+<ul>
+<li>From <b>23 October 2027</b>, every passenger on a flight from an EU airport has the right to one free personal item up to <b>40 × 30 × 15 cm</b>, or one that fits under the seat in front.</li>
+<li>Until then, each airline's own rules still apply.</li>
+<li>If you're buying a bag now, a 40 × 30 × 15 cm bag works on every European airline today and stays safe after the change.</li>
+</ul>
+</div>
+
+<h2>What the new law says</h2>
+<p>The EU has rewritten its air passenger rights law, the first full revision in more than twenty years. It was signed on 16 September 2026, published on 2 October 2026, and entered into force on 22 October 2026. The rules apply from 23 October 2027.</p>
+<p>The parts that matter for your bag:</p>
+<ul>
+<li><b>A free personal item for everyone.</b> Up to 40 × 30 × 15 cm, or one that fits under the seat in front. It applies to flights departing from EU airports, whatever the airline's nationality.</li>
+<li><b>Clearer prices.</b> Airlines and booking sites have to show a fare that includes a cabin bag by default, and state their bag sizes and weights clearly and early.</li>
+<li><b>No charge if they move your bag.</b> If a bag has to go in the hold because the cabin is full, the airline can't charge you for it.</li>
+</ul>
+
+<h2>What about a free overhead bag?</h2>
+<p>This is where the news has been confusing. Early reports in 2025 and mid-2026 said airlines would have to include a larger cabin bag, up to 7 kg and 100 cm in total, in every ticket. Summaries of the final published text describe the larger bag as still depending on your fare and the airline's policy, with the fare that includes it shown by default.</p>
+<p>We read that as: the free under-seat bag is certain, and the free overhead bag is not. We'll update this page as airlines publish their new 2027 policies.</p>
+
+<h2>What it means for the bag you buy now</h2>
+<div class="scroll"><table>
+<thead><tr><th>Bag depth</th><th>Today</th><th>From October 2027</th></tr></thead>
+<tbody>
+<tr><td class="n"><b>40 × 30 × 15 cm</b></td><td>Free under-seat bag on every European airline we track</td><td>Protected by law on flights from the EU</td></tr>
+<tr><td class="n"><b>40 × 30 × 20 cm</b></td><td>Free on Ryanair, Wizz Air and easyJet; too deep for BA, Air France, KLM and Lufthansa</td><td>Above the legal minimum; depends on each airline</td></tr>
+</tbody></table></div>
+<p>A bag that expands from 15 to 20 cm covers both. Our <a href="/guides/underseat-bags-40x30x20/">under-seat bag guide</a> has one.</p>
+
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://traveltomorrow.com/new-eu-aviation-rules-give-air-passengers-right-to-free-carry-on-luggage/">Travel Tomorrow</a>: dates, personal item size, default fare display</li>
+<li><a href="https://www.traveldailynews.com/aviation/air-passenger-rights-eu-2027/">Travel Daily News</a>: applies to flights departing EU airports from 23 October 2027</li>
+<li><a href="https://euroweeklynews.com/2026/08/06/massive-eu-airline-rule-changes-what-will-change-for-bags-seats-and-delays/">Euro Weekly News</a>: clear size statements, no charge when bags are moved to the hold</li>
+<li><a href="https://www.euronews.com/2026/06/15/air-travellers-to-enjoy-free-cabin-luggage-and-keep-delay-compensation-after-decade-long-t">Euronews</a>: earlier reporting on a free larger cabin bag</li>
+</ul>
+<p class="src">This is a plain-language summary, not legal advice. Check your airline's policy for your booking.</p>
+"""
+page("guides/eu-cabin-bag-rules-2027",
+     "EU cabin bag rules 2027",
+     "From 23 October 2027, flights from the EU must allow a free personal item up to 40 x 30 x 15 cm. What changes, what doesn't, and what bag to buy now.",
+     "Europe's new cabin bag rules: what changes in 2027",
+     "A free under-seat bag becomes a legal right on flights from the EU. The free overhead bag is less certain than the headlines said.",
+     "Last checked December 2026",
+     EU)
+
+# ---------- About ----------
+ABOUT = """
+<p>Carry-on and Points is an independent guide for people who travel with one bag and want to fly better for less.</p>
+<p>It started with a simple frustration: the bag that was fine on one airline gets stopped at the gate on the next, often on the same trip. Airline rules are scattered across dozens of websites and change without much notice. This site puts them side by side, checks them every month, and turns them into one answer: the bag size that clears every flight you're taking.</p>
+<h2>What we do</h2>
+<ul>
+<li><b>The bag checker.</b> Add every airline on your trip and see the size that fits all of them.</li>
+<li><b>Dated airline limits.</b> Every limit shows when we last checked it.</li>
+<li><b>Bag guides.</b> Each bag is checked against real airline frames. We label clearly whether a bag was compared on its published size or packed and flown with.</li>
+<li><b>Points guides.</b> Written for travellers who pack light and want the most from their miles and cards.</li>
+</ul>
+<h2>Who is behind it</h2>
+<p>A traveller who loves good gear and has spent a lot of time in airports on both sides of the Atlantic. We keep the focus on the rules and the gear, not on us.</p>
+<h2>How we stay independent</h2>
+<p>No brand can pay for a place in a guide. Some links may earn us a commission, which never changes what we recommend. The full details are on our <a href="/disclosure/">disclosure page</a>.</p>
+<h2>Contact</h2>
+<p>Spotted an airline rule that changed, or a mistake? Email <b>hello@carryonandpoints.com</b>.</p>
+"""
+page("about", "About Carry-on and Points",
+     "An independent guide to airline bag limits, carry-on bags and points, for people who travel with one bag.",
+     "About Carry-on and Points", "One bag, every flight, fewer fees.", "", ABOUT)
+
+# ---------- Disclosure ----------
+DISC = """
+<p>Carry-on and Points is free to use. To keep it that way, some links on this site may be affiliate links. If you buy something after clicking one, we may earn a commission from the retailer, at no extra cost to you.</p>
+<h2>What that means for our recommendations</h2>
+<ul>
+<li>No brand can pay to be included in a guide or to be ranked higher.</li>
+<li>We recommend bags and services because they fit the airline rules and serve the reader, whether or not a link pays us.</li>
+<li>If a bag fails a common airline frame, we say so, including bags we earn from.</li>
+<li>If a brand ever sends us a bag to review, the review will say so.</li>
+</ul>
+<h2>Partners</h2>
+<p>As an Amazon Associate, Carry-on and Points earns from qualifying purchases. We'll list each other affiliate program here as we join it.</p>
+<h2>Credit card offers</h2>
+<p>When we write about credit cards, we include the fees and the date we last checked each offer. We're not financial advisers, and nothing here is financial advice.</p>
+<p>Questions? Email <b>hello@carryonandpoints.com</b>.</p>
+"""
+page("disclosure", "Affiliate disclosure",
+     "How Carry-on and Points earns money and how that does and doesn't affect what we recommend.",
+     "How we earn, and what that doesn't change", "Plain answers about affiliate links on this site.", "Last updated December 2026", DISC)
+
+# ---------- Privacy ----------
+PRIV = """
+<p>We collect as little as we can. Here is everything this site does with your information.</p>
+<h2>The bag checker</h2>
+<p>Your bag size and airline choices are saved only in your own browser, so the checker remembers them next time. They are never sent to us.</p>
+<h2>Email updates</h2>
+<p>If you sign up for email updates, we keep your email address to send you bag-rule changes and guides. Every email has an unsubscribe link, and you can ask us to delete your address at any time.</p>
+<h2>Services we use</h2>
+<ul>
+<li><b>Hosting:</b> the site runs on Cloudflare, which processes basic technical data such as IP addresses to deliver and protect the site.</li>
+<li><b>Fonts:</b> our typefaces load from Google Fonts, which receives your IP address when the page loads.</li>
+<li><b>Affiliate links:</b> if you click a partner link, that retailer may set its own cookies to track the referral. Their privacy policies apply on their sites.</li>
+</ul>
+<p>We don't sell your information, and we don't run advertising trackers.</p>
+<h2>Your rights</h2>
+<p>You can ask what we hold about you, ask us to correct it, or ask us to delete it. Email <b>hello@carryonandpoints.com</b>.</p>
+"""
+page("privacy", "Privacy policy",
+     "What Carry-on and Points collects, why, and how to have it deleted.",
+     "Privacy", "What we collect, which is very little, and why.", "Last updated December 2026", PRIV)
+
+# ---------- Guide: carry-ons that fit 22 x 14 x 9 ----------
+CARRY = """
+<div class="short">
+<p><b>The short answer.</b> American, Delta, United, JetBlue and Alaska all allow a carry-on up to 22 × 14 × 9 inches (56 × 36 × 23 cm), wheels and handles included. "Airline approved" on a label doesn't mean a bag meets that. Check the overall size, not the case size. These three meet it on their makers' own numbers.</p>
+</div>
+
+<h2>Three carry-ons that fit, compared</h2>
+<p>Compared on each maker's published overall size, which includes wheels and handles. We haven't packed and flown with these; when we do, this page will say so.</p>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>Travelpro Maxlite 5 Compact Carry-On Spinner</h3>
+<div class="spec"><span>Size: <b>22 × 14 × 9 in</b> (55.9 × 35.6 × 22.9 cm)</span><span>Weight: <b>5.1 lb</b></span><span>Capacity: <b>38 L</b></span></div>
+<p><b>Best value and lightest.</b> Soft-sided, light enough that it barely counts against a weight limit, and Travelpro says it's tested in the sizers and bins of the major US airlines.</p>
+<p><b>Watch for:</b> it expands by up to 2 inches. Expanded, it's over the limit. Keep the expansion zipped when you fly.</p>
+<p><a class="buy" href="https://www.amazon.com/dp/B0BNQVZGZC?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+<div class="scroll"><table data-bag="55.9,35.6,22.9" data-name="Maxlite 5 Compact"></table></div>
+<p class="src">Size, weight and capacity from <a href="https://travelpro.com/products/maxlite%c2%ae-5-compact-carry-on-spinner-orchid-pink">Travelpro</a>.</p>
+</div>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>Samsonite Omni 2 Global Carry-On Spinner</h3>
+<div class="spec"><span>Size: <b>22 × 14 × 9 in</b> including wheels</span><span>Weight: <b>about 7.5 lb</b></span></div>
+<p><b>Best hard shell under the limit.</b> Polycarbonate shell, four spinner wheels and a built-in USB port.</p>
+<p><b>Watch for:</b> Samsonite sells the Omni 2 in several sizes with similar names. Before you buy, check that the listed overall size is 22 × 14 × 9 inches.</p>
+<p><a class="buy" href="https://www.amazon.com/dp/B08BX8TDB3?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+<div class="scroll"><table data-bag="55.9,35.6,22.9" data-name="Omni 2 Global"></table></div>
+<p class="src">Size and weight from the <a href="https://www.backpacks4less.com/collections/samsonite-winfield-2/products/samsonite-omni-2-global-carry-on-spinner-luggage-compact-size-for-international-travel-airline-approved-features-expandable-polycarbonate-shell-360-wheels-usb-power-hub-silver">product listing</a>; confirm on Samsonite's site before buying.</p>
+</div>
+
+<div class="bag">
+<span class="label">Compared by published size</span>
+<h3>Briggs &amp; Riley Baseline Essential 22" Carry-On</h3>
+<div class="spec"><span>Size: <b>22 × 14 × 9 in</b> (55.9 × 35.6 × 22.9 cm), expands to 11.5 in deep</span><span>Weight: <b>10 lb</b></span><span>Capacity: <b>37–48 L</b></span></div>
+<p><b>The buy-once pick.</b> Ballistic nylon and a compression system that expands for the trip home. The most expensive bag here, and the most heavily built.</p>
+<p><b>Watch for:</b> at 10 lb it's heavy, which matters on airlines with an 8 kg limit. Like the Travelpro, it's only within limits when not expanded.</p>
+<p><a class="buy" href="https://www.amazon.com/dp/B0HFXLD2B1?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+<div class="scroll"><table data-bag="55.9,35.6,22.9" data-name="Baseline Essential 22"></table></div>
+<p class="src">Size, weight and capacity from <a href="https://briggs-riley.com/products/essential-carry-on-spinner">Briggs &amp; Riley</a>.</p>
+</div>
+
+<h2>Popular carry-ons that are over on paper</h2>
+<p>These are good bags that many people fly with without trouble. They're listed because, by their makers' own measurements, they're over the 22 × 14 × 9 limit, so a strict gate can stop them.</p>
+<div class="scroll"><table>
+<thead><tr><th>Bag</th><th>Published size</th><th>Over by</th></tr></thead>
+<tbody>
+<tr><td>Away The Carry-On</td><td class="n">21.7 × 14.4 × 9 in</td><td>0.4 in too wide</td></tr>
+<tr><td>Samsonite Freeform Carry-On</td><td class="n">23 × 15 × 10 in</td><td>1 in on every side</td></tr>
+<tr><td>Solgaard Carry-On Closet (22.4 in)</td><td class="n">22.4 × 14.6 × 9.6 in</td><td>0.4 to 0.6 in on every side</td></tr>
+</tbody></table></div>
+<p class="src">Sizes from <a href="https://awaytravel.com/products/carry-on">Away</a>, <a href="https://shop.samsonite.com/luggage/carry-on-luggage/freeform-carry-on-spinner/782551041.html">Samsonite</a> and <a href="https://solgaardhelpcenter.gorgias.help/en-US/what-are-the-dimensions-and-weights-of-each-piece-of-luggage-115698">Solgaard</a>.</p>
+
+<h2>Flying to Europe too?</h2>
+<p>A 22 × 14 × 9 inch bag fits British Airways, but Air France, KLM and Lufthansa allow 55 cm of height, so a 56 cm bag is just over. Ryanair's paid overhead bag allows only 20 cm of depth. Put your trip into the <a href="/#checker">bag checker</a> to see the one size that clears every airline.</p>
+<a class="cta" href="/#checker">Open the bag checker</a>
+"""
+
+FIT_SCRIPT_CI = FIT_SCRIPT.replace("a.pi", "a.ci").replace("under-seat size", "overhead carry-on size")
+
+page("guides/carry-ons-that-fit-22x14x9",
+     "Carry-ons that fit 22 x 14 x 9",
+     "Many carry-ons sold as airline approved are over the 22 x 14 x 9 inch US limit. Three that truly fit, checked against 15 airlines, and popular bags that don't.",
+     "Carry-ons that really fit the 22 × 14 × 9 inch limit",
+     "\"Airline approved\" on the label isn't a size. Three bags that meet the US carry-on limit on their makers' own numbers, and popular ones that miss it.",
+     "Last checked December 2026",
+     CARRY, scripts=FIT_SCRIPT_CI)
+
+# ---------- Shared data: airlines and bags ----------
+import json, math
+AIRLINES = [
+ dict(n="American",s="american-airlines",full="American Airlines",r="United States",ci=[56,36,23],pi=[45,35,20],w="Carry-on included even on Basic Economy.",
+  u="https://www.aa.com/i18n/travel-info/baggage/carry-on-baggage.jsp",
+  f=["Every fare, Basic Economy included, comes with one carry-on and one personal item.","American publishes no weight limit for either bag.","On regional American Eagle flights, a bag bigger than the personal item size is tagged and checked at the plane door."]),
+ dict(n="Delta",s="delta",full="Delta Air Lines",r="United States",ci=[56,36,23],pi=None,w="Under-seat bag has no set size; it must fit under the seat.",
+  u="https://www.delta.com/us/en/baggage/carry-on-baggage",
+  f=["Every fare, Basic Economy included, comes with one carry-on and one personal item.","The personal item has no set size. It only has to fit under the seat in front of you.","Delta sets no weight limit on most routes. On small Delta Connection planes with 50 seats or fewer, only the personal item stays with you and the carry-on is checked at the plane for free."]),
+ dict(n="United",s="united-airlines",full="United Airlines",r="United States",ci=[56,36,23],pi=[43,25,22],w="Basic Economy is under-seat bag only on most domestic routes.",
+  u="https://www.united.com/carryonbaggage",
+  f=["Standard fares include one carry-on and one personal item.","Basic Economy on many routes is personal item only, and United's personal item size is one of the smallest in the US at 17 × 10 × 9 inches.","United publishes no weight limit for cabin bags."]),
+ dict(n="Southwest",s="southwest",full="Southwest Airlines",r="United States",ci=[61,41,25],pi=[41,34,20],w="Most generous overhead size of the big US airlines.",
+  u="https://support.southwest.com/helpcenter/article/carryon-baggage-policy",
+  f=["Every fare includes one carry-on and one personal item.","At 24 × 16 × 10 inches, Southwest's overhead size is the largest of the big US airlines, so nearly any carry-on fits.","Southwest publishes no weight limit for cabin bags."]),
+ dict(n="JetBlue",s="jetblue",full="JetBlue",r="United States",ci=[56,36,23],pi=[43,33,20],w="Carry-on included even on Blue Basic.",
+  u="https://www.jetblue.com/help/carry-on-bags",
+  f=["Every fare, Blue Basic included, comes with one carry-on and one personal item.","JetBlue publishes no weight limit, but you must be able to lift your bag into the bin yourself."]),
+ dict(n="Alaska",s="alaska-airlines",full="Alaska Airlines",r="United States",ci=[56,36,23],pi=None,w="Under-seat bag has no set size.",
+  u="https://www.alaskaair.com/content/travel-info/baggage/baggage-carryon",
+  f=["Every fare includes one carry-on and one personal item.","The personal item has no set size. It only has to fit under the seat in front of you.","Alaska publishes no weight limit for cabin bags."]),
+ dict(n="Frontier",s="frontier",full="Frontier Airlines",r="United States",ci=[61,41,25],ciKg=16,pi=[46,36,20],w="Overhead bag is paid on most fares; under-seat bags are sized at boarding.",
+  u="https://www.flyfrontier.com/travel/travel-info/bag-options/",
+  f=["The basic fare includes only the personal item. The overhead carry-on is paid, and it costs less when you add it at booking than at the airport.","The paid carry-on can be up to 24 × 16 × 10 inches and must weigh under 35 lb (16 kg).","Frontier checks personal items at the gate, so the 18 × 14 × 8 inch limit is the one to respect."]),
+ dict(n="Air Canada",s="air-canada",full="Air Canada",r="Canada",ci=[55,40,23],pi=[43,33,16],w="Economy Basic is personal item only on North American routes.",
+  u="https://www.aircanada.com/ca/en/aco/home/plan/baggage/carry-on.html",
+  f=["Economy Basic tickets bought since January 3, 2025 include only the personal item on flights within Canada and to or from the US, Mexico, Central America and the Caribbean.","At 16 cm deep, Air Canada's personal item is one of the thinnest anywhere, so most under-seat backpacks are too deep.","There is no weight limit, and Air Canada uses automated bag sizers at many airports."]),
+ dict(n="British Airways",s="british-airways",full="British Airways",r="Europe",ci=[56,45,25],ciKg=23,pi=[40,30,15],piKg=23,w="Overhead bag included on every fare, even Economy Basic.",
+  u="https://www.britishairways.com/en-ca/information/baggage-essentials",
+  f=["Every ticket, Economy Basic included, comes with a cabin bag and a handbag.","Each bag can weigh up to 23 kg, as long as you can lift it into the locker yourself. That is the most generous weight rule in Europe."]),
+ dict(n="Air France",s="air-france",full="Air France",r="Europe",ci=[55,35,25],ciKg=12,pi=[40,30,15],w="12 kg is for both bags combined; Basic fares are small bag only.",
+  u="https://wwws.airfrance.co.uk/information/bagages/bagage-cabine-soute",
+  f=["In Economy, the cabin bag and the small bag together can weigh no more than 12 kg.","Some Economy fares include no cabin bag, only the small bag. You can buy the cabin bag as an extra.","At 35 cm wide, Air France's cabin bag limit is narrower than most European airlines' 40 cm."]),
+ dict(n="KLM",s="klm",full="KLM",r="Europe",ci=[55,35,25],ciKg=12,pi=[40,30,15],w="Economy Basic is under-seat bag only.",
+  u="https://www.klm.com/information/baggage/hand-baggage-allowance",
+  f=["Economy Light, Standard and Flex include a cabin bag and a small bag, up to 12 kg combined.","Economy Basic includes only the small bag.","Like Air France, KLM's cabin bag limit is 35 cm wide, narrower than most."]),
+ dict(n="Lufthansa",s="lufthansa",full="Lufthansa",r="Europe",ci=[55,40,23],ciKg=8,pi=[40,30,15],w="Economy Basic on European routes is under-seat bag only.",
+  u="https://www.lufthansa.com/gb/en/carry-on-baggage",
+  f=["Economy Basic on short and medium-haul flights includes only the personal item.","Other Economy fares add one carry-on of up to 8 kg, one of the lowest weight limits on a full-service airline."]),
+ dict(n="Ryanair",s="ryanair",full="Ryanair",r="Europe",ci=[55,40,20],ciKg=10,pi=[40,30,20],w="Overhead bag needs Priority; the free bag is sized strictly.",
+  u="https://help.ryanair.com/hc/en-gb/articles/12888036565521",
+  f=["Every fare includes one small personal bag of up to 40 × 30 × 20 cm, which must fit under the seat.","The overhead bag of up to 55 × 40 × 20 cm and 10 kg comes only with Priority & 2 Cabin Bags.","Bags that don't fit Ryanair's sizer are refused at the gate or moved to the hold for a fee."]),
+ dict(n="easyJet",s="easyjet",full="easyJet",r="Europe",ci=[56,45,25],ciKg=15,pi=[45,36,20],piKg=15,w="Most generous free under-seat bag of the budget airlines.",
+  u="https://www.easyjet.com/en/help/baggage/cabin-bags",
+  f=["Every fare includes one under-seat bag of up to 45 × 36 × 20 cm and 15 kg, the most generous free bag of the budget airlines.","The large cabin bag of up to 56 × 45 × 25 cm is paid, or included with Up Front and Extra Legroom seats and easyJet Plus."]),
+ dict(n="Wizz Air",s="wizz-air",full="Wizz Air",r="Europe",ci=[55,40,23],ciKg=10,pi=[40,30,20],piKg=10,w="Overhead bag needs Wizz Priority.",
+  u="https://wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/cabin-baggage",
+  f=["Every fare includes one under-seat bag of up to 40 × 30 × 20 cm and 10 kg.","The overhead trolley bag of up to 55 × 40 × 23 cm and 10 kg comes only with Wizz Priority or a bundle that includes it."]),
+]
+BAGS = [
+ dict(n="CabinZero Classic 28L",u=1,k="Under-seat backpack",d=[39,29.5,20],w="0.6 kg",a="B0F3DC34G6",p="Opens flat like a suitcase and sits a centimetre inside the Ryanair frame, so a full bag still fits."),
+ dict(n="S-ZONE canvas weekender",u=1,k="Soft weekender",d=[45,30,22],a="B07GSRJFY4",me=1,p="A soft canvas bag that squeezes into overhead bins almost everywhere. Packed light, it can pass as an under-seat bag on some airlines."),
+ dict(n="Solgaard Carry-On Closet Lite",k="Hard-shell carry-on",d=[52.8,34,22.9],a="B0DZCL7C4N",p="The smaller Solgaard, with the same hanging shelves inside. Its listed size is under the overhead limit at most airlines we track. Ryanair's 20 cm depth limit is the exception."),
+ dict(n="Travelpro Maxlite 5 Compact Carry-On",k="Softside carry-on",d=[55.9,35.6,22.9],a="B0BNQVZGZC",p="Travelpro's lightest carry-on, listed at 22 × 14 × 9 inches with wheels and handles. On Amazon it is the 20-inch size. Like most expandable bags, it only stays within limits when not expanded."),
+ dict(n="Samsonite Omni 2 Carry-On",k="Hard-shell carry-on",d=[55.9,35.6,22.9],w="about 3.4 kg",a="B08BX8TDB3",p="Polycarbonate shell, four spinner wheels and a listed size of 22 × 14 × 9 inches. Samsonite sells several Omni 2 sizes, so check the size on the listing."),
+ dict(n="Briggs & Riley Baseline Essential 22",k="Softside carry-on",d=[55.9,35.6,22.9],w="4.5 kg",a="B0HFXLD2B1",p="Ballistic nylon and a compression system for the trip home. Heavy, which matters on airlines with an 8 kg limit, and only within limits when not expanded."),
+ dict(n="Solgaard Carry-On Closet (22.4 in)",k="Hard-shell carry-on",d=[57,37,24],a="B0HB5SFJD6",me=1,p="The full-size Solgaard with shelves that hang in the closet. On paper it is about a centimetre over most overhead limits."),
+ dict(n="Samsonite Freeform Carry-On",k="Hard-shell carry-on",d=[58.4,38.1,25.4],a="B07BKLHKD9",me=1,p="Sold as airline approved, yet Samsonite's own size is 2.4 cm taller than the common limit. The exact gap this site exists to show."),
+]
+TAG = "carryonpoints-20"
+DATA_V = "20261204"
+def js_airlines():
+    keys=["n","s","r","ci","ciKg","pi","piKg","w"]
+    rows=[json.dumps({k:a[k] for k in keys if k in a and a[k] is not None} | ({"pi":None} if a["pi"] is None else {}),ensure_ascii=False) for a in AIRLINES]
+    return "/* Airline bag limits in cm (height, width, depth). Last checked: December 2026. Generated by build.py; edit there. */\nwindow.AIRLINES_CHECKED=\"December 2026\";\nwindow.AIRLINES=[\n"+",\n".join(rows)+"\n];\n"
+(SITE/"data"/"airlines.js").write_text(js_airlines())
+def over(bag,lim):
+    b=sorted(bag,reverse=True); l=sorted(lim,reverse=True); w=0; wi=0
+    for i in range(3):
+        o=b[i]-l[i]
+        if o>w: w=o; wi=i
+    return f"{round(w,1):g} cm too {['long','wide','deep'][wi]}" if w>0.05 else ""
+inch=lambda d:" × ".join(f"{x/2.54:.1f}".rstrip("0").rstrip(".") for x in d)
+cm=lambda d:" × ".join(f"{x:g}" for x in d)
+def buy(a): return f'<a class="buy" href="https://www.amazon.com/dp/{a}?tag={TAG}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>'
+
+# ---------- Airline pages ----------
+for A_ in AIRLINES:
+    nm=A_["full"]
+    ci,pi=A_["ci"],A_["pi"]
+    rows=f'<tr><td>Overhead carry-on</td><td class="n">{cm(ci)} cm<br><span class="mut">{inch(ci)} in</span></td><td>{str(A_["ciKg"])+" kg" if A_.get("ciKg") else "No published limit"}</td></tr>'
+    rows+=f'<tr><td>Under-seat bag</td><td class="n">'+(f'{cm(pi)} cm<br><span class="mut">{inch(pi)} in</span>' if pi else "No set size; must fit under the seat")+f'</td><td>{str(A_["piKg"])+" kg" if A_.get("piKg") else ("Counts toward the "+str(A_["ciKg"])+" kg" if A_["n"] in ("Air France","KLM") else "No published limit")}</td></tr>'
+    fits_ci=[b for b in BAGS if not over(b["d"],ci)]
+    fits_pi=[b for b in BAGS if b.get("u") and pi and not over(b["d"],pi)]
+    miss=[(b,over(b["d"],ci)) for b in BAGS if over(b["d"],ci) and not b.get("u")]
+    def card(b,label):
+        me=' <span class="label mine">I travel with this</span>' if b.get("me") else ""
+        return f'<li><b>{b["n"]}</b>{me}<br><span class="mut">{b["k"]}, {cm(b["d"])} cm. {label}</span><br>{buy(b["a"])}</li>'
+    body=f'<p>Here is what {nm} allows in the cabin, measured the way the airline measures it: the full bag, wheels and handles included. Every figure comes from {nm}\'s own baggage page, linked at the bottom.</p>'
+    body+=f'<div class="scroll"><table><thead><tr><th>Bag</th><th>Maximum size</th><th>Weight</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    body+='<h2>The fare rules that catch people</h2><ul>'+"".join(f"<li>{x}</li>" for x in A_["f"])+'</ul>'
+    if A_["r"]=="Europe":
+        body+='<p class="note"><span>The EU is changing cabin bag rules from October 2027. <a href="/guides/eu-cabin-bag-rules-2027/">What changes and what to buy now</a>.</span></p>'
+    body+=f'<h2>Bags that fit {nm}</h2>'
+    if fits_ci:
+        body+=f'<h3>As your overhead carry-on</h3><ul class="fitlist">'+"".join(card(b,"Within the overhead limit.") for b in fits_ci)+'</ul>'
+    if fits_pi:
+        body+=f'<h3>As your under-seat bag</h3><ul class="fitlist">'+"".join(card(b,"Within the under-seat limit.") for b in fits_pi)+'</ul>'
+    if miss:
+        body+=f'<h3>Popular carry-ons that are too big for {nm}</h3><ul>'+"".join(f'<li>{b["n"]}: {m}</li>' for b,m in miss)+'</ul>'
+    body+=f'<p>Flying more than one airline on this trip? The <a href="/#checker">bag checker</a> tests your own bag against every airline at once, and the <a href="/bags/">bag finder</a> shows which bags fit all of them.</p>'
+    body+=f'<p class="src">Limits from <a href="{A_["u"]}" rel="nofollow noopener">{nm}\'s baggage page</a>, last checked December 2026. Airlines change these rules, so confirm with {nm} before you fly. Links to Amazon may earn us a commission. <a href="/disclosure/">How we earn</a>.</p>'
+    title=f"{nm} carry-on size and personal item limits"
+    desc=f"{nm} carry-on size: {cm(ci)} cm ({inch(ci)} in). Under-seat bag: "+(f"{cm(pi)} cm ({inch(pi)} in)" if pi else "no set size")+". Fare rules, weight limits and bags that fit, checked December 2026."
+    page(f"airlines/{A_['s']}", title, desc, f"{nm} carry-on and personal item size", f"Overhead bag up to {cm(ci)} cm ({inch(ci)} in). "+(f"Under-seat bag up to {cm(pi)} cm ({inch(pi)} in)." if pi else "The under-seat bag has no set size."), "Last checked December 2026", body)
+
+# ---------- Airlines index ----------
+idx='<p>Pick your airline for its exact cabin bag sizes, the fare rules that catch people, and the bags that fit.</p>'
+for reg in ["United States","Canada","Europe"]:
+    idx+=f'<h2>{reg}</h2><ul class="alist">'+"".join(f'<li><a href="/airlines/{a["s"]}">{a["full"]}</a> <span class="mut">overhead {cm(a["ci"])} cm</span></li>' for a in AIRLINES if a["r"]==reg)+'</ul>'
+idx+='<p class="src">All limits last checked December 2026 against each airline\'s own baggage page.</p>'
+page("airlines","Carry-on size limits by airline","Carry-on and personal item size limits for 15 US, Canadian and European airlines, with fare rules and bags that fit. Checked December 2026.","Carry-on size limits by airline","Exact cabin bag sizes for 15 airlines, checked against each airline's own baggage page.","Last checked December 2026",idx)
+
+import shutil
+for A_ in AIRLINES:
+    d=SITE/"airlines"/A_["s"]
+    (d/"index.html").replace(SITE/"airlines"/(A_["s"]+".html")); shutil.rmtree(d)
+
+# ---------- Bag finder ----------
+BAGS_BODY = """
+<p>Pick every airline on your trip. Each bag below is checked against all of them, as a free under-seat bag and as an overhead carry-on, using the bag's full published size with wheels and handles. Bags that fit your whole trip come first.</p>
+<div class="finder">
+  <p class="fl">Your airlines</p>
+  <div class="chips" id="fchips"></div>
+  <label class="only"><input type="checkbox" id="fonly"> Only show bags that fit every airline I picked</label>
+</div>
+<div id="flist"></div>
+<p class="src">Sizes come from each brand's or retailer's listing and were last checked December 2026. Makers change bags without notice, so confirm the listed size before you buy. Links to Amazon may earn us a commission at no cost to you. <a href="/disclosure/">How we earn</a>.</p>
+"""
+BAGS_SCRIPT = """<script src="/data/airlines.js?v=20261204"></script>
+<script>
+{
+const A=window.AIRLINES||[];
+const T="carryonpoints-20";
+const B="""+json.dumps(BAGS,ensure_ascii=False)+""";
+const DEF={mode:"ci",unit:"cm",bag:[55,35,23],kg:"",sel:["American","Lufthansa","Ryanair"]};
+let st=DEF;try{const s=JSON.parse(localStorage.getItem("cop-state")||"null");if(s&&Array.isArray(s.sel))st=Object.assign({},DEF,s)}catch(e){}
+let only=false;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem("cop-state",JSON.stringify(st))}catch(e){}};
+function over(bag,lim){const b=[...bag].sort((x,y)=>y-x),l=[...lim].sort((x,y)=>y-x);let w=0,wi=0;b.forEach((v,i)=>{const o=v-l[i];if(o>w){w=o;wi=i}});return w>0.05?`${Math.round(w*10)/10} cm too ${["long","wide","deep"][wi]}`:""}
+function check(d,m){const ok=[],no=[];A.filter(a=>st.sel.includes(a.n)).forEach(a=>{const l=a[m];if(!l){ok.push(a.n);return}const o=over(d,l);o?no.push(a.n+" ("+o+")"):ok.push(a.n)});return{ok,no}}
+function strict(m){const ls=A.filter(a=>st.sel.includes(a.n)&&a[m]).map(a=>[...a[m]].sort((x,y)=>y-x));if(!ls.length)return null;return[0,1,2].map(i=>Math.min(...ls.map(l=>l[i])))}
+function pic(d,lim){const k=1.6,b=[...d].sort((x,y)=>y-x),H=b[0]*k,W=b[1]*k;let L="";if(lim){L=`<rect x="${70-lim[1]*k/2}" y="${108-lim[0]*k}" width="${lim[1]*k}" height="${lim[0]*k}" fill="none" stroke="#121417" stroke-dasharray="5 4" stroke-width="1.5"/>`}
+return `<svg viewBox="0 0 140 112" role="img" aria-label="Bag outline drawn to scale against the strictest overhead size on your trip"><line x1="4" y1="108" x2="136" y2="108" stroke="#d8d2c4" stroke-width="2"/><rect x="${70-W/2}" y="${108-H}" width="${W}" height="${H}" rx="6" fill="#ffcc00" stroke="#121417" stroke-width="1.5"/>${L}</svg>`}
+function line(r,label){if(!st.sel.length)return"";if(!r.no.length)return `<div class="ok">✓ ${label}: fits all ${r.ok.length}</div>`;return `<div class="${r.ok.length?"part":"bad"}">${r.ok.length?"Partly":"✗"} ${label}: too big for ${esc(r.no.join(", "))}</div>`}
+function render(){
+$("fchips").innerHTML=A.map(a=>`<button class="chip" data-a="${esc(a.n)}" aria-pressed="${st.sel.includes(a.n)}">${esc(a.n)}</button>`).join("");
+const lim=strict("ci");
+const rows=B.map(b=>{const ci=check(b.d,"ci"),pi=check(b.d,"pi");return{b,ci,pi,score:(ci.no.length?0:2)+(b.u&&!pi.no.length?1:0)}}).sort((x,y)=>y.score-x.score);
+$("flist").innerHTML=rows.filter(r=>!only||!r.ci.no.length||(r.b.u&&!r.pi.no.length)).map(({b,ci,pi})=>`<div class="bag fb"><div class="pic">${b.img?`<img src="${b.img}" alt="${esc(b.n)}" loading="lazy">`:pic(b.d,lim)}</div><div class="body">${b.me?'<span class="label mine">I travel with this</span> ':""}<h3>${esc(b.n)}</h3><div class="spec"><span>${esc(b.k)}</span><span>Size: <b>${b.d.join(" × ")} cm</b> (${b.d.map(x=>(x/2.54).toFixed(1)).join(" × ")} in)</span>${b.w?`<span>Weight: <b>${esc(b.w)}</b></span>`:""}</div><p>${esc(b.p)}</p>${line(ci,"Overhead carry-on")}${b.u?line(pi,"Free under-seat bag"):""}${b.a?`<a class="buy" href="https://www.amazon.com/dp/${b.a}?tag=${T}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>`:""}</div></div>`).join("")||'<p>No bag on this page fits every airline you picked. Try the <a href="/#checker">bag checker</a> with your own bag.</p>';
+}
+document.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const n=c.dataset.a;st.sel=st.sel.includes(n)?st.sel.filter(x=>x!=n):[...st.sel,n];save();render()});
+$("fonly").addEventListener("change",e=>{only=e.target.checked;render()});
+render();
+}
+</script>"""
+
+page("bags",
+     "Bags that fit your airlines",
+     "Pick the airlines on your trip and see which carry-ons and under-seat bags fit all of them, checked against each airline's published size limits.",
+     "Bags that fit every flight on your trip",
+     "Choose your airlines. Every bag is checked against each one, overhead and under the seat, using its full size with wheels and handles.",
+     "Last checked December 2026",
+     BAGS_BODY, scripts=BAGS_SCRIPT)
+
+# ---------- favicon, robots, sitemap ----------
+(SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
+(SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
+urls = ["", "bags/", "airlines/"] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "about/", "disclosure/", "privacy/"]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
+(SITE / "sitemap.xml").write_text(sm)
+print("built")
