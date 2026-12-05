@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="msvalidate.01" content="176ED3BD7A32BEF01E311068E1DBA4F0" />
 <meta name='impact-site-verification' value='74cd7e5f-30e3-40e1-895a-c3c7c61c26d9'>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carry-on and Points</title>
@@ -261,7 +262,9 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
     </div>
     <form class="mail" id="mail" novalidate>
       <div><label for="em" style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">Get an email when an airline changes its bag rules</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <input type="text" name="company" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <button type="submit">Notify me</button>
+      <p class="small" style="color:inherit;opacity:.85;width:100%;margin:0">Only when a rule changes or a bag we recommend changes. Unsubscribe anytime.</p>
       <p id="mailmsg" class="small" style="color:inherit;opacity:.85;width:100%;margin:0"></p>
     </form>
   </div>
@@ -379,7 +382,7 @@ document.addEventListener("click",e=>{
 });
 [0,1,2].forEach(i=>$("d"+i).addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){st.bag[i]=fromU(v);save();render()}}));
 $("wt").addEventListener("input",e=>{const v=parseFloat(e.target.value);st.kg=v>0?(st.unit=="in"?v/2.2046:v):"";save();render()});
-$("mail").addEventListener("submit",e=>{e.preventDefault();const v=$("em").value.trim();$("mailmsg").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Thanks. This is a preview, so sign-ups connect to the email list when the site launches.":"Please enter a full email address."});
+$("mail").addEventListener("submit",async e=>{e.preventDefault();const v=$("em").value.trim(),m=$("mailmsg");if($("hp").value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="Please enter a full email address.";return}const fd=new FormData();fd.append("fields[email]",v);fd.append("ml-submit","1");fd.append("anticsrf","true");m.textContent="Adding you...";try{await fetch("https://assets.mailerlite.com/jsonp/2107095/forms/205983254327592237/subscribe",{method:"POST",body:fd,mode:"no-cors"});m.textContent="You're on the list. We'll only write when something changes.";$("em").value=""}catch(err){m.textContent="That didn't go through. Please try again in a minute."}});
 renderAir();renderInputs();renderTable();render();
 }
 </script>
