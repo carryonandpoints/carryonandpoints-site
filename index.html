@@ -217,22 +217,20 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 .pts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
 .pts ol{margin:0;padding-left:1.2em;display:grid;gap:12px}
-.pts li b{display:block}
+.ptcard{display:block;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:18px;text-decoration:none}.ptcard b{display:block;font-size:22px;margin-bottom:6px}.ptcard span{display:block}.ptcard em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;text-decoration:underline}.ptcard:hover em{text-decoration:none}
 @media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="points">
   <div class="wrap pts">
     <div>
-      <h2>Points for people who pack light</h2>
-      <p>A carry-on traveller has a real edge with points: no checked bag means easier same-day changes, quicker connections and more of the cheap award seats on partner airlines. Our points guides are written for that traveller.</p>
-      <p class="small">Card offers change often. Every offer we mention will carry the date we last checked it, and we only link cards we can explain plainly, including the fees.</p>
+      <h2>Points, in plain English</h2>
+      <p>Airlines and credit cards give you points, also called miles, when you fly or spend. You trade them for flights, upgrades or perks. Most of that world is complicated. We only cover the part that touches your bag, and we keep it simple.</p>
+      <p class="small">Card offers change often. Every card we mention carries the date we last checked it, and we explain the fee as plainly as the perk.</p>
     </div>
-    <ol>
-      <li><b>Which cards waive bag fees, and when that beats a cheaper fare</b><span class="mut">The maths of a basic fare plus a bag versus a standard fare.</span></li>
-      <li><b>Booking partner awards with only a carry-on</b><span class="mut">Why light packers can take tighter connections.</span></li>
-      <li><b>Lounge access when you fly budget airlines</b><span class="mut">What works in Europe when your flight has no lounge of its own.</span></li>
-      <li><b>Upgrades and bag rules in premium cabins</b><span class="mut">Business class often allows two bags and higher weights.</span></li>
-    </ol>
+    <div>
+      <a class="ptcard" href="/guides/free-checked-bag-credit-cards/"><b>Stop paying $45 a bag</b><span>The cheapest card on each US airline that waives your first checked bag, who it covers, and a one-line sum to see if it pays for itself.</span><em>Read the guide</em></a>
+      <p class="small">Packing light already? Then you may not need a card at all. Start with the <a href="#checker">bag checker</a>.</p>
+    </div>
   </div>
 </section>
 
