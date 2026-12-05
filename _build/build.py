@@ -7,7 +7,24 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 LOGO = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="8" width="18" height="19" rx="3" fill="#121417"/><rect x="11" y="3" width="8" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.4"/><rect x="10" y="13" width="10" height="2.4" rx="1.2" fill="#ffcc00"/></svg>'
 
 
+PHOTOS = {
+ "guides/carry-ons-that-fit-22x14x9": ("photo-1760573541472-1f416f8868ea", "An airplane overhead bin with a sign that says turn bag on side", "center 30%"),
+ "guides/free-checked-bag-credit-cards": ("photo-1569512850669-7baa648e82d8", "A silver suitcase on an airport baggage carousel", "center"),
+ "guides/underseat-bags-40x30x20": ("photo-1502301197179-65228ab57f78", "An open carry-on suitcase packed with travel essentials", "center 60%"),
+ "guides/eu-cabin-bag-rules-2027": ("photo-1549894595-4698795b38ee", "A traveller pulling a carry-on through an airport terminal", "center 75%"),
+ "airlines": ("photo-1512254921795-6be4058338b2", "The aisle of a passenger plane with overhead bins", "center"),
+}
+def photo_html(pid, alt, pos):
+    u = f"https://images.unsplash.com/{pid}?auto=format&fit=crop&q=70"
+    return (f'<figure class="photo"><img src="{u}&w=1100&h=460" srcset="{u}&w=700&h=360 700w, {u}&w=1100&h=460 1100w, {u}&w=1600&h=640 1600w" '
+            f'sizes="(max-width:760px) 100vw, 760px" width="1100" height="460" alt="{alt}" style="object-position:{pos}" decoding="async">'
+            '<figcaption>Photo from <a href="https://unsplash.com/" rel="nofollow noopener">Unsplash</a></figcaption></figure>')
+PHOTO_CSS = '<style>.photo{margin:0 0 26px}.photo img{display:block;width:100%;height:auto;aspect-ratio:1100/460;object-fit:cover;border-radius:4px;background:var(--panel)}.photo figcaption{font-size:12px;color:var(--mut);margin-top:6px}</style>'
+
 def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
+    if path in PHOTOS:
+        body = photo_html(*PHOTOS[path]) + body
+        extra_head = PHOTO_CSS + extra_head
     url = "https://carryonandpoints.com/" + path
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -373,6 +390,7 @@ BAGS = [
  dict(n="Samsonite Freeform Carry-On",k="Hard-shell carry-on",d=[58.4,38.1,24.8],a="B07BKLHKD9",me=1,p="Sold as airline approved, yet Samsonite's own size is 2.4 cm taller than the common limit. The exact gap this site exists to show."),
 ]
 TAG = "carryonpoints-20"
+exec(open("/home/claude/cop-build/figures.py").read())
 DATA_V = "20261204"
 def js_airlines():
     keys=["n","s","r","ci","ciKg","pi","piKg","w"]
@@ -402,7 +420,7 @@ for A_ in AIRLINES:
         me=' <span class="label mine">I travel with this</span>' if b.get("me") else ""
         return f'<li><b>{b["n"]}</b>{me}<br><span class="mut">{b["k"]}, {cm(b["d"])} cm. {label}</span><br>{buy(b["a"])}</li>'
     body=f'<p>Here is what {nm} allows in the cabin, measured the way the airline measures it: the full bag, wheels and handles included. Every figure comes from {nm}\'s own baggage page, linked at the bottom.</p>'
-    body+=f'<div class="scroll"><table><thead><tr><th>Bag</th><th>Maximum size</th><th>Weight</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    body+=f'<div class="scroll"><table><thead><tr><th>Bag</th><th>Maximum size</th><th>Weight</th></tr></thead><tbody>{rows}</tbody></table></div>'+fig_airline(ci,pi,nm)
     body+='<h2>The fare rules that catch people</h2><ul>'+"".join(f"<li>{x}</li>" for x in A_["f"])+'</ul>'
     if A_["r"]=="Europe":
         body+='<p class="note"><span>The EU is changing cabin bag rules from October 2027. <a href="/guides/eu-cabin-bag-rules-2027/">What changes and what to buy now</a>.</span></p>'
@@ -417,7 +435,7 @@ for A_ in AIRLINES:
     body+=f'<p class="src">Limits from <a href="{A_["u"]}" rel="nofollow noopener">{nm}\'s baggage page</a>, last checked December 2026. Airlines change these rules, so confirm with {nm} before you fly. Links to Amazon may earn us a commission. <a href="/disclosure/">How we earn</a>.</p>'
     title=f"{nm} carry-on size and personal item limits"
     desc=f"{nm} carry-on size: {cm(ci)} cm ({inch(ci)} in). Under-seat bag: "+(f"{cm(pi)} cm ({inch(pi)} in)" if pi else "no set size")+". Fare rules, weight limits and bags that fit, checked December 2026."
-    page(f"airlines/{A_['s']}", title, desc, f"{nm} carry-on and personal item size", f"Overhead bag up to {cm(ci)} cm ({inch(ci)} in). "+(f"Under-seat bag up to {cm(pi)} cm ({inch(pi)} in)." if pi else "The under-seat bag has no set size."), "Last checked December 2026", body)
+    page(f"airlines/{A_['s']}", title, desc, f"{nm} carry-on and personal item size", f"Overhead bag up to {cm(ci)} cm ({inch(ci)} in). "+(f"Under-seat bag up to {cm(pi)} cm ({inch(pi)} in)." if pi else "The under-seat bag has no set size."), "Last checked December 2026", body, extra_head=FIG_CSS)
 
 # ---------- Airlines index ----------
 idx='<p>Pick your airline for its exact cabin bag sizes, the fare rules that catch people, and the bags that fit.</p>'
@@ -432,6 +450,7 @@ for A_ in AIRLINES:
     (d/"index.html").replace(SITE/"airlines"/(A_["s"]+".html")); shutil.rmtree(d)
 
 exec(open("/home/claude/cop-build/bagpages.py").read())
+exec(open("/home/claude/cop-build/pointspages.py").read())
 # ---------- Bag finder ----------
 BAGS_BODY = """
 <p>Pick every airline on your trip. Each bag below is checked against all of them, as a free under-seat bag and as an overhead carry-on, using the bag's full published size with wheels and handles. Bags that fit your whole trip come first.</p>
@@ -519,7 +538,7 @@ page("my-bags","The bags I actually travel with","Four bags I fly with, checked 
 # ---------- favicon, robots, sitemap ----------
 (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
-urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "about/", "disclosure/", "privacy/"]
+urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "about/", "disclosure/", "privacy/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
 (SITE / "sitemap.xml").write_text(sm)
 print("built")

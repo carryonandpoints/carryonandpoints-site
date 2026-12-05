@@ -53,7 +53,7 @@ def tiers_html(d, m):
     if rows["no"]: h += f'<li><b class="t-no">Too big</b> {", ".join(rows["no"])}</li>'
     return h + '</ul>'
 
-TIER_CSS = '<style>.tierkey,.tiers{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.tierkey b,.tiers b{display:inline-block;min-width:118px;font-weight:800}.t-ok{color:var(--ok)}.t-line{color:#9a6a00}.t-no{color:var(--no)}@media(prefers-color-scheme:dark){.t-line{color:#ffcc00}}</style>'
+TIER_CSS = FIG_CSS + '<style>.tierkey,.tiers{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.tierkey b,.tiers b{display:inline-block;min-width:118px;font-weight:800}.t-ok{color:var(--ok)}.t-line{color:#9a6a00}.t-no{color:var(--no)}@media(prefers-color-scheme:dark){.t-line{color:#ffcc00}}</style>'
 KEY = ('<ul class="tierkey"><li><b class="t-ok">Fits</b> Inside the airline\'s published limit.</li>'
        '<li><b class="t-line">On the line</b> Up to 2.5 cm over, at an airline that rarely measures carry-ons.</li>'
        '<li><b class="t-no">Too big</b> Further over, or any amount over at a budget airline that sizes bags at the gate (Ryanair, Wizz Air, easyJet, Frontier).</li></ul>')
@@ -62,6 +62,7 @@ for b in DB:
     d = b["d"]; inch_ = inch(d); nn = b["n"].replace(" The ", " ")
     body = (f'<p>The {b["n"]} measures <b>{cm(d)} cm</b> ({inch_} in) on the outside, by {b["b"]}\'s own published size'
             f'{"" if b.get("t") == "pack" else ", wheels and handles included"}. Here is how that compares with the cabin bag limits of the 15 airlines we track.</p>')
+    body += fig_bag(d, under=bool(b.get("u")))
     if b.get("x"): body += f'<p class="note"><span>{b["x"]}</span></p>'
     body += KEY + '<h2>As an overhead carry-on</h2>' + tiers_html(d, "ci")
     if b.get("u"):
