@@ -1,0 +1,1067 @@
+[
+{
+"n": "Away The Carry-On",
+"b": "Away",
+"t": "hard",
+"src": "https://awaytravel.com/compare/carry-on",
+"d": [
+55.1,
+36.6,
+22.9
+]
+},
+{
+"n": "Away The Carry-On Flex",
+"b": "Away",
+"t": "hard",
+"x": "Expands 2.25 in deeper; only fits limits unexpanded.",
+"src": "https://awaytravel.com/compare/carry-on",
+"d": [
+55.1,
+36.6,
+22.9
+]
+},
+{
+"n": "Away The Bigger Carry-On",
+"b": "Away",
+"t": "hard",
+"src": "https://awaytravel.com/compare/carry-on",
+"d": [
+57.7,
+39.1,
+24.4
+]
+},
+{
+"n": "Away The Bigger Carry-On Flex",
+"b": "Away",
+"t": "hard",
+"x": "Expands 2.25 in deeper; only fits limits unexpanded.",
+"src": "https://awaytravel.com/compare/carry-on",
+"d": [
+57.7,
+39.1,
+24.4
+]
+},
+{
+"n": "Béis The Carry-On Roller",
+"b": "Béis",
+"t": "hard",
+"d": [
+58,
+40,
+25.4
+],
+"x": "Expands 2 in deeper.",
+"src": "https://beistravel.com/products/the-carry-on-roller-in-black"
+},
+{
+"n": "Béis The Small Carry-On Roller",
+"b": "Béis",
+"t": "hard",
+"d": [
+53.5,
+33.5,
+23
+],
+"src": "https://beistravel.com/collections/all/products/the-carry-on-roller-in-black"
+},
+{
+"n": "Calpak Ambeur Carry-On",
+"b": "Calpak",
+"t": "hard",
+"x": "Expands up to 2 in.",
+"src": "https://www.calpaktravel.com/products/ambeur-white-carry-on",
+"d": [
+54.6,
+35.6,
+22.9
+]
+},
+{
+"n": "Calpak Ambeur Mini Carry-On",
+"b": "Calpak",
+"t": "hard",
+"u": 1,
+"src": "https://www.calpaktravel.com/products/ambeur-mini-carry-on-luggage/gold",
+"d": [
+40.6,
+35.6,
+21.6
+]
+},
+{
+"n": "Monos Carry-On",
+"b": "Monos",
+"t": "hard",
+"src": "https://monos.com/collections/carry-on-luggage/products/carry-on",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Monos Carry-On Plus",
+"b": "Monos",
+"t": "hard",
+"src": "https://ca.monos.com/blogs/wiki?page=3",
+"d": [
+58.4,
+38.1,
+24.1
+]
+},
+{
+"n": "Calpak Ambeur Front Pocket Carry-On",
+"b": "Calpak",
+"t": "hard",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+54.6,
+35.6,
+24.8
+]
+},
+{
+"n": "Calpak Hue Carry-On",
+"b": "Calpak",
+"t": "hard",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+53.3,
+34.9,
+22.9
+]
+},
+{
+"n": "Calpak Hue Front Pocket Carry-On",
+"b": "Calpak",
+"t": "hard",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+53.3,
+34.9,
+24.8
+]
+},
+{
+"n": "Calpak Vault Carry-On",
+"b": "Calpak",
+"t": "hard",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+55.9,
+36.2,
+22.9
+]
+},
+{
+"n": "Calpak Luka Soft-Sided Carry-On",
+"b": "Calpak",
+"t": "soft",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+52.7,
+36.2,
+24.1
+]
+},
+{
+"n": "Calpak Evry Carry-On",
+"b": "Calpak",
+"t": "hard",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+53.3,
+33.7,
+23.5
+]
+},
+{
+"n": "Calpak Terra 35L Soft-Sided Carry-On",
+"b": "Calpak",
+"t": "soft",
+"src": "https://calpaktravel.com/products/ambeur-front-pocket-carry-on-luggage",
+"d": [
+54.6,
+36.8,
+22.2
+]
+},
+{
+"n": "Monos Carry-On Pro",
+"b": "Monos",
+"t": "hard",
+"src": "https://ca.monos.com/products/carry-on-pro",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Travelpro Platinum Elite Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"x": "Expandable; only fits limits unexpanded.",
+"src": "https://www.travelpro.com/collections/carry-on-luggage",
+"d": [
+59.7,
+36.8,
+22.9
+]
+},
+{
+"n": "Travelpro Platinum Reserve Compact Carry-On Hardside Spinner",
+"b": "Travelpro",
+"t": "hard",
+"src": "https://www.travelpro.com/collections/carry-on-luggage",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Travelpro Platinum Elite International Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"src": "https://www.travelpro.com/collections/carry-on-luggage",
+"d": [
+55.2,
+40.0,
+19.7
+]
+},
+{
+"n": "Travelpro Maxlite 5 Rolling Underseat Bag",
+"b": "Travelpro",
+"t": "soft",
+"u": 1,
+"src": "https://www.travelpro.com/collections/carry-on-luggage",
+"d": [
+44.5,
+36.8,
+21.6
+]
+},
+{
+"n": "Tortuga Travel Backpack Pro 40L",
+"b": "Tortuga",
+"t": "pack",
+"src": "https://www.tortugabackpacks.com/products/travel-backpack-40l",
+"d": [
+55.9,
+35.6,
+20.3
+]
+},
+{
+"n": "Osprey Farpoint 40",
+"b": "Osprey",
+"t": "pack",
+"d": [
+55,
+35,
+23
+],
+"src": "https://www.osprey.com/eu/osprey-farpoint-40-f22"
+},
+{
+"n": "Osprey Fairview 40",
+"b": "Osprey",
+"t": "pack",
+"d": [
+55,
+35,
+23
+],
+"src": "https://www.osprey.com/fairviewtm-40-travel-pack"
+},
+{
+"n": "Peak Design Travel Backpack 45L",
+"b": "Peak Design",
+"t": "pack",
+"d": [
+56,
+33,
+24
+],
+"x": "Expands to 29 cm deep; that size is over most limits.",
+"src": "https://ca.peakdesign.com/products/travel-backpack"
+},
+{
+"n": "Cotopaxi Allpa 42L Travel Pack",
+"b": "Cotopaxi",
+"t": "pack",
+"d": [
+56,
+36,
+27
+],
+"src": "https://www.cotopaxi.com/products/allpa-42l-travel-pack-6"
+},
+{
+"n": "Cotopaxi Allpa 35L Travel Pack",
+"b": "Cotopaxi",
+"t": "pack",
+"d": [
+56,
+30,
+25
+],
+"src": "https://eu.cotopaxi.com/en/products/rucksack-allpa-35l-travel-pack-4"
+},
+{
+"n": "Rimowa Essential Cabin",
+"b": "Rimowa",
+"t": "hard",
+"d": [
+55,
+39,
+23
+],
+"src": "https://www.rimowa.com/us/en/luggage/colour/white/cabin/83253661.html"
+},
+{
+"n": "Rimowa Essential Cabin S",
+"b": "Rimowa",
+"t": "hard",
+"d": [
+55,
+39,
+20
+],
+"src": "https://www.rimowa.com/us/en/luggage/collection/essential/essential/83253621.html"
+},
+{
+"n": "Rimowa Original Cabin",
+"b": "Rimowa",
+"t": "hard",
+"d": [
+55,
+40,
+23
+],
+"src": "https://rimowa.com/us/en/cabin/92553014.html"
+},
+{
+"n": "Briggs & Riley Baseline Global 21 Carry-On Spinner",
+"b": "Briggs & Riley",
+"t": "soft",
+"d": [
+53.3,
+38.1,
+22.9
+],
+"x": "Expands to 29.2 cm deep.",
+"src": "https://www.briggs-riley.com/products/global-carry-on-spinner"
+},
+{
+"n": "Briggs & Riley Sympatico Global 21 Carry-On Spinner",
+"b": "Briggs & Riley",
+"t": "hard",
+"d": [
+53.3,
+38.1,
+22.9
+],
+"x": "Expands to 28.6 cm deep.",
+"src": "https://www.briggs-riley.com/products/global-carry-on-expandable-spinner"
+},
+{
+"n": "Briggs & Riley ZDX International 21 Carry-On Spinner",
+"b": "Briggs & Riley",
+"t": "soft",
+"d": [
+53,
+35.5,
+23
+],
+"x": "Expands to 29.4 cm deep.",
+"src": "https://www.briggs-riley.com/products/carry-on-expandable-spinner-zxu121spx"
+},
+{
+"n": "Briggs & Riley Baseline Cabin Spinner",
+"b": "Briggs & Riley",
+"t": "soft",
+"u": 1,
+"src": "https://www.briggs-riley.com/products/medium-expandable-spinner-2",
+"d": [
+41.9,
+36.8,
+21.6
+]
+},
+{
+"n": "Tumi Alpha Dual Access Expandable Carry-On",
+"b": "Tumi",
+"t": "soft",
+"d": [
+55,
+35.5,
+23
+],
+"x": "Expands to 28 cm deep.",
+"src": "https://www.tumi.com/p/dual-access-expandable-carry-on-01590021041/"
+},
+{
+"n": "Tumi Alpha International Dual Access 4 Wheeled Carry-On",
+"b": "Tumi",
+"t": "soft",
+"d": [
+56,
+35.5,
+23
+],
+"x": "Expands to 28 cm deep.",
+"src": "https://www.tumi.com/p/international-dual-access-4-wheeled-carry-on-01171602693/"
+},
+{
+"n": "Samsonite Winfield 3 DLX 20 Spinner",
+"b": "Samsonite",
+"t": "hard",
+"src": "https://shop.samsonite.com/luggage/hardside-luggage/samsonite-winfield-3-dlx-20-spinner/120752XXXX.html",
+"d": [
+56.5,
+36.8,
+24.1
+]
+},
+{
+"n": "Samsonite Voltage DLX Global Carry-On Spinner",
+"b": "Samsonite",
+"t": "hard",
+"x": "Expands 1 in.",
+"src": "https://shop.samsonite.com/luggage-luggage-sets/voltage-dlx-3-piece-set/153582XXXX.html",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Samsonite Supra DLX Carry-On Spinner",
+"b": "Samsonite",
+"t": "hard",
+"x": "Expands 1.5 in.",
+"src": "https://shop.samsonite.com/luggage-carry-on-luggage/supra-dlx-carry-on-spinner/130864XXXX.html",
+"d": [
+54.9,
+37.6,
+22.6
+]
+},
+{
+"n": "Samsonite Pro Carry-On Spinner",
+"b": "Samsonite",
+"t": "soft",
+"x": "Expands 1.3 in.",
+"src": "https://shop.samsonite.com/samsonite-pro-carry-on-spinner/127373XXXX.html",
+"d": [
+56.9,
+36.3,
+25.4
+]
+},
+{
+"n": "Samsonite Pivot 3 Carry-On Spinner",
+"b": "Samsonite",
+"t": "hard",
+"src": "https://shop.samsonite.com/luggage-carry-on-luggage/pivot-3-carry-on-spinner/150034XXXX.html",
+"d": [
+57.1,
+36.8,
+24.1
+]
+},
+{
+"n": "Delsey Helium Aero 21 Front Pocket Carry-On",
+"b": "Delsey",
+"t": "hard",
+"x": "Expands to 9.75 in deep.",
+"src": "https://us.delsey.com/products/07640rd-helium-aero-21-inch-front-pocket-expandable-carry-on-suitcase-red",
+"d": [
+55.2,
+34.9,
+22.9
+]
+},
+{
+"n": "Delsey Helium Aero 23 Carry-On Plus",
+"b": "Delsey",
+"t": "hard",
+"x": "Expands to 11.25 in deep.",
+"src": "https://us.delsey.com/products/07644pl-helium-aero-23-inch-expandable-carry-on-suitcase-steel-grey",
+"d": [
+57.8,
+38.1,
+25.4
+]
+},
+{
+"n": "July Carry On",
+"b": "July",
+"t": "hard",
+"d": [
+55,
+38.5,
+21.5
+],
+"src": "https://dev.july.com/au/compare-carry-on-luggage/"
+},
+{
+"n": "July Carry On Pro",
+"b": "July",
+"t": "hard",
+"d": [
+55,
+38.5,
+21.5
+],
+"src": "https://dev.july.com/au/compare-carry-on-luggage/"
+},
+{
+"n": "July Carry On Trunk",
+"b": "July",
+"t": "hard",
+"d": [
+55,
+38,
+22
+],
+"src": "https://dev.july.com/au/compare-carry-on-luggage/"
+},
+{
+"n": "July Carry On Light",
+"b": "July",
+"t": "hard",
+"d": [
+54,
+36,
+19
+],
+"src": "https://dev.july.com/au/compare-carry-on-luggage/"
+},
+{
+"n": "July Carry On Light Expandable",
+"b": "July",
+"t": "hard",
+"d": [
+54,
+36,
+24.5
+],
+"src": "https://dev.july.com/au/compare-carry-on-luggage/"
+},
+{
+"n": "July Carry On Max Expandable",
+"b": "July",
+"t": "hard",
+"src": "https://july.com/us/compare-carry-on-luggage/",
+"d": [
+58.4,
+40.6,
+22.9
+]
+},
+{
+"n": "American Tourister Moonlight Carry-On Spinner",
+"b": "American Tourister",
+"t": "hard",
+"x": "Expands 1.5 in.",
+"src": "https://shop.americantourister.com/luggage/carry-on/moonlight-carry-on/92504XXXX.html",
+"d": [
+55.9,
+38.1,
+24.1
+]
+},
+{
+"n": "Paravel Aviator Carry-On",
+"b": "Paravel",
+"t": "hard",
+"src": "https://shop.tourparavel.com/products/the-aviator-carry-on/tag",
+"d": [
+55.1,
+34.8,
+22.9
+]
+},
+{
+"n": "Paravel Aviator Carry-On Plus",
+"b": "Paravel",
+"t": "hard",
+"src": "https://tourparavel.com/products/carbon-neutral-luggage-set",
+"d": [
+57.7,
+37.3,
+24.4
+]
+},
+{
+"n": "Arlo Skye Original Carry-On Max",
+"b": "Arlo Skye",
+"t": "hard",
+"src": "https://arloskye.com/pages/zipper-collection-specs",
+"d": [
+58.4,
+38.1,
+24.4
+]
+},
+{
+"n": "Arlo Skye Original Carry-On Max Front Pocket",
+"b": "Arlo Skye",
+"t": "hard",
+"src": "https://arloskye.com/products/the-polycarbonate-zipper-carry-on-max-with-front-pocket",
+"d": [
+58.4,
+38.1,
+26.2
+]
+},
+{
+"n": "Amazon Basics 21 Hardside Carry-On Spinner",
+"b": "Amazon Basics",
+"t": "hard",
+"a": "B071VG5N9D",
+"x": "Expands up to 25%.",
+"src": "https://www.amazon.com/Amazon-Basics-Expandable-Hardside-Scratch-Resistant/dp/B0711DPSXT",
+"d": [
+55.1,
+37.6,
+25.4
+]
+},
+{
+"n": "Amazon Basics Premium 21 Hardside Spinner",
+"b": "Amazon Basics",
+"t": "hard",
+"a": "B07CC61F2D",
+"src": "https://www.amazon.com/AmazonBasics-Premium-Hardside-Spinner-Luggage/dp/B07CC61F2D",
+"d": [
+54.9,
+37.8,
+25.4
+]
+},
+{
+"n": "Aer Travel Pack 3",
+"b": "Aer",
+"t": "pack",
+"d": [
+54.5,
+33,
+23
+],
+"src": "https://aersf.com/products/travel-pack-3"
+},
+{
+"n": "Aer Travel Pack 3 Small",
+"b": "Aer",
+"t": "pack",
+"d": [
+48,
+33,
+19
+],
+"src": "https://aersf.com/products/travel-pack-3-small"
+},
+{
+"n": "Nomatic Travel Duffel Bag 40L",
+"b": "Nomatic",
+"t": "pack",
+"src": "https://www.nomatic.com/products/nomatic-travel-bag",
+"d": [
+53.3,
+35.6,
+22.9
+]
+},
+{
+"n": "Nomatic Travel Duffel Bag 30L",
+"b": "Nomatic",
+"t": "pack",
+"src": "https://www.nomatic.com/products/nomatic-30l-travel-bag",
+"d": [
+48.3,
+33.0,
+22.9
+]
+},
+{
+"n": "Nomatic Method Carry-On",
+"b": "Nomatic",
+"t": "hard",
+"x": "Expands to 10.7 in deep.",
+"src": "https://www.nomatic.com/products/method-luggage-carry-on",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Patagonia Black Hole MLC 45L",
+"b": "Patagonia",
+"t": "pack",
+"d": [
+56,
+37,
+19
+],
+"src": "https://eu.patagonia.com/gb/en/product/black-hole-mlc-convertible-carry-on-backpack-45-liters/49307.html"
+},
+{
+"n": "Thule Subterra 2 Convertible Carry-On 40L",
+"b": "Thule",
+"t": "pack",
+"d": [
+55,
+35,
+21
+],
+"src": "https://www.thule.com/en-us/luggage/carry-on-luggage/thule-subterra-convertible-carry-on-_-3205058"
+},
+{
+"n": "Thule Aion Travel Backpack 40L",
+"b": "Thule",
+"t": "pack",
+"d": [
+52,
+33,
+23
+],
+"src": "https://www.thule.com/en-us/luggage/carry-on-luggage/thule-aion-travel-backpack-40l-_-3204723"
+},
+{
+"n": "CabinZero Classic Backpack 36L",
+"b": "CabinZero",
+"t": "pack",
+"u": 1,
+"d": [
+45,
+31,
+20
+],
+"src": "https://www.cabinzero.com/products/classic-cabin-backpack-36l"
+},
+{
+"n": "CabinZero Classic Backpack 44L",
+"b": "CabinZero",
+"t": "pack",
+"d": [
+51,
+37,
+20
+],
+"x": "CabinZero lists this bag at 51 × 36 × 18 cm on one page and 51 × 37 × 20 cm on another; we use the larger.",
+"src": "https://www.cabinzero.com/products/classic-cabin-backpack-44l-original-grey"
+},
+{
+"n": "CabinZero Military Backpack 36L",
+"b": "CabinZero",
+"t": "pack",
+"d": [
+47.5,
+32,
+17
+],
+"src": "https://www.cabinzero.com/products/military-backpack-36l"
+},
+{
+"n": "Cabin Max Metz 20L Underseat Backpack",
+"b": "Cabin Max",
+"t": "pack",
+"u": 1,
+"d": [
+40,
+25,
+20
+],
+"src": "https://cabinmax.com/products/metz-20l-40x20x25-underseat-cabin-bag"
+},
+{
+"n": "Cabin Max Metz 30L Cabin Backpack",
+"b": "Cabin Max",
+"t": "pack",
+"u": 1,
+"d": [
+45,
+36,
+20
+],
+"src": "https://cabinmax.com/products/metz-30-litre-cabin-backpack"
+},
+{
+"n": "Travelpro Maxlite 5 Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"x": "Expands 2 in.",
+"src": "https://travelpro.com/products/maxlite%C2%AE-5-21-expandable-carry-on-spinner",
+"d": [
+58.4,
+36.8,
+22.9
+]
+},
+{
+"n": "Travelpro Maxlite 5 International Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"x": "Expands 2 in.",
+"src": "https://travelpro.com/products/maxlite%C2%AE-5-international-expandable-carry-on-spinner",
+"d": [
+55.2,
+40.0,
+19.7
+]
+},
+{
+"n": "Samsonite Spinner Underseater with USB Port",
+"b": "Samsonite",
+"t": "soft",
+"u": 1,
+"src": "https://shop.samsonite.com/spinner-underseater-with-usb-port/1129341620.html",
+"d": [
+41.9,
+34.9,
+22.9
+]
+},
+{
+"n": "Samsonite SXK Spinner Underseater",
+"b": "Samsonite",
+"t": "soft",
+"u": 1,
+"src": "https://shop.samsonite.com/luggage-carry-on-luggage/sxk-spinner-underseater/130445XXXX.html",
+"d": [
+43.9,
+36.3,
+21.6
+]
+},
+{
+"n": "Samsonite C-Lite Carry-On Spinner",
+"b": "Samsonite",
+"t": "hard",
+"x": "Expands 1 in.",
+"src": "https://shop.samsonite.com/luggage-carry-on-luggage/c-lite-carry-on-spinner/134679XXXX.html",
+"d": [
+54.9,
+40.1,
+20.1
+]
+},
+{
+"n": "Samsonite Essens Carry-On Spinner",
+"b": "Samsonite",
+"t": "hard",
+"src": "https://shop.samsonite.com/luggage-carry-on-luggage/essens-carry-on-spinner/146909XXXX.html",
+"d": [
+54.9,
+39.9,
+20.1
+]
+},
+{
+"n": "Monos Carry-On Pro Plus",
+"b": "Monos",
+"t": "hard",
+"src": "https://monos.com/products/carry-on-pro-plus",
+"d": [
+58.4,
+38.1,
+24.1
+]
+},
+{
+"n": "Monos Hybrid Carry-On",
+"b": "Monos",
+"t": "hard",
+"src": "https://monos.com/products/hybrid-carry-on",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Monos Hybrid Carry-On Plus",
+"b": "Monos",
+"t": "hard",
+"src": "https://monos.com/products/hybrid-carry-on-plus",
+"d": [
+58.4,
+38.1,
+24.1
+]
+},
+{
+"n": "Monos Expandable Carry-On Pro",
+"b": "Monos",
+"t": "hard",
+"x": "Expands to 11.6 in deep.",
+"src": "https://monos.com/products/expandable-carry-on-pro",
+"d": [
+55.9,
+35.6,
+25.4
+]
+},
+{
+"n": "Monos Aluminum Carry-On",
+"b": "Monos",
+"t": "hard",
+"src": "https://monos.com/products/aluminum-carry-on",
+"d": [
+56.4,
+36.1,
+23.6
+]
+},
+{
+"n": "Away The Everywhere Bag",
+"b": "Away",
+"t": "soft",
+"u": 1,
+"src": "https://www.awaytravel.com/products/everywhere-bag-jet-black",
+"d": [
+41.4,
+25.9,
+18.5
+]
+},
+{
+"n": "Away The Everywhere Zip Backpack",
+"b": "Away",
+"t": "pack",
+"u": 1,
+"src": "https://www.awaytravel.com/products/everywhere-zip-backpack-jet-black",
+"d": [
+45.0,
+30.5,
+15.0
+]
+},
+{
+"n": "Béis The Hybrid Carry-On Roller",
+"b": "Béis",
+"t": "hard",
+"d": [
+55.5,
+35.5,
+23
+],
+"x": "Expands 2 in.",
+"src": "https://beistravel.com/products/the-hybrid-carry-on-roller-in-black"
+},
+{
+"n": "Calpak Luka Soft-Sided Mini Carry-On",
+"b": "Calpak",
+"t": "soft",
+"u": 1,
+"src": "https://www.calpaktravel.com/products/luka-mini-carry-on-luggage/matte-black",
+"d": [
+40.6,
+36.2,
+22.9
+]
+},
+{
+"n": "Calpak Terra 26L Laptop Duffel Backpack",
+"b": "Calpak",
+"t": "pack",
+"u": 1,
+"src": "https://www.calpaktravel.com/products/terra-26l-backpack-duffel",
+"d": [
+45.7,
+30.5,
+19.1
+]
+},
+{
+"n": "Calpak Luka Duffel",
+"b": "Calpak",
+"t": "soft",
+"u": 1,
+"src": "https://www.calpaktravel.com/pages/get-to-know-the-best-duffels-for-travel",
+"d": [
+40.6,
+30.5,
+17.8
+]
+},
+{
+"n": "Travelpro Platinum Elite Compact Carry-On Hardside Spinner",
+"b": "Travelpro",
+"t": "hard",
+"src": "https://travelpro.com/products/platinum-elite-hardside-compact-carry-on-expandable-luggage-spinner-suitcase",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Travelpro Platinum Elite Carry-On Hardside Spinner",
+"b": "Travelpro",
+"t": "hard",
+"src": "https://travelpro.com/collections/travelpro-platinum-elite-hardside-luggage-suitcase-collection",
+"d": [
+58.4,
+36.8,
+24.1
+]
+},
+{
+"n": "Travelpro Crew Classic Compact Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"src": "https://travelpro.com/products/crew%e2%84%a2-classic-compact-carry-on-expandable-spinner",
+"d": [
+55.9,
+35.6,
+22.9
+]
+},
+{
+"n": "Travelpro Crew Classic Carry-On Spinner",
+"b": "Travelpro",
+"t": "soft",
+"src": "https://travelpro.com/collections/crew%e2%84%a2-classic",
+"d": [
+58.4,
+36.8,
+24.1
+]
+},
+{
+"n": "Travelpro Crew Classic Rolling UnderSeat Carry-On",
+"b": "Travelpro",
+"t": "soft",
+"u": 1,
+"src": "https://travelpro.com/collections/crew%e2%84%a2-classic",
+"d": [
+43.2,
+35.6,
+22.2
+]
+},
+{
+"n": "Travelpro Platinum Elite Carry-On Spinner Tote",
+"b": "Travelpro",
+"t": "soft",
+"u": 1,
+"src": "https://travelpro.com/products/platinum%C2%AE-elite-carry-on-spinner-tote",
+"d": [
+47.0,
+35.6,
+22.9
+]
+}
+]

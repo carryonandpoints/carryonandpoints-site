@@ -370,7 +370,7 @@ BAGS = [
  dict(n="Samsonite Omni 2 Carry-On",k="Hard-shell carry-on",d=[55.9,35.6,22.9],w="about 3.4 kg",a="B08BX8TDB3",p="Polycarbonate shell, four spinner wheels and a listed size of 22 × 14 × 9 inches. Samsonite sells several Omni 2 sizes, so check the size on the listing."),
  dict(n="Briggs & Riley Baseline Essential 22",k="Softside carry-on",d=[55.9,35.6,22.9],w="4.5 kg",a="B0HFXLD2B1",p="Ballistic nylon and a compression system for the trip home. Heavy, which matters on airlines with an 8 kg limit, and only within limits when not expanded."),
  dict(n="Solgaard Carry-On Closet (22.4 in)",k="Hard-shell carry-on",d=[57,37,24],a="B0HB5SFJD6",me=1,p="The full-size Solgaard with shelves that hang in the closet. On paper it is about a centimetre over most overhead limits."),
- dict(n="Samsonite Freeform Carry-On",k="Hard-shell carry-on",d=[58.4,38.1,25.4],a="B07BKLHKD9",me=1,p="Sold as airline approved, yet Samsonite's own size is 2.4 cm taller than the common limit. The exact gap this site exists to show."),
+ dict(n="Samsonite Freeform Carry-On",k="Hard-shell carry-on",d=[58.4,38.1,24.8],a="B07BKLHKD9",me=1,p="Sold as airline approved, yet Samsonite's own size is 2.4 cm taller than the common limit. The exact gap this site exists to show."),
 ]
 TAG = "carryonpoints-20"
 DATA_V = "20261204"
@@ -431,6 +431,7 @@ for A_ in AIRLINES:
     d=SITE/"airlines"/A_["s"]
     (d/"index.html").replace(SITE/"airlines"/(A_["s"]+".html")); shutil.rmtree(d)
 
+exec(open("/home/claude/cop-build/bagpages.py").read())
 # ---------- Bag finder ----------
 BAGS_BODY = """
 <p>Pick every airline on your trip. Each bag below is checked against all of them, as a free under-seat bag and as an overhead carry-on, using the bag's full published size with wheels and handles. Bags that fit your whole trip come first.</p>
@@ -478,12 +479,47 @@ page("bags",
      "Bags that fit every flight on your trip",
      "Choose your airlines. Every bag is checked against each one, overhead and under the seat, using its full size with wheels and handles.",
      "Last checked December 2026",
-     BAGS_BODY, scripts=BAGS_SCRIPT)
+     SEARCH+BAGS_BODY+ALL_BAGS, scripts=BAGS_SCRIPT+SEARCH_JS, extra_head=SEARCH_CSS)
+
+
+# ---------- My bags ----------
+MY = [
+ dict(t="Kono Travel Backpack 24L",k="Under-seat bag, for budget airlines",d=[40,30,20],m="pi",p="Bought for Ryanair. Built exactly to the free-bag frame and weighs half a kilo, so it does its one job well."),
+ dict(t="S-ZONE canvas weekender",a="B07GSRJFY4",k="Soft duffel",d=[45,30,22],m="ci",p="A soft canvas weekender. Fits overhead almost everywhere, and squeezes a little when a sizer is tight."),
+ dict(t="Solgaard Carry-On Closet (22.4 in)",a="B0HB5SFJD6",k="Hard-shell carry-on",d=[57,37,24],m="ci",p="The one with shelves that hang in the closet. On paper it's about a centimetre over most airlines' limit. I've taken it on most airlines with no problem."),
+ dict(t="Samsonite Freeform Carry-On",a="B07BKLHKD9",k="Hard-shell carry-on",d=[58.4,38.1,24.8],m="ci",p="Sold as \"airline approved.\" Samsonite's own measurements put it 2.4 cm over the standard US limit. I've still taken it on most airlines with no problem. The budget airlines are where I wouldn't risk it."),
+]
+STRICT = {"Ryanair","Wizz Air","Frontier","easyJet"}
+def tiers(d,m):
+    ok,line,no=[],[],[]
+    for a in AIRLINES:
+        lim=a[m]
+        if not lim: continue
+        b=sorted(d,reverse=True); l=sorted(lim,reverse=True)
+        w=max(b[i]-l[i] for i in range(3))
+        if w<=0.05: ok.append(a["n"])
+        elif w<=2.5 and a["n"] not in STRICT: line.append(f'{a["n"]} (+{round(w,1):g} cm)')
+        else: no.append(f'{a["n"]} (+{round(w,1):g} cm)')
+    return ok,line,no
+mb='<p>These are the bags I actually fly with, run through the same airline limits as the <a href="/#checker">bag checker</a>. Sizes are each maker\'s published outside measurements, wheels and handles included.</p>'
+mb+='<p>A note on reading the results. Full-service airlines rarely put a carry-on in the sizer unless the flight is packed or the bag looks big, so a centimetre or two over usually goes unnoticed. Budget airlines like Ryanair, Wizz Air, easyJet and Frontier size bags at the gate, and that is where being over costs you.</p>'
+mb+='<ul class="tierkey"><li><b class="t-ok">Fits</b> Inside the published limit.</li><li><b class="t-line">On the line</b> Up to 2.5 cm over at an airline that rarely checks.</li><li><b class="t-no">Don\'t risk it</b> Further over, or at an airline that measures at the gate.</li></ul>'
+for b in MY:
+    ok,line,no=tiers(b["d"],b["m"])
+    what="free under-seat bag" if b["m"]=="pi" else "overhead carry-on"
+    mb+=f'<div class="mybag"><h2>{b["t"]}</h2><p class="mut">{b["k"]}, {cm(b["d"])} cm ({inch(b["d"])} in). Checked as {"a" if b["m"]=="pi" else "an"} {what}.</p><p>{b["p"]}</p><ul class="tiers">'
+    if ok: mb+=f'<li><b class="t-ok">Fits</b> {", ".join(ok)}</li>'
+    if line: mb+=f'<li><b class="t-line">On the line</b> {", ".join(line)}</li>'
+    if no: mb+=f'<li><b class="t-no">Don\'t risk it</b> {", ".join(no)}</li>'
+    mb+='</ul>'+(buy(b["a"]) if b.get("a") else "")+'</div>'
+mb+='<p class="src">Airline limits last checked December 2026. Confirm with your airline before you fly. Links to Amazon may earn us a commission at no cost to you. <a href="/disclosure/">How we earn</a>.</p>'
+MY_HEAD='<style>.tierkey,.tiers{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.tierkey b,.tiers b{display:inline-block;min-width:118px;font-weight:800}.t-ok{color:var(--ok)}.t-line{color:#9a6a00}.t-no{color:var(--no)}@media(prefers-color-scheme:dark){.t-line{color:#ffcc00}}.mybag{border-top:2px solid var(--ink);padding-top:14px;margin-top:28px}.mybag h2{margin-top:0}</style>'
+page("my-bags","The bags I actually travel with","Four bags I fly with, checked against 15 airlines' cabin bag limits: which fit, which are on the line, and where not to risk it.","The bags I actually travel with","My own bags against 15 airlines' limits, and where being a centimetre over actually matters.","Last checked December 2026",mb,extra_head=MY_HEAD)
 
 # ---------- favicon, robots, sitemap ----------
 (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
-urls = ["", "bags/", "airlines/"] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "about/", "disclosure/", "privacy/"]
+urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "about/", "disclosure/", "privacy/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
 (SITE / "sitemap.xml").write_text(sm)
 print("built")
