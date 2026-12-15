@@ -3,46 +3,48 @@
 "n": "Away The Carry-On",
 "b": "Away",
 "t": "hard",
-"src": "https://awaytravel.com/compare/carry-on",
+"src": "https://www.awaytravel.com/pages/compare-carry-ons",
 "d": [
-55.1,
-36.6,
-22.9
-]
+56.1,
+36.8,
+23.1
+],
+"x": "Size for The Carry-On 3, Away's current version: 22.1 × 14.5 × 9.1 in."
 },
 {
 "n": "Away The Carry-On Flex",
 "b": "Away",
 "t": "hard",
-"x": "Expands 2.25 in deeper; only fits limits unexpanded.",
-"src": "https://awaytravel.com/compare/carry-on",
+"x": "Expands 2.25 in deeper; only fits limits unexpanded. Size for The Carry-On Flex 3, Away's current version: 22.1 × 14.5 × 9.1 in.",
+"src": "https://www.awaytravel.com/pages/compare-carry-ons",
 "d": [
-55.1,
-36.6,
-22.9
+56.1,
+36.8,
+23.1
 ]
 },
 {
 "n": "Away The Bigger Carry-On",
 "b": "Away",
 "t": "hard",
-"src": "https://awaytravel.com/compare/carry-on",
+"src": "https://www.awaytravel.com/pages/compare-carry-ons",
 "d": [
-57.7,
+58.4,
 39.1,
-24.4
-]
+23.9
+],
+"x": "Size for The Bigger Carry-On 3, Away's current version: 23 × 15.4 × 9.4 in."
 },
 {
 "n": "Away The Bigger Carry-On Flex",
 "b": "Away",
 "t": "hard",
-"x": "Expands 2.25 in deeper; only fits limits unexpanded.",
-"src": "https://awaytravel.com/compare/carry-on",
+"x": "Expands 2.25 in deeper; only fits limits unexpanded. Size for The Bigger Carry-On Flex 3, Away's current version: 23 × 15.4 × 9.4 in.",
+"src": "https://www.awaytravel.com/pages/compare-carry-ons",
 "d": [
-57.7,
+58.4,
 39.1,
-24.4
+23.9
 ]
 },
 {
@@ -335,7 +337,7 @@
 39,
 20
 ],
-"src": "https://www.rimowa.com/us/en/luggage/collection/essential/essential/83253621.html"
+"src": "https://www.rimowa.com/us/en/luggage/colour/black/cabin-s/83252631.html"
 },
 {
 "n": "Rimowa Original Cabin",

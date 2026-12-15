@@ -95,7 +95,8 @@ SEARCH = ('<div class="bsearch"><label for="bq">Look up your bag</label>'
           '<ul id="bres" class="bres"></ul>'
           '<p class="small">Not listed? Put your bag\'s measurements into the <a href="/#checker">bag checker</a>, or <a href="#all">browse every bag we have checked</a>.</p></div>')
 
-SEARCH_JS = ('<script src="/data/bags.js?v=' + DATA_V + '"></script><script>{'
+BAGS_V = "20261215"  # bump when data/bags.js changes
+SEARCH_JS = ('<script src="/data/bags.js?v=' + BAGS_V + '"></script><script>{'
   'const D=window.BAGDB||[],q=document.getElementById("bq"),r=document.getElementById("bres");'
   'const esc=t=>String(t).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));'
   'const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/&/g,"and");'

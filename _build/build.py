@@ -279,7 +279,7 @@ CARRY = """
 <p><b>Watch for:</b> it expands by up to 2 inches. Expanded, it's over the limit. Keep the expansion zipped when you fly.</p>
 <p><a class="buy" href="https://www.amazon.com/dp/B0BNQVZGZC?tag=carryonpoints-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
 <div class="scroll"><table data-bag="55.9,35.6,22.9" data-name="Maxlite 5 Compact"></table></div>
-<p class="src">Size, weight and capacity from <a href="https://travelpro.com/products/maxlite%c2%ae-5-compact-carry-on-spinner-orchid-pink">Travelpro</a>.</p>
+<p class="src">Size, weight and capacity from <a href="https://travelpro.com/products/maxlite%C2%AE-5-compact-carry-on-expandable-spinner">Travelpro</a>.</p>
 </div>
 
 <div class="bag">
@@ -309,11 +309,11 @@ CARRY = """
 <div class="scroll"><table>
 <thead><tr><th>Bag</th><th>Published size</th><th>Over by</th></tr></thead>
 <tbody>
-<tr><td>Away The Carry-On</td><td class="n">21.7 × 14.4 × 9 in</td><td>0.4 in too wide</td></tr>
+<tr><td>Away The Carry-On 3</td><td class="n">22.1 × 14.5 × 9.1 in</td><td>0.5 in too wide, 0.1 in too tall and too deep</td></tr>
 <tr><td>Samsonite Freeform Carry-On</td><td class="n">23 × 15 × 10 in</td><td>1 in on every side</td></tr>
 <tr><td>Solgaard Carry-On Closet (22.4 in)</td><td class="n">22.4 × 14.6 × 9.6 in</td><td>0.4 to 0.6 in on every side</td></tr>
 </tbody></table></div>
-<p class="src">Sizes from <a href="https://awaytravel.com/products/carry-on">Away</a>, <a href="https://shop.samsonite.com/luggage/carry-on-luggage/freeform-carry-on-spinner/782551041.html">Samsonite</a> and <a href="https://solgaardhelpcenter.gorgias.help/en-US/what-are-the-dimensions-and-weights-of-each-piece-of-luggage-115698">Solgaard</a>.</p>
+<p class="src">Sizes from <a href="https://www.awaytravel.com/pages/compare-carry-ons">Away</a>, <a href="https://shop.samsonite.com/luggage/carry-on-luggage/freeform-carry-on-spinner/782551041.html">Samsonite</a> and <a href="https://solgaardhelpcenter.gorgias.help/en-US/what-are-the-dimensions-and-weights-of-each-piece-of-luggage-115698">Solgaard</a>.</p>
 
 <h2>Flying to Europe too?</h2>
 <p>A 22 × 14 × 9 inch bag fits British Airways, but Air France, KLM and Lufthansa allow 55 cm of height, so a 56 cm bag is just over. Ryanair's paid overhead bag allows only 20 cm of depth. Put your trip into the <a href="/#checker">bag checker</a> to see the one size that clears every airline.</p>
@@ -374,7 +374,7 @@ AIRLINES = [
   f=["Every fare includes one small personal bag of up to 40 × 30 × 20 cm, which must fit under the seat.","The overhead bag of up to 55 × 40 × 20 cm and 10 kg comes only with Priority & 2 Cabin Bags.","Bags that don't fit Ryanair's sizer are refused at the gate or moved to the hold for a fee."]),
  dict(n="easyJet",s="easyjet",full="easyJet",r="Europe",ci=[56,45,25],ciKg=15,pi=[45,36,20],piKg=15,w="Most generous free under-seat bag of the budget airlines.",
   u="https://www.easyjet.com/en/help/baggage/cabin-bags",
-  f=["Every fare includes one under-seat bag of up to 45 × 36 × 20 cm and 15 kg, the most generous free bag of the budget airlines.","The large cabin bag of up to 56 × 45 × 25 cm is paid, or included with Up Front and Extra Legroom seats and easyJet Plus."]),
+  f=["Every fare includes one under-seat bag of up to 45 × 36 × 20 cm and 15 kg, the most generous free bag of the budget airlines.","The large cabin bag of up to 56 × 45 × 25 cm and 15 kg is paid, or included with easyJet Plus membership and the Inclusive Plus fare. Booking an Up Front or Extra Legroom seat on its own does not include it."]),
  dict(n="Wizz Air",s="wizz-air",full="Wizz Air",r="Europe",ci=[55,40,23],ciKg=10,pi=[40,30,20],piKg=10,w="Overhead bag needs Wizz Priority.",
   u="https://wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/cabin-baggage",
   f=["Every fare includes one under-seat bag of up to 40 × 30 × 20 cm and 10 kg.","The overhead trolley bag of up to 55 × 40 × 23 cm and 10 kg comes only with Wizz Priority or a bundle that includes it."]),
