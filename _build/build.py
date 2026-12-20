@@ -637,7 +637,7 @@ Thank you,
 <li><b>Escalate.</b> If the airline won't pay, <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">file a complaint with the US Department of Transportation</a>. If you paid by card, you can also ask your card company to dispute the charge.</li>
 </ol>
 
-<p><b>Flying American or Delta?</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a> and <a href="/guides/delta-delays-cancellations/">Delta</a>.</p>
+<p><b>Airline by airline.</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a>, <a href="/guides/delta-delays-cancellations/">Delta</a>, <a href="/guides/united-airlines-delays-cancellations/">United</a>, <a href="/guides/southwest-delays-cancellations/">Southwest</a>, <a href="/guides/alaska-hawaiian-delays-cancellations/">Alaska and Hawaiian</a>, <a href="/guides/jetblue-delays-cancellations/">JetBlue</a>, <a href="/guides/frontier-delays-cancellations/">Frontier</a> and <a href="/guides/allegiant-delays-cancellations/">Allegiant</a>.</p>
 
 <h3>A US refund request you can copy</h3>
 <pre class="letter" id="usletter">Subject: Refund request, flight [FLIGHT NUMBER] on [DATE], booking [REFERENCE]
@@ -775,8 +775,8 @@ function show(){
       if(!c.includes("h"))h+='<p>'+NAME[S.air]+' doesn\\'t promise a hotel, so book the cheapest option you can and ask anyway.</p>';
     }
   }
-  if(S.air==="american")h+='<p><a href="/guides/american-airlines-delays-cancellations/">Read our American guide</a> for what to say and how to follow up.</p>';
-  if(S.air==="delta")h+='<p><a href="/guides/delta-delays-cancellations/">Read our Delta guide</a> for what to say and how to follow up.</p>';
+  const GUIDE={american:"american-airlines",delta:"delta",united:"united-airlines",southwest:"southwest",alaska:"alaska-hawaiian",hawaiian:"alaska-hawaiian",jetblue:"jetblue",frontier:"frontier",allegiant:"allegiant"};
+  if(GUIDE[S.air])h+='<p><a href="/guides/'+GUIDE[S.air]+'-delays-cancellations/">Read our '+NAME[S.air]+' guide</a> for what to say and how to follow up.</p>';
   if(S.scope==="intl")h+='<p class="mut">Flying to or from Europe? If your flight left from Europe, or flew into Europe on a European airline, the <a href="#dc">European checker</a> may get you cash on top.</p>';
   box.innerHTML=h;
 }
@@ -800,8 +800,14 @@ page("guides/flight-delay-compensation",
      DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS + US_JS)
 
 # ---------- Guides: getting taken care of on US airlines ----------
-def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip, full=None):
-    full = full or name
+def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip, full=None,
+                  plan_row=None, ask=None, plan_read=True, promise_src=None):
+    full = full or {"Southwest":"Southwest Airlines","Frontier":"Frontier Airlines","Allegiant":"Allegiant Air"}.get(name, name)
+    plan_row = plan_row or f"Meals, a hotel and rebooking, but only when {name} caused the problem (crew, maintenance, its own systems)."
+    ask = ask or f"a meal voucher, a hotel and transport for tonight if I can't fly until tomorrow, and a seat on the next flight, on a partner airline if {name} doesn't have one soon"
+    promise_src = promise_src or f'From <a href="{plan_url}">{name}\'s customer service plan</a> ({plan_date}). If the delay is from weather or air traffic control, these aren\'t promised.'
+    basic = (f"The refund rule covers every fare, and we found nothing in {name}'s plan that leaves basic economy out of its promises." if plan_read
+             else "The refund rule covers every fare.")
     body = f"""
 <div class="short">
 <p><b>The short answer.</b> {short}</p>
@@ -812,14 +818,14 @@ def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extr
 <thead><tr><th>Layer</th><th>What it covers</th><th>Can you count on it?</th></tr></thead>
 <tbody>
 <tr><td><b>US law</b></td><td>A full refund if the flight is cancelled or changed by 3 hours or more (6 hours or more on international trips) and you choose not to fly. Applies even for weather.</td><td class="yes">Yes</td></tr>
-<tr><td><b>{name}'s own plan</b></td><td>Meals, a hotel and rebooking, but only when {name} caused the problem (crew, maintenance, its own systems).</td><td class="yes">Yes, it has to honor its plan</td></tr>
+<tr><td><b>{name}'s own plan</b></td><td>{plan_row}</td><td class="yes">Yes, it has to honor its plan</td></tr>
 <tr><td><b>The agent's call</b></td><td>Extra miles, travel credits, upgrades, a better hotel, help when weather caused it.</td><td class="open">Not promised, so it depends on who you talk to</td></tr>
 </tbody></table></div>
 <p>The trouble most people run into is the gap between the second and third layers. The plan is written down, so you can ask for it by name. Everything else is a favor.</p>
 
 <h2>What {name} promises when it caused the problem</h2>
 {promises}
-<p class="src">From <a href="{plan_url}">{name}'s customer service plan</a> ({plan_date}). If the delay is from weather or air traffic control, these aren't promised.</p>
+<p class="src">{promise_src}</p>
 
 <h2>What to do at the airport, in order</h2>
 <ol>
@@ -835,7 +841,7 @@ def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extr
 <h3>What to say</h3>
 <pre class="letter">"My flight [NUMBER] to [CITY] is [delayed / cancelled]. Is this within {name}'s control?
 
-If it is: under {name}'s customer service plan, I'm asking for a meal voucher, a hotel and transport for tonight if I can't fly until tomorrow, and a seat on the next flight, on a partner airline if {name} doesn't have one soon.
+If it is: under {name}'s customer service plan, I'm asking for {ask}.
 
 Can you note the reason and what you've given me on my reservation?"
 
@@ -871,7 +877,7 @@ Thank you,
 
 <h2>Know before you fly</h2>
 <ul>
-<li><b>Basic economy still counts.</b> The refund rule covers every fare, and we found nothing in {name}'s plan that leaves basic economy out of its promises. Travelers report that elite members and premium cabins often get faster help and more goodwill, but that isn't promised.</li>
+<li><b>Basic economy still counts.</b> {basic} Travelers report that elite members and premium cabins often get faster help and more goodwill, but that isn't promised.</li>
 <li><b>Flying the new flight ends your refund right</b> for the ticket, so decide before you take it.</li>
 <li><b>Weather is the gray area.</b> Airlines don't have to pay for meals or hotels when weather is the cause, and travelers report being told "weather" when the cause turned out to be a late crew or aircraft. Ask, and note what you're told.</li>
 <li>Not sure what you're owed? Use our <a href="/guides/flight-delay-compensation/#us">flight delay checker</a>.</li>
@@ -925,10 +931,110 @@ airline_guide("delta-delays-cancellations", "Delta",
   """<p class="mut"><b>Travelers' tips for Delta:</b> Delta often rebooks you automatically, so check the Fly Delta app before you queue; you can change the new flight there. If you're still in the air and might miss a connection, you can use the app over the plane's Wi-Fi to see options. If you have Sky Club access, the agents there can help with a shorter line.</p>""",
   """<li><b>Ask for what the plan allows.</b> Delta's plan says agents may offer travel credits or miles when it's warranted, so ask directly in your letter.</li>""")
 
+airline_guide("united-airlines-delays-cancellations", "United",
+  "https://www.united.com/ual/en/us/fly/customer-commitment.html", "this page only loads in a browser, so we checked it through the Department of Transportation's list",
+  "If United caused the delay or cancellation, it commits to a meal voucher after 3 hours, a hotel and transport if you're stuck overnight, and a seat on another airline when that gets you there sooner. United doesn't commit to miles or credits, but agents sometimes offer them. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal voucher when a delay or cancellation it caused leaves you waiting 3 hours or more.</li>
+<li><b>Hotel and transport:</b> a hotel and a ride to it if you're stuck overnight. If no partner hotel is available, travelers report United may pay back reasonable costs.</li>
+<li><b>Rebooking:</b> the next United flight at no cost, and a partner or other airline when that's the better option.</li>
+<li><b>Miles or credits:</b> not promised. Travelers report agents sometimes offer a travel credit or miles, so it's worth asking.</li>
+</ul>""",
+  """<li><a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/airline-customer-service-dashboard-html">US Department of Transportation airline dashboard</a>: what United commits to</li>
+<li><a href="https://www.nerdwallet.com/article/travel/united-flight-delays">NerdWallet</a> (updated October 2026): rebooking in the United app and Agent on Demand</li>""",
+  """<p class="mut"><b>Travelers' tips for United:</b> the United app lets you rebook yourself, and its Agent on Demand feature connects you with an agent by chat or video for flights in the next 24 hours, often faster than the airport line. Kiosks can rebook you too.</p>""",
+  """<li><b>Ask for a goodwill gesture.</b> United doesn't promise miles or credits, but travelers report getting them after a polite written complaint.</li>""",
+  full="United Airlines", plan_read=False,
+  promise_src='From the <a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/airline-customer-service-dashboard-html">Department of Transportation\'s airline list</a>. <a href="https://www.united.com/ual/en/us/fly/customer-commitment.html">United\'s own commitment page</a> only loads in a browser, so check it for the latest. If the delay is from weather or air traffic control, these aren\'t promised.')
+
+airline_guide("southwest-delays-cancellations", "Southwest",
+  "https://www.southwest.com/swa-resources/pdfs/corporate-commitments/customer-service-plan.pdf", "effective October 16, 2026",
+  "If Southwest caused it and you arrived 3 or more hours late, you can claim a travel voucher of at least $75 on its delay form, up to a year later. It also gives a meal voucher after 3 hours and a hotel if you're stuck overnight, but only when you ask. Southwest only rebooks you on its own flights. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal voucher on request when you're delayed 3 hours or more. If no voucher or vendor is available, Southwest says it will pay back reasonable meal costs.</li>
+<li><b>Hotel:</b> on request, if you're stuck overnight and live elsewhere, or reasonable costs paid back.</li>
+<li><b>Transport:</b> a voucher on request if the hotel has no shuttle, or reasonable costs paid back.</li>
+<li><b>Rebooking:</b> the next Southwest flight at no cost. Southwest doesn't promise a seat on another airline.</li>
+<li><b>Travel voucher:</b> at least $75, transferable, if Southwest cancelled or delayed your flight within 7 days of departure and you arrived 3 or more hours late. You have to ask for it on <a href="https://www.southwest.com/DelayForm">Southwest's delay form</a> within one year.</li>
+</ul>
+<p>When weather, air traffic control or a security problem causes it, Southwest's plan only promises to rebook you.</p>""",
+  "",
+  """<p class="mut"><b>Tip:</b> most Southwest extras say "upon request", so ask for each one by name. The $75 voucher is easy to miss: it isn't automatic, so fill in the delay form after you land.</p>""",
+  """<li><b>Claim your voucher.</b> If you arrived 3 or more hours late because of Southwest, request your voucher of at least $75 on <a href="https://www.southwest.com/DelayForm">Southwest's delay form</a>. You have one year.</li>""",
+  plan_row="A meal voucher, a hotel and transport on request, and a travel voucher of at least $75, but only when Southwest caused the problem.",
+  ask="a meal voucher, a hotel and transport for tonight if I can't fly until tomorrow, and a seat on the next Southwest flight. I'll also be claiming the travel voucher on your delay form")
+
+airline_guide("alaska-hawaiian-delays-cancellations", "Alaska",
+  "https://www.alaskaair.com/content/about-us/customer-commitment/customer-commitment-delay-care", "no date shown",
+  "If Alaska caused a delay of 3 hours or more, you can choose a discount code of at least $50 or at least 2,000 miles, plus a meal. It also gives a hotel if you're stuck overnight more than 100 miles from home, and a partner airline if it has nothing until the next day. Hawaiian Airlines is now part of the same company. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal for each ticketed passenger when a delay or wait reaches 3 hours.</li>
+<li><b>Hotel and transport:</b> a hotel if you're stuck overnight at an airport 100 miles or more from home, plus a ride there and back. If no voucher hotel is available, Alaska pays back reasonable costs.</li>
+<li><b>Rebooking:</b> the next Alaska flight at no cost, or a partner airline in the same cabin if Alaska has nothing until the next day.</li>
+<li><b>Compensation:</b> for a delay of 3 hours or more, your choice of a discount code worth at least $50 (good for a year) or at least 2,000 miles. Alaska says the amount depends on how long the delay was.</li>
+<li><b>A phone call:</b> help calling your destination if the delay is an hour or more.</li>
+</ul>
+<p>None of this applies when weather, air traffic control or another event outside Alaska's control affects any city on your trip.</p>
+<p><b>Flying Hawaiian?</b> Hawaiian's customer service page is now shared with Alaska, but its full text only loads in a browser, so we couldn't read it. The Department of Transportation's list shows Hawaiian making the same kinds of promises: meals, hotel, another airline, and credit or miles. Check Hawaiian's plan before you count on the amounts above.</p>""",
+  """<li><a href="https://www.hawaiianairlines.com/about-us/customer-service-plan">Hawaiian Airlines customer service plan</a>: shared with Alaska</li>
+<li><a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/airline-customer-service-dashboard-html">US Department of Transportation airline dashboard</a>: what Hawaiian commits to</li>""",
+  """<p class="mut"><b>Tip:</b> when you're offered compensation, you choose between the discount code and the miles. Pick the one you'll actually use.</p>""",
+  """<li><b>Ask for the compensation you're due.</b> If you weren't offered the discount code or miles at the airport, ask for them in your letter.</li>""",
+  full="Alaska Airlines and Hawaiian Airlines",
+  plan_row="Meals, a hotel, rebooking and a discount code or miles, but only when Alaska caused the problem.",
+  ask="a meal, a hotel and transport for tonight if I can't fly until tomorrow, a seat on a partner airline if Alaska has nothing until tomorrow, and my choice of the discount code or miles")
+
+airline_guide("jetblue-delays-cancellations", "JetBlue",
+  "https://www.jetblue.com/customer-assurance/customer-bill-of-rights", "no date shown",
+  "If JetBlue caused a delay of 3 hours or more, it gives a $12 digital food credit and a hotel if you're stuck overnight. TrueBlue members also get 5,000 points for a controllable delay over 3 hours or a last-minute cancellation. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a $12 digital food credit for each ticketed passenger when something JetBlue controls makes you arrive 3 hours or more late.</li>
+<li><b>Hotel:</b> a room at a JetBlue-contracted hotel if you're stuck overnight away from home, based on availability. If none is available, JetBlue pays back reasonable hotel and transport costs if you send receipts within 10 days.</li>
+<li><b>Rebooking:</b> another JetBlue flight within five days at no cost, or a full refund. JetBlue's page doesn't mention other airlines, though the Department of Transportation's list says it commits to rebooking on another airline, so ask.</li>
+<li><b>TrueBlue points:</b> 5,000 points for members when JetBlue's own delay passes 3 hours, or when it cancels less than 4 hours before departure. Non-members get nothing here.</li>
+</ul>""",
+  """<li><a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/airline-customer-service-dashboard-html">US Department of Transportation airline dashboard</a>: JetBlue's commitment to rebook on another airline</li>""",
+  """<p class="mut"><b>Tip:</b> the points only go to TrueBlue members. Joining is free, so if you fly JetBlue, sign up before you travel. We couldn't confirm whether joining after a delay counts.</p>""",
+  """<li><b>Send hotel receipts fast.</b> JetBlue asks for them within 10 days.</li>""",
+  plan_row="A food credit, a hotel and TrueBlue points for members, but only when JetBlue caused the problem.",
+  ask="the $12 food credit, a hotel and transport for tonight if I can't fly until tomorrow, a seat on the next flight, on another airline if JetBlue doesn't have one soon, and my TrueBlue points")
+
+airline_guide("frontier-delays-cancellations", "Frontier",
+  "https://flyfrontier.com/legal/customer-service-plan", "no date shown",
+  "Frontier promises less than most. If it caused a delay or cancellation of 3 hours or more, you get a meal voucher and the next Frontier flight, but its plan doesn't promise a hotel, transport, another airline or any compensation. A full refund is your strongest option: you're owed one if the flight is cancelled or delayed 3 hours or more and you decide not to fly, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal voucher for a delay of 3 hours or more, or a cancellation that moves you to a flight 3 or more hours later.</li>
+<li><b>Rebooking:</b> the next available Frontier flight at no cost. No other airlines.</li>
+<li><b>Refund:</b> the unused part of your ticket, on request, for a cancellation or a delay over 3 hours. Frontier says it processes refunds within 7 business days.</li>
+<li><b>Hotel and transport:</b> not mentioned in the plan.</li>
+<li><b>Compensation:</b> Frontier says it doesn't offer compensation for weather, air traffic control or other events outside its control, and its plan lists none for delays it causes.</li>
+</ul>""",
+  "",
+  """<p class="mut"><b>Tip:</b> since Frontier doesn't promise a hotel, have a backup plan for an overnight delay. If you paid with a travel credit card, check whether its trip delay benefit covers a hotel. And because Frontier only rebooks on its own flights, which may be a day or more away, a refund plus a ticket on another airline can be the faster way home.</p>""",
+  """<li><b>Ask anyway.</b> The plan doesn't promise a hotel or goodwill credit, but a polite written request costs nothing.</li>""",
+  plan_row="A meal voucher and the next Frontier flight, but only when Frontier caused the problem. No hotel is promised.",
+  ask="a meal voucher and a seat on the next Frontier flight. If that's not soon enough, I'd like a full refund instead")
+
+airline_guide("allegiant-delays-cancellations", "Allegiant",
+  "https://www.allegiantair.com/customer-service-plan", "effective May 21, 2024",
+  "If Allegiant caused a delay or cancellation, its plan promises a meal voucher after 3 hours, a hotel when one is available, and rebooking on its next flight or a partner airline. Allegiant often flies a route only a few times a week, so the next flight can be days away. If you'd rather not fly, you're owed a full refund, including taxes and extra fees, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal voucher for use in the airport, or a meal and drink, when you're delayed 3 hours or more.</li>
+<li><b>Hotel:</b> a hotel when one is available. If not, Allegiant pays or pays back reasonable overnight costs, which may need receipts.</li>
+<li><b>Transport:</b> reasonable costs paid back if no ride to the hotel is provided.</li>
+<li><b>Rebooking:</b> the next available Allegiant flight, which may leave from a nearby airport, or the next flight on an Allegiant partner airline, at no cost.</li>
+<li><b>Refund:</b> if you decline rebooking, a full refund including taxes and extra fees, back to how you paid.</li>
+</ul>""",
+  "",
+  """<p class="mut"><b>Tip:</b> ask how many days the next Allegiant flight is. If it's too far off, ask about the partner airline option, or take the refund and book elsewhere.</p>""",
+  "",
+  plan_row="A meal voucher, a hotel when available and rebooking, but only when Allegiant caused the problem.",
+  ask="a meal voucher, a hotel and transport for tonight if I can't fly until tomorrow, and a seat on the next flight, on a partner airline if the next Allegiant flight is days away")
+
 # ---------- favicon, robots, sitemap ----------
 (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
-urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "guides/flight-delay-compensation/", "guides/american-airlines-delays-cancellations/", "guides/delta-delays-cancellations/", "about/", "disclosure/", "privacy/"]
+urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "guides/flight-delay-compensation/", "guides/american-airlines-delays-cancellations/", "guides/delta-delays-cancellations/", "guides/united-airlines-delays-cancellations/", "guides/southwest-delays-cancellations/", "guides/alaska-hawaiian-delays-cancellations/", "guides/jetblue-delays-cancellations/", "guides/frontier-delays-cancellations/", "guides/allegiant-delays-cancellations/", "about/", "disclosure/", "privacy/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
 (SITE / "sitemap.xml").write_text(sm)
 print("built")

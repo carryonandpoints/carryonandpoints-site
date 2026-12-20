@@ -140,7 +140,7 @@ Thank you,
 <li><b>Escalate.</b> If the airline won't pay, <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">file a complaint with the US Department of Transportation</a>. If you paid by card, you can also ask your card company to dispute the charge.</li>
 </ol>
 
-<p><b>Flying American or Delta?</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a> and <a href="/guides/delta-delays-cancellations/">Delta</a>.</p>
+<p><b>Airline by airline.</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a>, <a href="/guides/delta-delays-cancellations/">Delta</a>, <a href="/guides/united-airlines-delays-cancellations/">United</a>, <a href="/guides/southwest-delays-cancellations/">Southwest</a>, <a href="/guides/alaska-hawaiian-delays-cancellations/">Alaska and Hawaiian</a>, <a href="/guides/jetblue-delays-cancellations/">JetBlue</a>, <a href="/guides/frontier-delays-cancellations/">Frontier</a> and <a href="/guides/allegiant-delays-cancellations/">Allegiant</a>.</p>
 
 <h3>A US refund request you can copy</h3>
 <pre class="letter" id="usletter">Subject: Refund request, flight [FLIGHT NUMBER] on [DATE], booking [REFERENCE]
@@ -264,8 +264,8 @@ function show(){
       if(!c.includes("h"))h+='<p>'+NAME[S.air]+' doesn\'t promise a hotel, so book the cheapest option you can and ask anyway.</p>';
     }
   }
-  if(S.air==="american")h+='<p><a href="/guides/american-airlines-delays-cancellations/">Read our American guide</a> for what to say and how to follow up.</p>';
-  if(S.air==="delta")h+='<p><a href="/guides/delta-delays-cancellations/">Read our Delta guide</a> for what to say and how to follow up.</p>';
+  const GUIDE={american:"american-airlines",delta:"delta",united:"united-airlines",southwest:"southwest",alaska:"alaska-hawaiian",hawaiian:"alaska-hawaiian",jetblue:"jetblue",frontier:"frontier",allegiant:"allegiant"};
+  if(GUIDE[S.air])h+='<p><a href="/guides/'+GUIDE[S.air]+'-delays-cancellations/">Read our '+NAME[S.air]+' guide</a> for what to say and how to follow up.</p>';
   if(S.scope==="intl")h+='<p class="mut">Flying to or from Europe? If your flight left from Europe, or flew into Europe on a European airline, the <a href="#dc">European checker</a> may get you cash on top.</p>';
   box.innerHTML=h;
 }
