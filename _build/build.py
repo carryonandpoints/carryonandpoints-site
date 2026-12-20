@@ -637,6 +637,8 @@ Thank you,
 <li><b>Escalate.</b> If the airline won't pay, <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">file a complaint with the US Department of Transportation</a>. If you paid by card, you can also ask your card company to dispute the charge.</li>
 </ol>
 
+<p><b>Flying American or Delta?</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a> and <a href="/guides/delta-delays-cancellations/">Delta</a>.</p>
+
 <h3>A US refund request you can copy</h3>
 <pre class="letter" id="usletter">Subject: Refund request, flight [FLIGHT NUMBER] on [DATE], booking [REFERENCE]
 
@@ -773,6 +775,8 @@ function show(){
       if(!c.includes("h"))h+='<p>'+NAME[S.air]+' doesn\\'t promise a hotel, so book the cheapest option you can and ask anyway.</p>';
     }
   }
+  if(S.air==="american")h+='<p><a href="/guides/american-airlines-delays-cancellations/">Read our American guide</a> for what to say and how to follow up.</p>';
+  if(S.air==="delta")h+='<p><a href="/guides/delta-delays-cancellations/">Read our Delta guide</a> for what to say and how to follow up.</p>';
   if(S.scope==="intl")h+='<p class="mut">Flying to or from Europe? If your flight left from Europe, or flew into Europe on a European airline, the <a href="#dc">European checker</a> may get you cash on top.</p>';
   box.innerHTML=h;
 }
@@ -795,10 +799,135 @@ page("guides/flight-delay-compensation",
      "Last checked December 2026",
      DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS + US_JS)
 
+# ---------- Guides: getting taken care of on US airlines ----------
+def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip):
+    body = f"""
+<div class="short">
+<p><b>The short answer.</b> {short}</p>
+</div>
+
+<h2>Three layers: the law, the promise, and the agent</h2>
+<div class="scroll"><table>
+<thead><tr><th>Layer</th><th>What it covers</th><th>Can you count on it?</th></tr></thead>
+<tbody>
+<tr><td><b>US law</b></td><td>A full refund if the flight is cancelled or changed by 3 hours or more (6 hours or more on international trips) and you choose not to fly. Applies even for weather.</td><td class="yes">Yes</td></tr>
+<tr><td><b>{name}'s own plan</b></td><td>Meals, a hotel and rebooking, but only when {name} caused the problem (crew, maintenance, its own systems).</td><td class="yes">Yes, it has to honor its plan</td></tr>
+<tr><td><b>The agent's call</b></td><td>Extra miles, travel credits, upgrades, a better hotel, help when weather caused it.</td><td class="open">Not promised, so it depends on who you talk to</td></tr>
+</tbody></table></div>
+<p>The trouble most people run into is the gap between the second and third layers. The plan is written down, so you can ask for it by name. Everything else is a favor.</p>
+
+<h2>What {name} promises when it caused the problem</h2>
+{promises}
+<p class="src">From <a href="{plan_url}">{name}'s customer service plan</a> ({plan_date}). If the delay is from weather or air traffic control, these aren't promised.</p>
+
+<h2>What to do at the airport, in order</h2>
+<ol>
+<li><b>Find out the cause.</b> Ask: "Is this delay within {name}'s control?" Check the app and any text or email too. The answer decides what you're owed, so write it down or take a screenshot.</li>
+<li><b>Rebook yourself first.</b> Open the {name} app while you wait. It often shows new flights before the line moves, and you can take a seat in a few taps.</li>
+<li><b>Work two lines at once.</b> Stand in the agent line and call {name} on the phone at the same time. Take whichever answers first.</li>
+<li><b>Ask for the plan by name.</b> Use the words below. Agents respond better to "your customer service plan says" than to "can you do anything for me?"</li>
+<li><b>Get it in writing.</b> Ask the agent to note the reason and what they gave you on your reservation, and keep every voucher and email.</li>
+<li><b>Keep every receipt.</b> If you pay for a meal, hotel or taxi because no voucher came, you can ask for it back later.</li>
+</ol>
+{tips_extra}
+
+<h3>What to say</h3>
+<pre class="letter">"My flight [NUMBER] to [CITY] is [delayed / cancelled]. Is this within {name}'s control?
+
+If it is: under {name}'s customer service plan, I'm asking for a meal voucher, a hotel and transport for tonight if I can't fly until tomorrow, and a seat on the next flight, on a partner airline if {name} doesn't have one soon.
+
+Can you note the reason and what you've given me on my reservation?"
+
+If you decide not to fly:
+"I'd like a full refund to my card for the unused flight, not a travel credit."</pre>
+<p>If the answer is no and you think the delay was {name}'s fault, ask calmly: "Can you show me where the plan says this doesn't apply? I'd like to speak with a supervisor." Polite and specific works better than angry and general, and the next agent may give a different answer.</p>
+
+<h2>After the trip</h2>
+<ol>
+<li><b>Write to {name}.</b> Use its customer relations or complaint form. Keep it short: what happened, the cause you were told, what the plan promises, what you're asking for, and your receipts. The letter below has it all.</li>
+{after_trip}
+<li><b>If a refund you're owed doesn't come,</b> <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">file a complaint with the US Department of Transportation</a>. Airlines have to answer those. If you paid by card, you can also ask your card company to dispute the charge.</li>
+<li><b>Check your credit card.</b> Some travel cards pay back meals and hotels after a long delay, even for weather, if you paid for the ticket with that card. Look for "trip delay" in your card's benefits guide.</li>
+</ol>
+
+<h3>A complaint letter you can copy</h3>
+<pre class="letter">Subject: Flight [NUMBER] on [DATE], booking [REFERENCE]
+
+Hello,
+
+My flight [NUMBER] from [FROM] to [TO] on [DATE] was [delayed by HOURS hours / cancelled]. At the airport I was told the cause was [REASON], which was within {name}'s control.
+
+Under {name}'s customer service plan, I should have received [a meal voucher / a hotel and transport / rebooking on a partner airline]. Instead [WHAT HAPPENED]. I paid [AMOUNT] for [meals / a hotel / transport], and the receipts are attached.
+
+I'm asking {name} to:
+1. Reimburse [AMOUNT] for these costs.
+2. [Refund my unused ticket of AMOUNT to my card, if you didn't fly.]
+3. Consider a goodwill gesture for the disruption.
+
+Thank you,
+[YOUR NAME]
+[PHONE OR EMAIL]</pre>
+
+<h2>Know before you fly</h2>
+<ul>
+<li><b>Basic economy still counts.</b> The refund rule covers every fare, and {name}'s plan doesn't leave basic economy out of its promises. Travelers report that elite members and premium cabins often get faster help and more goodwill, but that isn't promised.</li>
+<li><b>Flying the new flight ends your refund right</b> for the ticket, so decide before you take it.</li>
+<li><b>Weather is the gray area.</b> Airlines don't have to pay for meals or hotels when weather is the cause, and travelers report being told "weather" when the cause turned out to be a late crew or aircraft. Ask, and note what you're told.</li>
+<li>Not sure what you're owed? Use our <a href="/guides/flight-delay-compensation/#us">flight delay checker</a>.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="{plan_url}">{name} customer service plan</a> ({plan_date}): what {name} promises when it causes a delay or cancellation</li>
+<li><a href="https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule">US Department of Transportation</a>: the refund rule</li>
+<li><a href="https://www.transportation.gov/flighthelp">US Department of Transportation flight help</a>: ask staff about meals and hotels; status updates within 30 minutes</li>
+{sources_extra}
+</ul>
+<p class="src">The steps marked as travelers' tips come from what passengers commonly report, not from {name}. This is a plain-language guide, not legal advice. {name} can change its plan, so check the latest version.</p>
+"""
+    page(f"guides/{slug}",
+         f"{name} delayed or cancelled flight: what you're owed and how to get it",
+         f"What {name} has to give you when a flight is delayed or cancelled, what it promises, what to say to the agent, and a complaint letter to copy.",
+         f"{name} delayed or cancelled your flight? Here's how to get taken care of",
+         f"What the law requires, what {name} promises in writing, what to say at the airport, and how to follow up after.",
+         "Last checked December 2026",
+         body, extra_head=DELAY_HEAD)
+
+airline_guide("american-airlines-delays-cancellations", "American",
+  "https://www.aa.com/i18n/customer-service/support/customer-service-plan.html", "updated August 26, 2026",
+  "If American caused the delay or cancellation, its own written plan promises a food and beverage credit after 3 hours, a hotel and transport if you're stuck overnight, and a seat on a partner airline if it has nothing until the next day. You often have to ask for these by name. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Food and drink:</b> a food and beverage credit, on request, when you're delayed 3 hours or more past your scheduled departure. Reports from November 2026 put the standard credit at $12.</li>
+<li><b>Hotel:</b> a voucher for an approved hotel if you're stuck overnight away from home. If no voucher is available, American says it will pay back reasonable hotel costs.</li>
+<li><b>Transport:</b> a shuttle or ride to the hotel and back, or the cost of it.</li>
+<li><b>Rebooking:</b> the next American flight with seats, at no cost. If there's nothing until the next day, a partner airline.</li>
+<li><b>Updates:</b> news about a delay or cancellation within 30 minutes of American knowing about it.</li>
+</ul>
+<p>American's plan says plainly that when weather or other events beyond its control cause the problem, you pay for your own hotel and meals.</p>
+<p>Since late October 2026, reports say American's system sends hotel offers and food credits automatically for some overnight delays. Check the app and your texts before you queue.</p>""",
+  """<li><a href="https://viewfromthewing.com/american-airlines-updates-vouchers-for-stranded-passengers-but-tells-employees-there-may-be-fewer-hotel-choices/">View from the Wing</a> (November 2026): the $12 credit and automatic hotel offers</li>""",
+  """<p class="mut"><b>Travelers' tips for American:</b> if the US phone line has a long wait, travelers often report shorter waits on American's lines in other countries, which can rebook the same ticket. If you have Admirals Club access, the agents inside can rebook you, usually with a much shorter line.</p>""",
+  """<li><b>Ask for a goodwill gesture.</b> American's plan doesn't promise miles or travel credits for delays, but travelers report getting them after a polite written complaint, especially for long or repeated problems.</li>""")
+
+airline_guide("delta-delays-cancellations", "Delta",
+  "https://www.delta.com/us/en/legal/customer-commitment", "effective October 24, 2024",
+  "If Delta caused the delay or cancellation, its written plan promises a meal or meal voucher after 3 hours, a hotel and transport if you're stuck overnight, and a seat on a partner airline if it has no flight for you. Its plan also says agents may offer travel credits, miles or gift cards when it makes sense. If you'd rather not fly after a cancellation or a 3 hour delay, you're owed a full refund, even for weather.",
+  """<ul>
+<li><b>Meals:</b> a meal or meal voucher if a delay or cancellation leaves you waiting 3 hours or more past your scheduled departure.</li>
+<li><b>Hotel:</b> a room at a Delta-contracted hotel if you're stuck overnight away from home, based on availability. If none is available and you book your own, Delta says it will pay back reasonable costs.</li>
+<li><b>Transport:</b> a ride to the hotel and back, or the cost of it.</li>
+<li><b>Rebooking:</b> the next available Delta flight at no cost, or a partner airline if Delta has nothing.</li>
+<li><b>Extras at the agent's choice:</b> Delta's plan says agents may offer gift cards, travel credits or miles for SkyMiles members when the situation calls for it. It isn't promised, but it's written down, so it's fair to ask.</li>
+<li><b>Refunds:</b> to your card, usually within 7 business days.</li>
+</ul>""",
+  """<li><a href="https://www.nerdwallet.com/travel/learn/delta-flight-delay-compensation">NerdWallet</a> (updated November 2025): rebooking in the Delta app, including over onboard Wi-Fi</li>""",
+  """<p class="mut"><b>Travelers' tips for Delta:</b> Delta often rebooks you automatically, so check the Fly Delta app before you queue; you can change the new flight there. If you're still in the air and might miss a connection, you can use the app over the plane's Wi-Fi to see options. If you have Sky Club access, the agents there can help with a shorter line.</p>""",
+  """<li><b>Ask for what the plan allows.</b> Delta's plan says agents may offer travel credits or miles when it's warranted, so ask directly in your letter.</li>""")
+
 # ---------- favicon, robots, sitemap ----------
 (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
-urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "guides/flight-delay-compensation/", "about/", "disclosure/", "privacy/"]
+urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "guides/flight-delay-compensation/", "guides/american-airlines-delays-cancellations/", "guides/delta-delays-cancellations/", "about/", "disclosure/", "privacy/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
 (SITE / "sitemap.xml").write_text(sm)
 print("built")

@@ -140,6 +140,8 @@ Thank you,
 <li><b>Escalate.</b> If the airline won't pay, <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">file a complaint with the US Department of Transportation</a>. If you paid by card, you can also ask your card company to dispute the charge.</li>
 </ol>
 
+<p><b>Flying American or Delta?</b> Our step-by-step guides cover what each airline promises, what to say at the airport and how to follow up: <a href="/guides/american-airlines-delays-cancellations/">American</a> and <a href="/guides/delta-delays-cancellations/">Delta</a>.</p>
+
 <h3>A US refund request you can copy</h3>
 <pre class="letter" id="usletter">Subject: Refund request, flight [FLIGHT NUMBER] on [DATE], booking [REFERENCE]
 
@@ -262,6 +264,8 @@ function show(){
       if(!c.includes("h"))h+='<p>'+NAME[S.air]+' doesn\'t promise a hotel, so book the cheapest option you can and ask anyway.</p>';
     }
   }
+  if(S.air==="american")h+='<p><a href="/guides/american-airlines-delays-cancellations/">Read our American guide</a> for what to say and how to follow up.</p>';
+  if(S.air==="delta")h+='<p><a href="/guides/delta-delays-cancellations/">Read our Delta guide</a> for what to say and how to follow up.</p>';
   if(S.scope==="intl")h+='<p class="mut">Flying to or from Europe? If your flight left from Europe, or flew into Europe on a European airline, the <a href="#dc">European checker</a> may get you cash on top.</p>';
   box.innerHTML=h;
 }
