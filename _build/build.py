@@ -548,6 +548,12 @@ DELAY = """
 <p style="margin-top:10px"><b>Flying in the US?</b> US law doesn't pay cash for delays, but you're owed a full refund if your flight is cancelled or badly delayed and you choose not to fly, even when weather caused it. <a href="#us">Check your US flight</a>.</p>
 </div>
 
+<div class="region" role="tablist" aria-label="Where was your flight?">
+<button type="button" role="tab" data-r="eu" aria-selected="true" aria-controls="pane-eu">Europe and UK flights</button>
+<button type="button" role="tab" data-r="us" aria-selected="false" aria-controls="pane-us">US flights</button>
+</div>
+
+<div class="pane" id="pane-eu" role="tabpanel">
 <h2>Check a flight from Europe or the UK</h2>
 <div class="dc" id="dc">
   <div class="q"><span class="lab">Where did your flight leave from?</span>
@@ -610,8 +616,9 @@ Thank you,
 <li><b>Cancellations and being bumped</b> are covered too, with their own rules. This checker is for delays.</li>
 <li><b>From 23 October 2027</b>, new EU rules start. Reports on the final text say the amounts stay at €250, €400 and €600, and the delay has to be more than 3 hours. We'll update this page when the rules start.</li>
 </ul>
+</div>
 
-
+<div class="pane" id="pane-us" role="tabpanel">
 <h2 id="us">Flying in the US? Check your refund rights</h2>
 <p>US rules work differently. There's no cash payment for a delay. What you do get is a <b>full refund</b> when the airline cancels or badly changes your flight and you decide not to fly, and, when the airline caused the problem, the extras it has promised in its own customer service plan.</p>
 <div class="dc" id="usc">
@@ -665,6 +672,7 @@ Thank you,
 <li><b>One exception for now.</b> Until July 2027, the Department isn't enforcing refunds when an airline only gives your flight a new number and the time, airports and class stay about the same.</li>
 <li><b>Airlines can change their promises.</b> The list above comes from the Department's airline dashboard. Check the airline's own customer service plan before you count on an extra.</li>
 </ul>
+</div>
 
 <h2>Sources</h2>
 <ul class="src">
@@ -691,7 +699,32 @@ DELAY_HEAD = """<style>
 .mut{color:var(--mut)}
 .letter{white-space:pre-wrap;background:var(--panel);border-left:4px solid var(--sign);padding:16px 20px;font:15px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:auto}
 button.cta{border:0;cursor:pointer;font:inherit}
+.region{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0;margin:20px 0 4px;background:var(--bg)}
+.region button{flex:1;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font:700 16px "Albert Sans",system-ui,sans-serif;cursor:pointer}
+.region button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.pane[hidden]{display:none}
 </style>"""
+
+REGION_JS = """<script>
+{
+const bar=document.querySelector(".region");
+const tabs=[...bar.querySelectorAll("button")];
+const panes={eu:document.getElementById("pane-eu"),us:document.getElementById("pane-us")};
+function show(r){
+  tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.r===r?"true":"false"));
+  for(const k in panes)panes[k].hidden=k!==r;
+}
+function fromHash(){return location.hash.indexOf("#us")===0?"us":"eu";}
+tabs.forEach(b=>b.addEventListener("click",()=>{
+  const r=b.dataset.r;show(r);
+  history.replaceState(null,"",r==="us"?"#us":location.pathname+location.search);
+  if(bar.getBoundingClientRect().top<=1)bar.scrollIntoView({block:"start"});
+}));
+window.addEventListener("hashchange",()=>{show(fromHash());if(fromHash()==="us")bar.scrollIntoView({block:"start"});});
+show(fromHash());
+if(fromHash()==="us")bar.scrollIntoView({block:"start"});
+}
+</script>"""
 
 DELAY_JS = """<script>
 {
@@ -798,7 +831,7 @@ page("guides/flight-delay-compensation",
      "Flight delayed or cancelled? Check what you're owed",
      "A few quick questions tell you which rules cover your flight, what the airline owes you, and how to claim it yourself for free, in Europe, the UK and the US.",
      "Last checked December 2026",
-     DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS + US_JS)
+     DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS + US_JS + REGION_JS)
 
 # ---------- Guides: getting taken care of on US airlines ----------
 def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip, full=None,
