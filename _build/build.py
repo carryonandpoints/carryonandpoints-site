@@ -25,7 +25,7 @@ def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
     if path in PHOTOS:
         body = photo_html(*PHOTOS[path]) + body
         extra_head = PHOTO_CSS + extra_head
-    url = "https://carryonandpoints.com/" + path
+    url = "https://carryonandpoints.com/" + path + "/"
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,7 +63,7 @@ def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
 <main class="art">
 {body}
 </main>
-<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly. As an Amazon Associate I earn from qualifying purchases.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
 {scripts}
 </body>
 </html>
@@ -181,6 +181,9 @@ EU = """
 <tr><td class="n"><b>40 × 30 × 20 cm</b></td><td>Free on Ryanair, Wizz Air and easyJet; too deep for BA, Air France, KLM and Lufthansa</td><td>Above the legal minimum; depends on each airline</td></tr>
 </tbody></table></div>
 <p>A bag that expands from 15 to 20 cm covers both. Our <a href="/guides/underseat-bags-40x30x20/">under-seat bag guide</a> has one.</p>
+
+<h2>Flight delayed?</h2>
+<p>The same law keeps cash compensation for long delays. Our <a href="/guides/flight-delay-compensation/">flight delay compensation checker</a> tells you in six questions whether you're owed €250 to €600, and gives you a free claim letter.</p>
 
 <h2>Sources</h2>
 <ul class="src">
@@ -535,10 +538,158 @@ mb+='<p class="src">Airline limits last checked December 2026. Confirm with your
 MY_HEAD='<style>.tierkey,.tiers{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.tierkey b,.tiers b{display:inline-block;min-width:118px;font-weight:800}.t-ok{color:var(--ok)}.t-line{color:#9a6a00}.t-no{color:var(--no)}@media(prefers-color-scheme:dark){.t-line{color:#ffcc00}}.mybag{border-top:2px solid var(--ink);padding-top:14px;margin-top:28px}.mybag h2{margin-top:0}</style>'
 page("my-bags","The bags I actually travel with","Four bags I fly with, checked against 15 airlines' cabin bag limits: which fit, which are on the line, and where not to risk it.","The bags I actually travel with","My own bags against 15 airlines' limits, and where being a centimetre over actually matters.","Last checked December 2026",mb,extra_head=MY_HEAD)
 
+# ---------- Tool: flight delay compensation checker ----------
+# When an AirHelp (or other claims company) affiliate link is approved, it goes in the
+# "Want someone else to handle it?" section below, with rel="sponsored nofollow noopener".
+DELAY = """
+<div class="short">
+<p><b>The short answer.</b> If your flight left from Europe or the UK, or flew into Europe on a European airline, and you reached your final destination 3 or more hours late, the airline may owe you <b>€250 to €600</b> per person (<b>£220 to £520</b> on UK flights). It doesn't matter what you paid for the ticket. Weather and air traffic control problems don't count; technical faults and crew problems usually do.</p>
+</div>
+
+<h2>Check your flight</h2>
+<div class="dc" id="dc">
+  <div class="q"><span class="lab">Where did your flight leave from?</span>
+    <div class="chips" data-k="dep"><button type="button" class="chip" data-v="eu">EU, Iceland, Norway or Switzerland</button><button type="button" class="chip" data-v="uk">United Kingdom</button><button type="button" class="chip" data-v="other">Somewhere else</button></div></div>
+  <div class="q"><span class="lab">Where did it land?</span>
+    <div class="chips" data-k="arr"><button type="button" class="chip" data-v="eu">EU, Iceland, Norway or Switzerland</button><button type="button" class="chip" data-v="uk">United Kingdom</button><button type="button" class="chip" data-v="other">Somewhere else</button></div></div>
+  <div class="q"><span class="lab">Where is the airline based?</span>
+    <div class="chips" data-k="al"><button type="button" class="chip" data-v="eu">EU, Iceland, Norway or Switzerland</button><button type="button" class="chip" data-v="uk">United Kingdom</button><button type="button" class="chip" data-v="other">Somewhere else</button></div>
+    <p class="hint">Ryanair, Lufthansa, TAP and Air France are EU airlines. British Airways and Jet2 are UK airlines. United, Delta and Emirates are neither.</p></div>
+  <div class="q"><span class="lab">How far was the whole trip, start to final destination?</span>
+    <div class="chips" data-k="dist"><button type="button" class="chip" data-v="s">Under 1,500 km</button><button type="button" class="chip" data-v="m">1,500 to 3,500 km</button><button type="button" class="chip" data-v="l">Over 3,500 km</button></div>
+    <p class="hint">Not sure? London to Paris or Porto to Madrid is under 1,500 km. London to Athens or Lisbon to Berlin is 1,500 to 3,500 km. Any flight across the Atlantic is over 3,500 km.</p></div>
+  <div class="q"><span class="lab">How late did you reach your final destination?</span>
+    <div class="chips" data-k="late"><button type="button" class="chip" data-v="u3">Less than 3 hours</button><button type="button" class="chip" data-v="3to4">3 to 4 hours</button><button type="button" class="chip" data-v="4p">4 hours or more</button></div>
+    <p class="hint">Count from the time on your ticket to when the plane's door opened at your last stop, not when you landed or got your bags.</p></div>
+  <div class="q"><span class="lab">What did the airline say caused it?</span>
+    <div class="chips" data-k="cause"><button type="button" class="chip" data-v="airline">Technical fault, crew or the airline's own staff striking</button><button type="button" class="chip" data-v="ext">Bad weather, air traffic control or a security problem</button><button type="button" class="chip" data-v="unk">Not sure</button></div></div>
+  <div class="verdictbox" id="dcout" aria-live="polite"><p class="mut">Answer the questions above to see what you may be owed.</p></div>
+</div>
+
+<h2>How to claim it yourself, for free</h2>
+<ol>
+<li><b>Write to the airline.</b> Use its claims or complaints form, or email. Include your names, booking reference, flight number, date, how late you arrived, and the amount. The letter below has it all.</li>
+<li><b>Keep proof.</b> Your boarding pass, booking email and anything the airline sent about the delay. A photo of the arrivals board helps.</li>
+<li><b>Give it time, then escalate.</b> If the airline says no or doesn't answer within 2 months, you can complain to the national passenger rights body in the country where it happened (in the UK, the Civil Aviation Authority or an approved dispute scheme). Small claims court is the last step.</li>
+<li><b>Don't wait.</b> Time limits to claim differ from country to country, so send it soon.</li>
+</ol>
+
+<h3>A letter you can copy</h3>
+<pre class="letter" id="letter">Subject: Compensation claim, flight [FLIGHT NUMBER] on [DATE]
+
+Hello,
+
+I was booked on flight [FLIGHT NUMBER] from [FROM] to [TO] on [DATE], booking reference [REFERENCE]. I reached my final destination [HOURS] hours late.
+
+Under <span id="lawname">[EU Regulation 261/2004 or UK261]</span>, I am claiming compensation of <span id="amt">[AMOUNT]</span> per passenger for [NUMBER] passengers: [NAMES].
+
+Please pay to the account below, or tell me what you need to process this claim. If you believe extraordinary circumstances caused the delay, please explain what they were.
+
+Thank you,
+[YOUR NAME]
+[ACCOUNT DETAILS]</pre>
+<button type="button" class="cta" id="copy">Copy the letter</button>
+
+<h2>Want someone else to handle it?</h2>
+<p>Claims companies chase the airline for you and take a share only if they win. As an example, AirHelp charges 35% of the compensation, VAT included, plus another 15% if the claim has to go to court. On a €400 claim that's €140 to €200 gone. Claiming yourself costs nothing, so try that first. A company is worth it if the airline refuses and you don't want the back-and-forth.</p>
+
+<h2>What else the airline owes you while you wait</h2>
+<ul>
+<li><b>Food and drink.</b> After 2 hours on short flights, 3 hours on medium ones and 4 hours on long ones.</li>
+<li><b>A hotel and transport to it</b> if the delay runs overnight.</li>
+<li><b>Your money back</b> if the delay reaches 5 hours and you decide not to fly.</li>
+</ul>
+<p>These apply even when bad weather caused the delay. Keep receipts if you had to pay yourself.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li><b>Connections count as one trip</b> if they were on one booking. What matters is how late you reached the last airport.</li>
+<li><b>The amount is per person</b>, children included if they had their own paid ticket.</li>
+<li><b>Cancellations and being bumped</b> are covered too, with their own rules. This checker is for delays.</li>
+<li><b>From 23 October 2027</b>, new EU rules start. Reports on the final text say the amounts stay at €250, €400 and €600, and the delay has to be more than 3 hours. We'll update this page when the rules start.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm">Your Europe (European Union)</a>: which flights are covered, amounts, extraordinary circumstances, how to complain</li>
+<li><a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/flight-delays-and-cancellations/delays/">UK Civil Aviation Authority</a>: UK amounts, care while you wait, refund after 5 hours</li>
+<li><a href="https://www.airhelp.com/en/our-fees/" rel="nofollow noopener">AirHelp</a>: claims company fees</li>
+<li><a href="https://delaydossier.com/eu261-three-hour-threshold/">Delay Dossier</a>: what the 2027 rules keep and change</li>
+</ul>
+<p class="src">This is a plain-language summary, not legal advice. The airline or a national authority decides each claim.</p>
+"""
+
+DELAY_HEAD = """<style>
+.dc{background:var(--panel);border-radius:4px;padding:18px 20px;margin:16px 0}
+.dc .q{margin:0 0 18px}
+.dc .lab{display:block;font-weight:700;font-size:15px;margin:0 0 8px}
+.dc .hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+.verdictbox{border-top:2px solid var(--ink);padding-top:14px}
+.verdictbox .big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(34px,4.6vw,48px);font-weight:700;line-height:1;margin:0 0 8px}
+.verdictbox p{margin:0 0 8px}
+.mut{color:var(--mut)}
+.letter{white-space:pre-wrap;background:var(--panel);border-left:4px solid var(--sign);padding:16px 20px;font:15px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:auto}
+button.cta{border:0;cursor:pointer;font:inherit}
+</style>"""
+
+DELAY_JS = """<script>
+{
+const S={};
+const box=document.getElementById("dcout");
+const PLACE={eu:"EU Regulation 261/2004",uk:"UK Regulation 261/2004 (UK261)"};
+function law(){
+  if(S.dep==="eu")return"eu";
+  if(S.dep==="uk")return"uk";
+  if(S.arr==="eu"&&S.al==="eu")return"eu";
+  if(S.arr==="uk"&&(S.al==="uk"||S.al==="eu"))return"uk";
+  return"none";
+}
+function amount(l){
+  const intra=S.dep==="eu"&&S.arr==="eu";
+  if(l==="eu"){if(S.dist==="s")return"€250";if(S.dist==="m"||intra)return"€400";return S.late==="3to4"?"€300":"€600";}
+  if(S.dist==="s")return"£220";if(S.dist==="m")return"£350";return S.late==="3to4"?"£260":"£520";
+}
+function show(){
+  const need=["dep","arr","al","dist","late","cause"].filter(k=>!S[k]);
+  if(need.length){box.innerHTML='<p class="mut">Answer the questions above to see what you may be owed.</p>';return;}
+  const l=law();
+  if(l==="none"){box.innerHTML='<p class="big">Not covered</p><p>The European and UK rules don\\'t cover this flight. Check the airline\\'s own policy; some offer vouchers or credit for long delays.</p>';setLetter("[EU Regulation 261/2004 or UK261]","[AMOUNT]");return;}
+  if(S.late==="u3"){box.innerHTML='<p class="big">No cash payment</p><p>Compensation starts at 3 hours late at your final destination. You may still be owed food, drink or a hotel while you waited (see below).</p>';setLetter(PLACE[l],"[AMOUNT]");return;}
+  const a=amount(l);
+  let msg=`<p class="big">${S.cause==="ext"?"Probably not owed":"Likely "+a+" each"}</p>`;
+  msg+=`<p>This flight falls under <b>${PLACE[l]}</b>, where the amount for your trip is <b>${a} per person</b>.</p>`;
+  if(S.cause==="ext")msg+="<p>Airlines don't have to pay when bad weather, air traffic control or security caused the delay. If the airline's own staff were on strike, or the cause was a technical fault, that changes the answer: claim anyway and ask the airline to explain the cause.</p>";
+  else if(S.cause==="unk")msg+="<p>Ask the airline what caused it. Most delays from technical faults and crew problems qualify. Bad weather, air traffic control and security problems don't.</p>";
+  else msg+="<p>Technical faults, crew shortages and strikes by the airline's own staff are the airline's responsibility, so they usually don't get it out of paying.</p>";
+  box.innerHTML=msg;
+  setLetter(PLACE[l],a);
+}
+function setLetter(n,a){document.getElementById("lawname").textContent=n;document.getElementById("amt").textContent=a;}
+document.querySelectorAll("#dc .chips").forEach(g=>{
+  g.querySelectorAll(".chip").forEach(b=>{
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");S[g.dataset.k]=b.dataset.v;show();});
+  });
+});
+document.getElementById("copy").addEventListener("click",e=>{
+  const t=document.getElementById("letter").innerText;
+  navigator.clipboard.writeText(t).then(()=>{e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy the letter",2000)});
+});
+}
+</script>"""
+
+page("guides/flight-delay-compensation",
+     "Flight delay compensation checker: EU and UK",
+     "Delayed 3 hours or more on a flight from Europe or the UK? Check in a minute if the airline owes you €250 to €600 (£220 to £520), and get a free claim letter.",
+     "Flight delayed? Check if you're owed up to €600",
+     "Six quick questions tell you whether European or UK rules cover your flight, how much you may be owed, and how to claim it yourself for free.",
+     "Last checked December 2026",
+     DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS)
+
 # ---------- favicon, robots, sitemap ----------
 (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffcc00"/><rect x="8" y="10" width="16" height="17" rx="3" fill="#121417"/><rect x="12.5" y="5" width="7" height="6" rx="2" fill="none" stroke="#121417" stroke-width="2.2"/><rect x="11" y="15" width="10" height="2.2" rx="1.1" fill="#ffcc00"/></svg>\n')
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://carryonandpoints.com/sitemap.xml\n")
-urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "about/", "disclosure/", "privacy/"]
+urls = ["", "bags/", "my-bags/", "airlines/"] + [f"bag/{b['s']}" for b in DB] + [f"airlines/{a['s']}" for a in AIRLINES] + ["guides/underseat-bags-40x30x20/", "guides/carry-ons-that-fit-22x14x9/", "guides/eu-cabin-bag-rules-2027/", "guides/free-checked-bag-credit-cards/", "guides/flight-delay-compensation/", "about/", "disclosure/", "privacy/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>https://carryonandpoints.com/{u}</loc><lastmod>2026-12-04</lastmod></url>\n" for u in urls) + "</urlset>\n"
 (SITE / "sitemap.xml").write_text(sm)
 print("built")
