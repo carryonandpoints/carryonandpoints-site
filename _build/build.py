@@ -51,6 +51,7 @@ def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
     <li><a href="/#checker">Bag checker</a></li>
     <li><a href="/airlines/">Airline limits</a></li>
     <li><a href="/bags/">Bags that fit</a></li>
+    <li><a href="/guides/flight-delay-compensation/">Flight delays</a></li>
     <li><a href="/#points">Points</a></li>
     <li><a href="/#how">How we check</a></li>
   </ul></nav>

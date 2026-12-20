@@ -58,6 +58,7 @@ a{color:inherit}
     <li><a href="#checker">Bag checker</a></li>
     <li><a href="/airlines/">Airline limits</a></li>
     <li><a href="/bags/">Bags that fit</a></li>
+    <li><a href="/guides/flight-delay-compensation/">Flight delays</a></li>
     <li><a href="/my-bags/">My bags</a></li>
     <li><a href="#points">Points</a></li>
     <li><a href="#how">How we check</a></li>
@@ -136,6 +137,25 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
         <ul class="res" id="res"></ul>
         <p class="small" style="margin:0">Example trip shown: American to Europe, then a Lufthansa hop and a Ryanair flight. Limits last checked December 2026. Always confirm on the airline's site before you fly.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.delays{background:var(--panel)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
+.dl .go{display:block;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:18px;text-decoration:none}.dl .go b{display:block;font-size:22px;margin-bottom:6px}.dl .go span{display:block}.dl .go em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;text-decoration:underline}.dl .go:hover em{text-decoration:none}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band delays" id="delays">
+  <div class="wrap dl">
+    <div>
+      <h2>Flight delayed or cancelled?</h2>
+      <p>Find out in a minute what the airline owes you, whether you flew in Europe, the UK or the US, and how to claim it yourself for free.</p>
+      <p class="small">Airline guides: <a href="/guides/american-airlines-delays-cancellations/">American</a>, <a href="/guides/delta-delays-cancellations/">Delta</a>, <a href="/guides/united-airlines-delays-cancellations/">United</a>, <a href="/guides/southwest-delays-cancellations/">Southwest</a>, <a href="/guides/alaska-hawaiian-delays-cancellations/">Alaska and Hawaiian</a>, <a href="/guides/jetblue-delays-cancellations/">JetBlue</a>, <a href="/guides/frontier-delays-cancellations/">Frontier</a> and <a href="/guides/allegiant-delays-cancellations/">Allegiant</a>.</p>
+    </div>
+    <div>
+      <a class="go" href="/guides/flight-delay-compensation/"><b>Check what you're owed</b><span>Answer a few quick questions about your flight. See the cash or refund you may be owed, with a letter you can copy.</span><em>Open the delay checker</em></a>
     </div>
   </div>
 </section>
