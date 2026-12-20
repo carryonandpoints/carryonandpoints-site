@@ -25,7 +25,7 @@
 .mut{color:var(--mut)}
 .letter{white-space:pre-wrap;background:var(--panel);border-left:4px solid var(--sign);padding:16px 20px;font:15px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:auto}
 button.cta{border:0;cursor:pointer;font:inherit}
-.region{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0;margin:20px 0 4px;background:var(--bg)}
+.region{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0;margin:0 0 12px;background:var(--bg)}
 .region button{flex:1;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font:700 16px "Albert Sans",system-ui,sans-serif;cursor:pointer}
 .region button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .pane[hidden]{display:none}
@@ -50,17 +50,16 @@ button.cta{border:0;cursor:pointer;font:inherit}
 </div></section>
 <main class="art">
 
-<div class="short">
-<p><b>The short answer.</b> If your flight left from Europe or the UK, or flew into Europe on a European airline, and you reached your final destination 3 or more hours late, the airline may owe you <b>€250 to €600</b> per person (<b>£220 to £520</b> on UK flights). It doesn't matter what you paid for the ticket. Weather and air traffic control problems don't count; technical faults and crew problems usually do.</p>
-<p style="margin-top:10px"><b>Flying in the US?</b> US law doesn't pay cash for delays, but you're owed a full refund if your flight is cancelled or badly delayed and you choose not to fly, even when weather caused it. <a href="#us">Check your US flight</a>.</p>
-</div>
-
 <div class="region" role="tablist" aria-label="Where was your flight?">
 <button type="button" role="tab" data-r="eu" aria-selected="true" aria-controls="pane-eu">Europe and UK flights</button>
 <button type="button" role="tab" data-r="us" aria-selected="false" aria-controls="pane-us">US flights</button>
 </div>
 
 <div class="pane" id="pane-eu" role="tabpanel">
+<div class="short">
+<p><b>The short answer.</b> If your flight left from Europe or the UK, or flew into Europe on a European airline, and you reached your final destination 3 or more hours late, the airline may owe you <b>€250 to €600</b> per person (<b>£220 to £520</b> on UK flights). It doesn't matter what you paid for the ticket. Weather and air traffic control problems don't count; technical faults and crew problems usually do.</p>
+</div>
+
 <h2>Check a flight from Europe or the UK</h2>
 <div class="dc" id="dc">
   <div class="q"><span class="lab">Where did your flight leave from?</span>
@@ -126,8 +125,11 @@ Thank you,
 </div>
 
 <div class="pane" id="pane-us" role="tabpanel">
-<h2 id="us">Flying in the US? Check your refund rights</h2>
-<p>US rules work differently. There's no cash payment for a delay. What you do get is a <b>full refund</b> when the airline cancels or badly changes your flight and you decide not to fly, and, when the airline caused the problem, the extras it has promised in its own customer service plan.</p>
+<div class="short">
+<p><b>The short answer.</b> US law doesn't pay cash for delays. You're owed a <b>full refund</b> if the airline cancels or badly changes your flight and you choose not to fly, even when weather caused it. When the airline caused the problem, you also get the extras it promises in its own customer service plan.</p>
+</div>
+
+<h2 id="us">Check a US flight</h2>
 <div class="dc" id="usc">
   <div class="q"><span class="lab">Was the flight within the US, or to or from another country?</span>
     <div class="chips" data-k="scope"><button type="button" class="chip" data-v="dom">Within the US</button><button type="button" class="chip" data-v="intl">To or from another country</button></div></div>
