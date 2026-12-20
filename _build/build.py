@@ -870,7 +870,7 @@ Thank you,
 
 <h2>Know before you fly</h2>
 <ul>
-<li><b>Basic economy still counts.</b> The refund rule covers every fare, and {name}'s plan doesn't leave basic economy out of its promises. Travelers report that elite members and premium cabins often get faster help and more goodwill, but that isn't promised.</li>
+<li><b>Basic economy still counts.</b> The refund rule covers every fare, and we found nothing in {name}'s plan that leaves basic economy out of its promises. Travelers report that elite members and premium cabins often get faster help and more goodwill, but that isn't promised.</li>
 <li><b>Flying the new flight ends your refund right</b> for the ticket, so decide before you take it.</li>
 <li><b>Weather is the gray area.</b> Airlines don't have to pay for meals or hotels when weather is the cause, and travelers report being told "weather" when the cause turned out to be a late crew or aircraft. Ask, and note what you're told.</li>
 <li>Not sure what you're owed? Use our <a href="/guides/flight-delay-compensation/#us">flight delay checker</a>.</li>
