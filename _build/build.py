@@ -800,7 +800,8 @@ page("guides/flight-delay-compensation",
      DELAY, extra_head=DELAY_HEAD, scripts=DELAY_JS + US_JS)
 
 # ---------- Guides: getting taken care of on US airlines ----------
-def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip):
+def airline_guide(slug, name, plan_url, plan_date, short, promises, sources_extra, tips_extra, after_trip, full=None):
+    full = full or name
     body = f"""
 <div class="short">
 <p><b>The short answer.</b> {short}</p>
@@ -886,9 +887,9 @@ Thank you,
 <p class="src">The steps marked as travelers' tips come from what passengers commonly report, not from {name}. This is a plain-language guide, not legal advice. {name} can change its plan, so check the latest version.</p>
 """
     page(f"guides/{slug}",
-         f"{name} delayed or cancelled flight: what you're owed and how to get it",
-         f"What {name} has to give you when a flight is delayed or cancelled, what it promises, what to say to the agent, and a complaint letter to copy.",
-         f"{name} delayed or cancelled your flight? Here's how to get taken care of",
+         f"{full} delayed or cancelled flight: what you're owed and how to get it",
+         f"What {full} has to give you when a flight is delayed or cancelled, what it promises, what to say to the agent, and a complaint letter to copy.",
+         f"{full} delayed or cancelled your flight? Here's how to get taken care of",
          f"What the law requires, what {name} promises in writing, what to say at the airport, and how to follow up after.",
          "Last checked December 2026",
          body, extra_head=DELAY_HEAD)
@@ -907,7 +908,7 @@ airline_guide("american-airlines-delays-cancellations", "American",
 <p>Since late October 2026, reports say American's system sends hotel offers and food credits automatically for some overnight delays. Check the app and your texts before you queue.</p>""",
   """<li><a href="https://viewfromthewing.com/american-airlines-updates-vouchers-for-stranded-passengers-but-tells-employees-there-may-be-fewer-hotel-choices/">View from the Wing</a> (November 2026): the $12 credit and automatic hotel offers</li>""",
   """<p class="mut"><b>Travelers' tips for American:</b> if the US phone line has a long wait, travelers often report shorter waits on American's lines in other countries, which can rebook the same ticket. If you have Admirals Club access, the agents inside can rebook you, usually with a much shorter line.</p>""",
-  """<li><b>Ask for a goodwill gesture.</b> American's plan doesn't promise miles or travel credits for delays, but travelers report getting them after a polite written complaint, especially for long or repeated problems.</li>""")
+  """<li><b>Ask for a goodwill gesture.</b> American's plan doesn't promise miles or travel credits for delays, but travelers report getting them after a polite written complaint, especially for long or repeated problems.</li>""", full="American Airlines")
 
 airline_guide("delta-delays-cancellations", "Delta",
   "https://www.delta.com/us/en/legal/customer-commitment", "effective October 24, 2024",
