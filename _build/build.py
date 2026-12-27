@@ -2,7 +2,7 @@
 import sys, pathlib, json
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://mywatermatch.com"
-IMG_HERO = "https://images.unsplash.com/photo-1760622729173-5d5e0cf6c394?auto=format&fit=crop&q=72"
+IMG_HERO = "https://images.unsplash.com/photo-1770941326576-eb1520695ec8?auto=format&fit=crop&q=72"
 IMG_TAP = "https://images.unsplash.com/photo-1669139470813-827cbcf54b20?auto=format&fit=crop&q=72"
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3C14 3 6 12.2 6 17.4A8 8 0 0 0 22 17.4C22 12.2 14 3 14 3Z" fill="#3F7F84"/><path d="M10.2 18.2a4 4 0 0 0 4 3.6" fill="none" stroke="#F5F2EC" stroke-width="1.8" stroke-linecap="round"/></svg>'
