@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Water Filter Match: the filter certified for what's in your water (test version)</title>
+<meta name="description" content="Tell us what your local water report shows and how you live. Get the filter type that is certified for it, and how to check any filter's certification yourself.">
+<style>
+:root{--bg:#f7f9fa;--ink:#13212b;--mut:#55636e;--line:#d6dde2;--card:#fff;--acc:#0b6e8a;--acc2:#e6f3f7;--warn:#8a5a00;--warnbg:#fff6e0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+.test{background:#13212b;color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+header{padding:28px 18px 8px;max-width:760px;margin:0 auto}
+.logo{font-weight:800;letter-spacing:.2px;color:var(--acc);font-size:15px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.15;margin:10px 0 8px}
+.lede{color:var(--mut);margin:0 0 6px}
+main{max-width:760px;margin:0 auto;padding:0 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+.card h2{font-size:19px;margin:0 0 4px}.card p.hint{color:var(--mut);font-size:15px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc)}
+.opt small{display:block;color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:14px 18px;font-size:17px;font-weight:700;width:100%;cursor:pointer}
+#result{display:none}
+.pick{border-left:5px solid var(--acc)}
+.pick h3{margin:0 0 6px;font-size:20px}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:12px 14px;font-size:15px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.prod{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;background:#fff}
+.prod b{display:block}.prod .src{font-size:13px;color:var(--mut)}
+.steps li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:20px 18px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="test">Test version for review. Not public, not indexed, no affiliate links yet.</div>
+<header>
+  <div class="logo">Water Filter Match</div>
+  <h1>Find the filter that is certified for what's in your water</h1>
+  <p class="lede">Most filters only promise better taste. Answer four quick questions and see which filter type is actually certified to reduce what your water report lists, and how to check any filter before you buy.</p>
+</header>
+<main>
+<form id="f">
+<div class="card">
+  <h2>1. Where does your water come from?</h2>
+  <p class="hint">City water comes with a yearly water quality report. Private wells don't.</p>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="src" value="city" checked><span>City or town water<small>You pay a water bill to a utility.</small></span></label>
+    <label class="opt"><input type="radio" name="src" value="well"><span>A private well</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. What does your water report list, or what bothers you?</h2>
+  <p class="hint">Not sure? <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">Find your local water report on the EPA's site</a>, and <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">check your system's PFAS test results with the EPA's data finder</a>. Tick everything that applies.</p>
+  <div class="opts">
+    <label class="opt"><input type="checkbox" name="c" value="pfas"><span>PFAS ("forever chemicals"), such as PFOA or PFOS</span></label>
+    <label class="opt"><input type="checkbox" name="c" value="lead"><span>Lead<small>Often from older pipes inside homes, not the treatment plant.</small></span></label>
+    <label class="opt"><input type="checkbox" name="c" value="chlorine"><span>Chlorine or chloramine taste and smell</span></label>
+    <label class="opt"><input type="checkbox" name="c" value="nitrate"><span>Nitrate</span></label>
+    <label class="opt"><input type="checkbox" name="c" value="arsenic"><span>Arsenic</span></label>
+    <label class="opt"><input type="checkbox" name="c" value="fluoride"><span>Fluoride, and I want it out</span></label>
+    <label class="opt"><input type="checkbox" name="c" value="hard"><span>Hard water, white scale on taps and kettles</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Can you change the plumbing?</h2>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="home" value="rent" checked><span>No, I rent or don't want to install anything</span></label>
+    <label class="opt"><input type="radio" name="home" value="own"><span>Yes, I can fit something under the sink</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. How much do you want to spend up front?</h2>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="bud" value="low" checked><span>As little as possible<small>Pitchers and faucet filters, usually under $60.</small></span></label>
+    <label class="opt"><input type="radio" name="bud" value="high"><span>I'll pay more for the right system<small>Countertop or under-sink systems, usually a few hundred dollars.</small></span></label>
+  </div>
+</div>
+<button type="submit">Show my match</button>
+</form>
+
+<section id="result"></section>
+
+<div class="card">
+  <h2>How to check any filter's certification yourself</h2>
+  <ol class="steps">
+    <li>Look for the exact claim, not just a logo. "Certified to NSF/ANSI 53 for lead reduction" is a certification. "Tested to NSF standards" is not.</li>
+    <li>Look the model up in the certifier's own listings: <a href="https://info.nsf.org/Certified/DWTU/" target="_blank" rel="noopener">NSF's listings</a>, or the IAPMO or WQA listings if the box names them.</li>
+    <li>Match the claim to your water: carbon filters certified to NSF/ANSI 53 or reverse osmosis systems certified to NSF/ANSI 58 carry PFOA and PFOS claims; NSF/ANSI 42 covers taste and smell only.</li>
+  </ol>
+</div>
+</main>
+<footer>
+Water Filter Match explains what a filter is certified for. It doesn't test water or give medical advice. If your report shows a level above a legal limit, your water utility must tell you what to do, and your local health department can help. Certification facts were taken from each maker's own page and NSF's published standards in December 2026; check the listing before you buy.
+</footer>
+
+<script>
+const PRODUCTS={
+ brita:{name:"Brita Elite filter (pitcher)",what:"Certified to NSF/ANSI 53 for lead reduction when used in the Brita Pacifica pitcher. Brita says the carbon also reduces chlorine taste and smell. Lasts about 120 gallons, about 6 months.",src:"Brita's lead page",url:"https://www.brita.com/landing/lead/",covers:["lead"]},
+ aquatru:{name:"AquaTru Classic (countertop reverse osmosis, no plumbing)",what:"AquaTru says it is certified by IAPMO to NSF/ANSI 42, 53, 58 and 401, with certified claims including PFOA and PFOS, lead, arsenic, nitrate, fluoride and chlorine. Plugs into a wall socket; you fill it by hand.",src:"AquaTru's product page",url:"https://aquatru.com/products/countertop-reverse-osmosis-water-purifier",covers:["pfas","lead","chlorine","nitrate","arsenic","fluoride"]}
+};
+const NEEDS={
+ pfas:{label:"PFAS",cert:"NSF/ANSI 53 (carbon) or NSF/ANSI 58 (reverse osmosis) with a PFOA/PFOS or Total PFAS claim",tier:1},
+ lead:{label:"Lead",cert:"NSF/ANSI 53 with a lead reduction claim",tier:0},
+ chlorine:{label:"Chlorine taste",cert:"NSF/ANSI 42 for chlorine (or chloramine) taste and odor",tier:0},
+ nitrate:{label:"Nitrate",cert:"NSF/ANSI 58 (reverse osmosis) with a nitrate claim",tier:2},
+ arsenic:{label:"Arsenic",cert:"NSF/ANSI 58 (reverse osmosis) with an arsenic claim",tier:2},
+ fluoride:{label:"Fluoride",cert:"NSF/ANSI 58 (reverse osmosis) with a fluoride claim",tier:2}
+};
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const fd=new FormData(e.target);const src=fd.get('src'),home=fd.get('home'),bud=fd.get('bud');
+ const cs=fd.getAll('c');const hard=cs.includes('hard');const needs=cs.filter(c=>c!=='hard');
+ let h='';
+ if(src==='well'){h+=`<div class="note"><b>Test your well first.</b> Private wells have no yearly report, so nobody has measured what's in your water. Your state or county health department can tell you where to get a well test. Come back with the results and pick what it shows.</div>`;}
+ if(!needs.length&&!hard){h+=`<div class="card pick"><h3>Tick at least one item in step 2</h3><p>If your report shows nothing above its limits and the taste is fine, you may not need a filter at all.</p></div>`;show(h);return;}
+ if(needs.length){
+  const tier=Math.max(...needs.map(n=>NEEDS[n].tier));
+  let type,why;
+  if(tier===2){type=home==='own'?"An under-sink reverse osmosis system":"A countertop reverse osmosis system";why="Reverse osmosis is the filter type that carries certified claims for nitrate, arsenic and fluoride. Ordinary carbon pitchers don't.";}
+  else if(tier===1){type=(home==='own'&&bud==='high')?"An under-sink reverse osmosis system, or an under-sink carbon filter with a PFAS claim":(bud==='high'?"A countertop reverse osmosis system":"A carbon pitcher or faucet filter that is certified for PFOA and PFOS");why="PFAS claims sit under NSF/ANSI 53 for carbon filters and NSF/ANSI 58 for reverse osmosis. Many popular pitchers carry no PFAS claim, so check the listing.";}
+  else{type=bud==='high'?"A faucet or under-sink carbon filter":"A carbon pitcher or faucet filter";why="Lead and chlorine taste are covered by certified carbon filters, which are the cheapest option.";}
+  h+=`<div class="card pick"><h3>${type}</h3><p>${why}</p>${needs.map(n=>`<span class="tag">${NEEDS[n].label}</span>`).join('')}
+  <table><tr><th>For</th><th>The certification to look for</th></tr>${needs.map(n=>`<tr><td>${NEEDS[n].label}</td><td>${NEEDS[n].cert}</td></tr>`).join('')}</table></div>`;
+  const ps=Object.values(PRODUCTS).filter(p=>needs.every(n=>p.covers.includes(n)));
+  const list=(tier===0&&bud==='low')?ps:ps.filter(p=>p!==PRODUCTS.brita||tier===0);
+  h+=`<div class="card"><h2>Examples that carry these claims</h2>`;
+  if(tier===1&&bud==='low'){h+=`<p>This test version doesn't have a PFAS certified pitcher example yet. The system below carries the claim but costs more.</p>`;}
+  if(list.length){h+=list.map(p=>`<div class="prod"><b>${p.name}</b>${p.what}<div class="src">Source: <a href="${p.url}" target="_blank" rel="noopener">${p.src}</a>. Check the certifier's listing before you buy.</div></div>`).join('');}
+  else{h+=`<p>No example in this test version covers every item you ticked. Use the certification list above to check any filter.</p>`;}
+  h+=`<div class="note"><b>Certified or only tested?</b> Some systems say they are "tested to" a standard for PFAS. That means a lab ran a test, not that a certifier lists the claim. Only a certified claim counts here.</div></div>`;
+ }
+ if(hard){h+=`<div class="note"><b>Hard water:</b> a drinking water filter won't stop scale. That's a job for a water softener, which treats the whole house.</div>`;}
+ show(h);
+});
+function show(h){const r=document.getElementById('result');r.innerHTML=h;r.style.display='block';r.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
