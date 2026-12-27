@@ -141,24 +141,31 @@ const W=document.getElementById('wresult');
 let systems=[];
 async function q(url,params){const u=url+'?'+new URLSearchParams(Object.assign({f:'json'},params));const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||'error');return j.features.map(f=>f.attributes);}
 const ICATF='PWS_NAME,PWSID,CITY_SERVED,COUNTY_SERVED,ZIP_CODE_SERVED,POPULATION_SERVED_COUNT,SOURCE_WATER_TYPE,HBV_COUNT_QTRS_5YRS,LEAD_ALE_COUNT_5YRS,NUM_LEAD_SERVICE_LINES,NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL,NUM_LEAD_STATUS_UNKNOWN_SL,TOTAL_NUM_SERVICE_LINES_REPORTED,DFR_URL';
-const hasZip=(list,zip)=>String(list||'').split(/[^0-9]+/).includes(zip);
+const hasZip=(list,zip)=>String(list||'').split(/[^0-9]+/).filter(Boolean).map(z=>z.padStart(5,'0')).includes(zip);
+async function place(zip){try{const r=await fetch('https://api.zippopotam.us/us/'+zip);if(!r.ok)return null;const j=await r.json();const p=(j.places||[])[0];return p?{city:String(p['place name']||'').toUpperCase(),st:String(p['state abbreviation']||'').toUpperCase()}:null;}catch(e){return null;}}
 document.getElementById('zipform').addEventListener('submit',async e=>{
  e.preventDefault();const zip=document.getElementById('zip').value.trim();
  if(!/^\d{5}$/.test(zip)){W.innerHTML='<div class="card">Please enter a 5 digit zip code.</div>';return;}
  location.hash='water';W.innerHTML='<div class="card"><span class="spin"></span>Looking up water systems for '+zip+'…</div>';
- const map={};
+ const map={};const z=zip.replace(/^0+/,'');
  try{
-  const [a,b]=await Promise.all([
-   q(PFASURL,{where:"ZIP_Codes_Served LIKE '%"+zip+"%'",outFields:'F_PWS_ID,PWS_Name,Population_Served,ZIP_Codes_Served',returnDistinctValues:true,returnGeometry:false}),
-   q(ICAT,{where:"ZIP_CODE_SERVED LIKE '%"+zip+"%'",outFields:'PWSID,PWS_NAME,POPULATION_SERVED_COUNT,ZIP_CODE_SERVED',resultRecordCount:50})
+  const [a,b,pl]=await Promise.all([
+   q(PFASURL,{where:"ZIP_Codes_Served LIKE '%"+z+"%'",outFields:'F_PWS_ID,PWS_Name,Population_Served,ZIP_Codes_Served',returnDistinctValues:true,returnGeometry:false}),
+   q(ICAT,{where:"ZIP_CODE_SERVED LIKE '%"+z+"%'",outFields:'PWSID,PWS_NAME,POPULATION_SERVED_COUNT,ZIP_CODE_SERVED',resultRecordCount:50}),
+   place(zip)
   ]);
   a.filter(r=>hasZip(r.ZIP_Codes_Served,zip)).forEach(r=>{const id=(r.F_PWS_ID||'').trim();if(id&&!map[id])map[id]={id,name:r.PWS_Name,pop:r.Population_Served};});
   b.filter(r=>hasZip(r.ZIP_CODE_SERVED,zip)).forEach(r=>{const id=(r.PWSID||'').trim();if(id&&!map[id])map[id]={id,name:r.PWS_NAME,pop:r.POPULATION_SERVED_COUNT};});
+  if(pl&&pl.city&&/^[A-Z]{2}$/.test(pl.st)){
+   const c=pl.city.replace(/[^A-Z0-9 .-]/g,'').trim();
+   if(c){try{const r=await q(ICAT,{where:"PWSID LIKE '"+pl.st+"%' AND POPULATION_SERVED_COUNT>=1000 AND (UPPER(CITY_SERVED) LIKE '%"+c+"%' OR UPPER(PWS_NAME) LIKE '%"+c+"%')",outFields:'PWSID,PWS_NAME,POPULATION_SERVED_COUNT',orderByFields:'POPULATION_SERVED_COUNT DESC',resultRecordCount:6});
+    r.forEach(x=>{const id=(x.PWSID||'').trim();if(id&&!map[id])map[id]={id,name:x.PWS_NAME,pop:x.POPULATION_SERVED_COUNT};});}catch(e){}}
+  }
  }catch(err){W.innerHTML='<div class="card">We couldn\'t reach the EPA records just now. Please try again in a minute, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>.</div>';return;}
  systems=Object.values(map).sort((x,y)=>(y.pop||0)-(x.pop||0));
  if(!systems.length){W.innerHTML='<div class="card"><h3>We couldn\'t find a water system for '+zip+'</h3><p>Not every system lists the zip codes it serves, and private wells aren\'t in these records. Try a neighboring zip code, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>. You can still use the <a href="#match">filter match</a>.</p></div>';return;}
  if(systems.length===1){showSystem(0);return;}
- W.innerHTML='<div class="card"><h3>'+systems.length+' water systems serve '+zip+'</h3><p class="small" style="margin-top:0">Your water bill names your supplier. Pick yours:</p>'+systems.map((s,i)=>'<button class="sys" onclick="showSystem('+i+')"><b>'+esc(s.name)+'</b><span class="small">Serves about '+num(s.pop)+' people</span></button>').join('')+'</div>';
+ W.innerHTML='<div class="card"><h3>'+systems.length+' water systems serve '+zip+' or its town</h3><p class="small" style="margin-top:0">Your water bill names your supplier. Pick yours:</p>'+systems.map((s,i)=>'<button class="sys" onclick="showSystem('+i+')"><b>'+esc(s.name)+'</b><span class="small">Serves about '+num(s.pop)+' people</span></button>').join('')+'</div>';
 });
 async function showSystem(i){
  const sys=systems[i];const id=String(sys.id).replace(/[^A-Za-z0-9]/g,'');
