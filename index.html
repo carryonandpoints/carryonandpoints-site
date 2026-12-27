@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Water Match: certified filters matched to your tap water</title>
+<meta name="description" content="Enter your zip code to see what EPA records say about your water system, then find filters certified for what's in it.">
+<link rel="canonical" href="https://mywatermatch.com/">
+<meta property="og:title" content="My Water Match: certified filters matched to your tap water">
+<meta property="og:description" content="Enter your zip code to see what EPA records say about your water system, then find filters certified for what's in it.">
+<meta property="og:url" content="https://mywatermatch.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Water Match">
+<meta property="og:image" content="https://images.unsplash.com/photo-1760622729173-5d5e0cf6c394?auto=format&fit=crop&q=72&w=1200&h=630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "My Water Match", "url": "https://mywatermatch.com/"}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3C14 3 6 12.2 6 17.4A8 8 0 0 0 22 17.4C22 12.2 14 3 14 3Z" fill="#3F7F84"/><path d="M10.2 18.2a4 4 0 0 0 4 3.6" fill="none" stroke="#F5F2EC" stroke-width="1.8" stroke-linecap="round"/></svg> My Water Match</a>
+  <nav><ul>
+    <li><a href="/#water">Check your water</a></li>
+    <li><a href="/#match">Filter match</a></li>
+    <li class="hide-s"><a href="/how-we-check/">How we check</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1760622729173-5d5e0cf6c394?auto=format&fit=crop&q=72&w=2000')">
+ <div class="wrap">
+  <h1>Certified filters, matched to your tap water</h1>
+  <p class="lede">Enter your zip code to see what public records say about your water system. Then get the filters that are actually certified for what's in it.</p>
+  <form class="zipbox" id="zipform" autocomplete="off">
+    <input id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Your zip code" aria-label="Your zip code" required>
+    <button class="btn" type="submit">Check my water</button>
+  </form>
+  <p class="small">United States public water systems. Free, no sign-up.</p>
+ </div>
+</section>
+
+<section class="band" id="water"><div class="wrap">
+  <p class="eyebrow">Step 1</p>
+  <h2 style="font-size:36px;margin:0 0 8px">What the records say about your water</h2>
+  <p style="max-width:680px;color:var(--mut);margin:0 0 10px">We read two public EPA sources: the national list of community water systems, with their violation and lead pipe records, and the EPA's nationwide PFAS testing of water systems (UCMR).</p>
+  <div id="wresult"><div class="card"><p style="margin:0">Enter your zip code above to start. On a private well? Your water isn't in these records; <a href="#match">skip to the filter match</a> after a well test.</p></div></div>
+</div></section>
+
+<section class="band paper" id="match"><div class="wrap two" style="align-items:start">
+ <div>
+  <p class="eyebrow">Step 2</p>
+  <h2 style="font-size:36px;margin:0 0 8px">Your filter match</h2>
+  <p style="color:var(--mut);margin:0 0 6px">Anything your records flagged is ticked for you. Add what you know from your own water report, then see what fits your home.</p>
+  <form id="f">
+  <div class="card">
+    <h3>What do you want out of your water?</h3>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="c" value="pfas"><span>PFAS ("forever chemicals"), such as PFOA or PFOS</span></label>
+      <label class="opt"><input type="checkbox" name="c" value="lead"><span>Lead<small>Usually from older pipes in or near the home, not the treatment plant.</small></span></label>
+      <label class="opt"><input type="checkbox" name="c" value="chlorine"><span>Chlorine or chloramine taste and smell</span></label>
+      <label class="opt"><input type="checkbox" name="c" value="nitrate"><span>Nitrate</span></label>
+      <label class="opt"><input type="checkbox" name="c" value="arsenic"><span>Arsenic</span></label>
+      <label class="opt"><input type="checkbox" name="c" value="fluoride"><span>Fluoride, and I want it out</span></label>
+      <label class="opt"><input type="checkbox" name="c" value="hard"><span>Hard water, white scale on taps and kettles</span></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Can you change the plumbing?</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="home" value="rent" checked><span>No, I rent or don't want to install anything</span></label>
+      <label class="opt"><input type="radio" name="home" value="own"><span>Yes, I can fit something under the sink</span></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>How much do you want to spend up front?</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="bud" value="low" checked><span>As little as possible<small>Pitchers and faucet filters.</small></span></label>
+      <label class="opt"><input type="radio" name="bud" value="high"><span>I'll pay more for the right system<small>Countertop or under-sink systems.</small></span></label>
+    </div>
+  </div>
+  <button class="btn" type="submit" style="width:100%;padding:17px">Show my match</button>
+  </form>
+ </div>
+ <div>
+  <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1669139470813-827cbcf54b20?auto=format&fit=crop&q=72&w=900&h=1125')" role="img" aria-label="A hand filling a glass of water at a kitchen tap"></div>
+  <div id="result"></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="eyebrow">Before you buy</p>
+  <h2 style="font-size:32px;margin:0 0 18px">How to check any filter in three steps</h2>
+  <div class="grid3">
+    <div class="step"><span class="num">1</span><b>Read the exact claim</b>"Certified to NSF/ANSI 53 for lead reduction" is a certification. "Tested to NSF standards" is not.</div>
+    <div class="step"><span class="num">2</span><b>Look it up yourself</b>Find the model in the certifier's own listings: <a href="https://info.nsf.org/Certified/DWTU/" target="_blank" rel="noopener">NSF</a>, or IAPMO or WQA if the box names them.</div>
+    <div class="step"><span class="num">3</span><b>Match it to your water</b>NSF/ANSI 42 covers taste and smell. 53 covers health claims like lead and PFAS. 58 is reverse osmosis, for nitrate, arsenic and fluoride.</div>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="wrap">
+  <p class="eyebrow">Growing here soon</p>
+  <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
+  <div class="coming">
+    <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
+    <div><b>Bottled or tap?</b>What the labels and the records actually tell you.</div>
+    <div><b>Data centers and local water</b>Where new data centers draw water, and what it means for nearby supplies.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>My Water Match is an independent guide. We explain what public records and filter certifications say; we don't test water or give medical advice.</div>
+  <nav><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
+</div></footer>
+
+<script>
+const ICAT='https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/Community_Water_Systems_June_8_2024_all_CWS/FeatureServer/477/query';
+const PFASURL='https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/PFAS_Analytic_Tools_Layers/FeatureServer/1/query';
+const PRODUCTS=[
+ {name:"Brita Elite filter",kind:"Pitcher",cost:"low",what:"Certified to NSF/ANSI 53 for lead when used in the Brita Pacifica pitcher. Lasts about 120 gallons, about 6 months.",src:"Brita's lead page",url:"https://www.brita.com/landing/lead/",covers:["lead"]},
+ {name:"ZeroWater 5-Stage filter",kind:"Pitcher or dispenser",cost:"low",what:"ZeroWater says the filter is IAPMO certified to reduce PFOA and PFOS, lead, chlorine, chromium and mercury. Pennsylvania's environment department lists ZeroWater pitchers as NSF/ANSI 53 certified for PFOA and PFOS (April 2024 list).",src:"ZeroWater's certification page",url:"https://zerowater.com/pages/performance-certification",covers:["pfas","lead","chlorine"]},
+ {name:"PUR PLUS faucet filter (RF9999)",kind:"Faucet mount",cost:"low",what:"Certified by IAPMO to NSF/ANSI 42, 53 and 401, including lead, total PFAS and chlorine taste and odor. Rated for 100 gallons.",src:"PUR's product data sheet",url:"https://www.pur.com/wp-content/uploads/NEW-PDS_RF9999_FM_28OCT25.pdf",covers:["pfas","lead","chlorine"]},
+ {name:"Aquasana Claryum 2-Stage",kind:"Under sink",cost:"high",under:true,what:"WQA Gold Seal to NSF/ANSI 42, 53 and 401, with certified reduction of PFOA and PFOS, lead, chlorine and chloramine. Up to 500 gallons or 6 months. Aquasana says no plumber is needed.",src:"Aquasana's product page",url:"https://www.aquasana.com/under-sink-water-filters/claryum-2-stage-AQ_6200_M.html",covers:["pfas","lead","chlorine"]},
+ {name:"AquaTru Classic",kind:"Countertop reverse osmosis, no plumbing",cost:"high",what:"AquaTru says it is certified by IAPMO to NSF/ANSI 42, 53, 58 and 401, with certified claims including PFOA and PFOS, lead, arsenic, nitrate, fluoride and chlorine. Plugs into a wall socket; you fill it by hand.",src:"AquaTru's product page",url:"https://aquatru.com/products/countertop-reverse-osmosis-water-purifier",covers:["pfas","lead","chlorine","nitrate","arsenic","fluoride"]},
+ {name:"Aquasana OptimH2O reverse osmosis (AQ-RO-3)",kind:"Under-sink reverse osmosis",cost:"high",under:true,what:"Certified by WQA: NSF/ANSI 53 for PFOA and PFOS and lead, NSF/ANSI 58 for arsenic (the pentavalent form only), nitrate and fluoride, NSF/ANSI 42 for chlorine and chloramine.",src:"Aquasana's performance data sheet",url:"https://aquasana.com/on/demandware.static/-/Sites-aquasana-Library/default/dwd945d86f/PDF/AQ-RO-3_Performance_Data.pdf",covers:["pfas","lead","chlorine","nitrate","arsenic","fluoride"]}
+];
+const NEEDS={
+ pfas:{label:"PFAS",cert:"NSF/ANSI 53 (carbon) or NSF/ANSI 58 (reverse osmosis) with a PFOA/PFOS or Total PFAS claim",tier:1},
+ lead:{label:"Lead",cert:"NSF/ANSI 53 with a lead reduction claim",tier:0},
+ chlorine:{label:"Chlorine taste",cert:"NSF/ANSI 42 for chlorine (or chloramine) taste and odor",tier:0},
+ nitrate:{label:"Nitrate",cert:"NSF/ANSI 58 (reverse osmosis) with a nitrate claim",tier:2},
+ arsenic:{label:"Arsenic",cert:"NSF/ANSI 58 (reverse osmosis) with an arsenic claim; check which form of arsenic it covers",tier:2},
+ fluoride:{label:"Fluoride",cert:"NSF/ANSI 58 (reverse osmosis) with a fluoride claim",tier:2}
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>(n==null||isNaN(n))?'0':Number(n).toLocaleString('en-US');
+const W=document.getElementById('wresult');
+let systems=[];
+async function q(url,params){const u=url+'?'+new URLSearchParams(Object.assign({f:'json'},params));const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||'error');return j.features.map(f=>f.attributes);}
+document.getElementById('zipform').addEventListener('submit',async e=>{
+ e.preventDefault();const zip=document.getElementById('zip').value.trim();
+ if(!/^\d{5}$/.test(zip)){W.innerHTML='<div class="card">Please enter a 5 digit zip code.</div>';return;}
+ location.hash='water';W.innerHTML='<div class="card"><span class="spin"></span>Looking up water systems for '+zip+'…</div>';
+ try{
+  systems=await q(ICAT,{where:"ZIP_CODE_SERVED LIKE '%"+zip+"%'",outFields:'PWS_NAME,PWSID,CITY_SERVED,COUNTY_SERVED,ZIP_CODE_SERVED,POPULATION_SERVED_COUNT,SOURCE_WATER_TYPE,HBV_COUNT_QTRS_5YRS,LEAD_ALE_COUNT_5YRS,NUM_LEAD_SERVICE_LINES,NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL,NUM_LEAD_STATUS_UNKNOWN_SL,TOTAL_NUM_SERVICE_LINES_REPORTED,DFR_URL',orderByFields:'POPULATION_SERVED_COUNT DESC',resultRecordCount:25});
+  systems=systems.filter(s=>(s.ZIP_CODE_SERVED||'').split(/[^0-9]+/).includes(zip));
+ }catch(err){W.innerHTML='<div class="card">We couldn\'t reach the EPA records just now. Please try again in a minute, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>.</div>';return;}
+ if(!systems.length){W.innerHTML='<div class="card"><h3>No community water system lists '+zip+'</h3><p>Some systems don\'t report the zip codes they serve, and private wells aren\'t in these records. Try a neighboring zip code, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>. You can still use the <a href="#match">filter match</a>.</p></div>';return;}
+ if(systems.length===1){showSystem(0);return;}
+ W.innerHTML='<div class="card"><h3>'+systems.length+' water systems serve '+zip+'</h3><p class="small" style="margin-top:0">Your water bill names your supplier. Pick yours:</p>'+systems.map((s,i)=>'<button class="sys" onclick="showSystem('+i+')"><b>'+esc(s.PWS_NAME)+'</b><span class="small">'+esc(s.CITY_SERVED||s.COUNTY_SERVED||'')+' · serves '+num(s.POPULATION_SERVED_COUNT)+' people</span></button>').join('')+'</div>';
+});
+async function showSystem(i){
+ const s=systems[i];
+ const src=(s.SOURCE_WATER_TYPE||'').toUpperCase().startsWith('G')?'Groundwater':((s.SOURCE_WATER_TYPE||'').toUpperCase().startsWith('S')?'Surface water':'Not listed');
+ const hbv=Number(s.HBV_COUNT_QTRS_5YRS)||0, ale=Number(s.LEAD_ALE_COUNT_5YRS)||0;
+ const lsl=Number(s.NUM_LEAD_SERVICE_LINES)||0, galv=Number(s.NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL)||0, unk=Number(s.NUM_LEAD_STATUS_UNKNOWN_SL)||0, tot=Number(s.TOTAL_NUM_SERVICE_LINES_REPORTED)||0;
+ let h='<div class="card"><h3>'+esc(s.PWS_NAME)+'</h3><p class="small" style="margin-top:0">System ID '+esc(s.PWSID)+' · '+esc(s.CITY_SERVED||s.COUNTY_SERVED||'')+' · serves '+num(s.POPULATION_SERVED_COUNT)+' people · '+src+'</p><div class="facts">';
+ h+='<div class="fact '+(hbv?'bad':'ok')+'"><div class="k">Health-based violations</div><div class="v">'+(hbv?hbv+' quarter'+(hbv>1?'s':''):'None')+'</div><p>in the last 5 years, per EPA\'s compliance records. '+(s.DFR_URL?'<a href="'+esc(s.DFR_URL)+'" target="_blank" rel="noopener">See the EPA report</a>':'')+'</p></div>';
+ h+='<div class="fact '+(ale?'bad':'ok')+'"><div class="k">Lead above the action level</div><div class="v">'+(ale?ale+' time'+(ale>1?'s':''):'None')+'</div><p>in the last 5 years of tap sampling.</p></div>';
+ h+='<div class="fact '+((lsl||galv)?'warn':(unk?'warn':'ok'))+'"><div class="k">Lead pipes reported</div><div class="v">'+(tot?num(lsl+galv)+' of '+num(tot):'Not reported')+'</div><p>'+(tot?num(lsl)+' lead and '+num(galv)+' galvanized lines to replace; '+num(unk)+' still unknown.':'This system hasn\'t reported a service line count yet.')+'</p></div>';
+ h+='<div class="fact" id="pfasfact"><div class="k">PFAS testing (EPA UCMR)</div><div class="v"><span class="spin"></span></div><p>Checking EPA results…</p></div>';
+ h+='</div><p class="small">These records can lag behind. Your utility\'s yearly water quality report has the latest test results.</p></div>';
+ W.innerHTML=h;
+ if(ale||lsl||galv||unk) tick('lead',true);
+ let rows=[];
+ try{rows=await q(PFASURL,{where:"F_PWS_ID='"+String(s.PWSID).replace(/'/g,"")+"'",outFields:'Contaminant,Analytical_Result_Value__ng_L_,Minimum_Reporting_Level__ng_L_,Result_At_or_Above_UCMR_MRL,UCMR_Cycle,Collection_Date',resultRecordCount:2000});}
+ catch(err){document.getElementById('pfasfact').innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><p>We couldn\'t reach EPA\'s PFAS results just now. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">Check the EPA data finder</a>.</p>';return;}
+ rows=rows.filter(r=>!/lithium/i.test(r.Contaminant||''));
+ const f=document.getElementById('pfasfact');
+ if(!rows.length){f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">No results</div><p>EPA\'s national PFAS testing has no results listed for this system. Smaller systems weren\'t all required to test. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">EPA data finder</a></p>';return;}
+ const det={};let cycles=new Set();
+ rows.forEach(r=>{cycles.add(r.UCMR_Cycle);const v=Number(r.Analytical_Result_Value__ng_L_),m=Number(r.Minimum_Reporting_Level__ng_L_);if(v>0&&(!m||v>=m)){const c=r.Contaminant;if(!det[c]||v>det[c])det[c]=v;}});
+ const names=Object.keys(det).sort((a,b)=>det[b]-det[a]);
+ const pfoa=Math.max(0,...names.filter(n=>/^PFOA\b|perfluorooctanoic/i.test(n)).map(n=>det[n]));
+ const pfos=Math.max(0,...names.filter(n=>/^PFOS\b|perfluorooctanesulfonic|perfluorooctane sulfonic/i.test(n)).map(n=>det[n]));
+ if(!names.length){f.className='fact ok';f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">None found</div><p>'+rows.length+' results, none at or above the reporting level ('+esc([...cycles].filter(Boolean).join(', '))+').</p>';return;}
+ tick('pfas',true);
+ const over=(pfoa>4||pfos>4);
+ f.className='fact '+(over?'bad':'warn');
+ f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">'+names.length+' PFAS found</div><p>'+(pfoa?'Highest PFOA result: <b>'+pfoa+' ppt</b>. ':'')+(pfos?'Highest PFOS result: <b>'+pfos+' ppt</b>. ':'')+'EPA\'s limit for each is 4.0 ppt as a yearly average.</p><details style="margin-top:6px"><summary class="small">All results found</summary><table><tr><th>Chemical</th><th>Highest result</th></tr>'+names.map(n=>'<tr><td>'+esc(n)+'</td><td>'+det[n]+' ppt</td></tr>').join('')+'</table><p class="small">'+esc([...cycles].filter(Boolean).join(', '))+'. One high sample is not the same as breaking the yearly-average limit.</p></details>';
+}
+function tick(v,on){const el=document.querySelector('input[name=c][value='+v+']');if(el&&on&&!el.checked){el.checked=true;el.closest('.opt').insertAdjacentHTML('beforeend','<span class="tag auto" style="margin-left:auto;align-self:center">from your records</span>');}}
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const fd=new FormData(e.target);const home=fd.get('home'),bud=fd.get('bud');
+ const cs=fd.getAll('c');const hard=cs.includes('hard');const needs=cs.filter(c=>c!=='hard');
+ let h='';
+ if(!needs.length&&!hard){h+='<div class="card pick"><h3>Tick at least one item</h3><p>If your records and report show nothing of concern and the taste is fine, you may not need a filter at all.</p></div>';show(h);return;}
+ if(needs.length){
+  const tier=Math.max(...needs.map(n=>NEEDS[n].tier));let type,why;
+  if(tier===2){type=home==='own'?"An under-sink reverse osmosis system":"A countertop reverse osmosis system";why="Reverse osmosis is the filter type that carries certified claims for nitrate, arsenic and fluoride. Ordinary carbon pitchers don't.";}
+  else if(tier===1){type=bud==='low'?"A pitcher or faucet filter certified for PFAS":(home==='own'?"An under-sink filter certified for PFOA and PFOS":"A countertop system certified for PFOA and PFOS");why="PFAS claims sit under NSF/ANSI 53 for carbon filters and NSF/ANSI 58 for reverse osmosis. Many popular pitchers carry no PFAS claim, so check the claim, not the brand.";}
+  else{type=bud==='low'?"A certified pitcher or faucet filter":(home==='own'?"An under-sink carbon filter":"A faucet filter or countertop system");why="Lead and chlorine taste are covered by certified carbon filters, which are the cheapest option.";}
+  h+='<div class="card pick"><h3>'+type+'</h3><p>'+why+'</p>'+needs.map(n=>'<span class="tag">'+NEEDS[n].label+'</span>').join('')+'<table><tr><th>For</th><th>The certification to look for</th></tr>'+needs.map(n=>'<tr><td>'+NEEDS[n].label+'</td><td>'+NEEDS[n].cert+'</td></tr>').join('')+'</table></div>';
+  const list=PRODUCTS.filter(p=>needs.every(n=>p.covers.includes(n))&&!(home==='rent'&&p.under));
+  const fit=list.filter(p=>p.cost===bud),other=list.filter(p=>p.cost!==bud);
+  const card=p=>'<div class="prod"><b>'+p.name+'</b><span class="tag">'+p.kind+'</span><br>'+p.what+'<div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>. Check the certifier\'s listing before you buy.</div></div>';
+  h+='<div class="card"><h3>Filters that carry every claim you ticked</h3>';
+  if(fit.length)h+=fit.map(card).join('');
+  if(other.length)h+=(fit.length?'<p><b>'+(bud==='low'?'If you can spend more':'Cheaper options that also qualify')+':</b></p>':'<p>'+(bud==='low'?'Nothing in the low price range carries every claim you ticked. These do, and cost more:':'These carry every claim you ticked:')+'</p>')+other.map(card).join('');
+  if(!list.length)h+='<p>No filter we track covers every item you ticked'+(home==='rent'?' without plumbing changes':'')+'. Use the certification list above to check any filter.</p>';
+  h+='<div class="note"><b>Certified or only tested?</b> Some systems say they are "tested to" a standard for PFAS. That means a lab ran a test, not that a certifier lists the claim. Only certified claims count here.</div></div>';
+ }
+ if(hard)h+='<div class="note"><b>Hard water:</b> a drinking water filter won\'t stop scale. That\'s a job for a water softener, which treats the whole house.</div>';
+ show(h);
+});
+function show(h){const r=document.getElementById('result');r.innerHTML=h;r.scrollIntoView({behavior:'smooth',block:'start'});}
+</script>
+
+</body>
+</html>
