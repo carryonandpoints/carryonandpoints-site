@@ -195,7 +195,9 @@ HOME = f"""
   <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
   <div class="coming">
     <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
-    <div><b>Bottled or tap?</b>What the labels and the records actually tell you.</div>
+    <div><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.</div>
+    <div><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.</div>
+    <div><b>Refill near you</b>Places near your zip code where you can refill your own container for less.</div>
     <div><b>Data centers and local water</b>Where new data centers draw water, and what it means for nearby supplies.</div>
     <div><b>Filter won't fit your faucet?</b>Common fixes for fitting a faucet filter: adapters, pull-out and sprayer faucets, and leaks at the connection.</div>
   </div>
@@ -336,7 +338,7 @@ prose("how-we-check/","How we check","Where My Water Match's water records and f
 prose("about/","About","About My Water Match, an independent guide to tap water records and certified filters.","""
 <h1>About</h1>
 <p>My Water Match is an independent guide for people who want to know what is in their tap water and which filters are actually certified to deal with it. It puts public EPA records and filter certifications in one calm place, in plain words.</p>
-<p>We started with the core: your water system's records and a filter match. We'll add guides on microplastics, bottled water, and how new data centers affect local water supplies.</p>
+<p>We started with the core: your water system's records and a filter match. Next come guides on microplastics, bottled water and water types, a refill finder, fixes for fitting faucet filters, and how new data centers affect local water supplies.</p>
 <h2>Contact</h2>
 <p>Spotted a mistake or an outdated certification? Email <a href="mailto:hello@mywatermatch.com">hello@mywatermatch.com</a>.</p>
 """)
