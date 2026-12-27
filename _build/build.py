@@ -94,7 +94,7 @@ def page(path, title, desc, body, scripts="", ld=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=611">
 {ldj}
 </head>
 <body>
