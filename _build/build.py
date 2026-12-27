@@ -21,6 +21,22 @@ def photo_html(pid, alt, pos):
             '<figcaption>Photo from <a href="https://unsplash.com/" rel="nofollow noopener">Unsplash</a></figcaption></figure>')
 PHOTO_CSS = '<style>.photo{margin:0 0 26px}.photo img{display:block;width:100%;height:auto;aspect-ratio:1100/460;object-fit:cover;border-radius:4px;background:var(--panel)}.photo figcaption{font-size:12px;color:var(--mut);margin-top:6px}</style>'
 
+
+import json as _json, datetime as _dt
+def ld_json(url, h1, desc):
+    """Article + breadcrumb structured data, same shape as the live pages (added Dec 27 2026)."""
+    org = {"@type":"Organization","@id":"https://carryonandpoints.com/#org","name":"Carry-on and Points","url":"https://carryonandpoints.com/","logo":"https://carryonandpoints.com/assets/share.png"}
+    crumbs = [{"@type":"ListItem","position":1,"name":"Home","item":"https://carryonandpoints.com/"}]
+    rel = url.replace("https://carryonandpoints.com/","")
+    sect = {"bag":("Bags that fit","https://carryonandpoints.com/bags/"),"airlines":("Airline limits","https://carryonandpoints.com/airlines/")}
+    top = rel.split("/")[0]
+    if top in sect and rel.strip("/") != top:
+        crumbs.append({"@type":"ListItem","position":2,"name":sect[top][0],"item":sect[top][1]})
+    crumbs.append({"@type":"ListItem","position":len(crumbs)+1,"name":h1,"item":url})
+    art = {"@type":"Article","headline":h1[:110],"description":desc,"url":url,"mainEntityOfPage":url,"dateModified":_dt.date.today().isoformat(),"image":"https://carryonandpoints.com/assets/share.png","author":{"@id":org["@id"]},"publisher":{"@id":org["@id"]}}
+    d = _json.dumps({"@context":"https://schema.org","@graph":[org,art,{"@type":"BreadcrumbList","itemListElement":crumbs}]}, ensure_ascii=False).replace("</","<\\/")
+    return f'<script type="application/ld+json">{d}</script>'
+
 def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
     if path in PHOTOS:
         body = photo_html(*PHOTOS[path]) + body
@@ -40,6 +56,12 @@ def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Carry-on and Points">
+<meta property="og:image" content="https://carryonandpoints.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carry-on and Points: check your bag fits before you fly">
+<meta name="twitter:card" content="summary_large_image">
+{ld_json(url, h1, desc)}
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
 {extra_head}
