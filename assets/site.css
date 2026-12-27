@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .tag.auto{background:var(--sun);color:var(--warn)}
 .pick{border-left:5px solid var(--sage)}
 .prod{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#fff}
-.prod b{display:block;font-size:18px}.prod .src{font-size:13px;color:var(--mut);margin-top:6px}
+.prod b{display:block;font-size:18px}.prod a.amz{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--moss);color:#fff;text-decoration:none;font-weight:600;font-size:15px}.prod .src{font-size:13px;color:var(--mut);margin-top:6px}
 .note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:13px 16px;font-size:15px;margin:14px 0}
 .coming{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:1000px){.coming{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.coming{grid-template-columns:1fr}}
 .coming div{border:1px dashed #CFC8BA;border-radius:16px;padding:18px;color:var(--mut)}
