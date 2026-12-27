@@ -120,7 +120,7 @@ def page(path, title, desc, body, scripts="", ld=None):
     out.write_text(html)
 
 HOME = f"""
-<section class="hero" style="background-image:url('{IMG_HERO}&w=2000')">
+<section class="hero" style="background-image:url('{IMG_HERO}&w=1800&h=1200');background-position:center 55%">
  <div class="wrap">
   <h1>Certified filters, matched to your tap water</h1>
   <p class="lede">Enter your zip code to see what public records say about your water system. Then get the filters that are actually certified for what's in it.</p>
@@ -226,49 +226,64 @@ const num=n=>(n==null||isNaN(n))?'0':Number(n).toLocaleString('en-US');
 const W=document.getElementById('wresult');
 let systems=[];
 async function q(url,params){const u=url+'?'+new URLSearchParams(Object.assign({f:'json'},params));const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message||'error');return j.features.map(f=>f.attributes);}
+const ICATF='PWS_NAME,PWSID,CITY_SERVED,COUNTY_SERVED,ZIP_CODE_SERVED,POPULATION_SERVED_COUNT,SOURCE_WATER_TYPE,HBV_COUNT_QTRS_5YRS,LEAD_ALE_COUNT_5YRS,NUM_LEAD_SERVICE_LINES,NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL,NUM_LEAD_STATUS_UNKNOWN_SL,TOTAL_NUM_SERVICE_LINES_REPORTED,DFR_URL';
+const hasZip=(list,zip)=>String(list||'').split(/[^0-9]+/).includes(zip);
 document.getElementById('zipform').addEventListener('submit',async e=>{
  e.preventDefault();const zip=document.getElementById('zip').value.trim();
  if(!/^\d{5}$/.test(zip)){W.innerHTML='<div class="card">Please enter a 5 digit zip code.</div>';return;}
  location.hash='water';W.innerHTML='<div class="card"><span class="spin"></span>Looking up water systems for '+zip+'…</div>';
+ const map={};
  try{
-  systems=await q(ICAT,{where:"ZIP_CODE_SERVED LIKE '%"+zip+"%'",outFields:'PWS_NAME,PWSID,CITY_SERVED,COUNTY_SERVED,ZIP_CODE_SERVED,POPULATION_SERVED_COUNT,SOURCE_WATER_TYPE,HBV_COUNT_QTRS_5YRS,LEAD_ALE_COUNT_5YRS,NUM_LEAD_SERVICE_LINES,NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL,NUM_LEAD_STATUS_UNKNOWN_SL,TOTAL_NUM_SERVICE_LINES_REPORTED,DFR_URL',orderByFields:'POPULATION_SERVED_COUNT DESC',resultRecordCount:25});
-  systems=systems.filter(s=>(s.ZIP_CODE_SERVED||'').split(/[^0-9]+/).includes(zip));
+  const [a,b]=await Promise.all([
+   q(PFASURL,{where:"ZIP_Codes_Served LIKE '%"+zip+"%'",outFields:'F_PWS_ID,PWS_Name,Population_Served,ZIP_Codes_Served',returnDistinctValues:true,returnGeometry:false}),
+   q(ICAT,{where:"ZIP_CODE_SERVED LIKE '%"+zip+"%'",outFields:'PWSID,PWS_NAME,POPULATION_SERVED_COUNT,ZIP_CODE_SERVED',resultRecordCount:50})
+  ]);
+  a.filter(r=>hasZip(r.ZIP_Codes_Served,zip)).forEach(r=>{const id=(r.F_PWS_ID||'').trim();if(id&&!map[id])map[id]={id,name:r.PWS_Name,pop:r.Population_Served};});
+  b.filter(r=>hasZip(r.ZIP_CODE_SERVED,zip)).forEach(r=>{const id=(r.PWSID||'').trim();if(id&&!map[id])map[id]={id,name:r.PWS_NAME,pop:r.POPULATION_SERVED_COUNT};});
  }catch(err){W.innerHTML='<div class="card">We couldn\'t reach the EPA records just now. Please try again in a minute, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>.</div>';return;}
- if(!systems.length){W.innerHTML='<div class="card"><h3>No community water system lists '+zip+'</h3><p>Some systems don\'t report the zip codes they serve, and private wells aren\'t in these records. Try a neighboring zip code, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>. You can still use the <a href="#match">filter match</a>.</p></div>';return;}
+ systems=Object.values(map).sort((x,y)=>(y.pop||0)-(x.pop||0));
+ if(!systems.length){W.innerHTML='<div class="card"><h3>We couldn\'t find a water system for '+zip+'</h3><p>Not every system lists the zip codes it serves, and private wells aren\'t in these records. Try a neighboring zip code, or <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">find your water report on the EPA\'s site</a>. You can still use the <a href="#match">filter match</a>.</p></div>';return;}
  if(systems.length===1){showSystem(0);return;}
- W.innerHTML='<div class="card"><h3>'+systems.length+' water systems serve '+zip+'</h3><p class="small" style="margin-top:0">Your water bill names your supplier. Pick yours:</p>'+systems.map((s,i)=>'<button class="sys" onclick="showSystem('+i+')"><b>'+esc(s.PWS_NAME)+'</b><span class="small">'+esc(s.CITY_SERVED||s.COUNTY_SERVED||'')+' · serves '+num(s.POPULATION_SERVED_COUNT)+' people</span></button>').join('')+'</div>';
+ W.innerHTML='<div class="card"><h3>'+systems.length+' water systems serve '+zip+'</h3><p class="small" style="margin-top:0">Your water bill names your supplier. Pick yours:</p>'+systems.map((s,i)=>'<button class="sys" onclick="showSystem('+i+')"><b>'+esc(s.name)+'</b><span class="small">Serves about '+num(s.pop)+' people</span></button>').join('')+'</div>';
 });
 async function showSystem(i){
- const s=systems[i];
- const src=(s.SOURCE_WATER_TYPE||'').toUpperCase().startsWith('G')?'Groundwater':((s.SOURCE_WATER_TYPE||'').toUpperCase().startsWith('S')?'Surface water':'Not listed');
+ const sys=systems[i];const id=String(sys.id).replace(/[^A-Za-z0-9]/g,'');
+ W.innerHTML='<div class="card"><span class="spin"></span>Reading records for '+esc(sys.name)+'…</div>';
+ let s={PWS_NAME:sys.name,PWSID:id,POPULATION_SERVED_COUNT:sys.pop},have=false;
+ try{const r=await q(ICAT,{where:"PWSID='"+id+"'",outFields:ICATF,resultRecordCount:1});if(r.length){s=r[0];have=true;}}catch(err){}
+ const swt=(s.SOURCE_WATER_TYPE||'').toUpperCase();
+ const src=swt.startsWith('G')?'Groundwater':(swt.startsWith('S')?'Surface water':'');
  const hbv=Number(s.HBV_COUNT_QTRS_5YRS)||0, ale=Number(s.LEAD_ALE_COUNT_5YRS)||0;
  const lsl=Number(s.NUM_LEAD_SERVICE_LINES)||0, galv=Number(s.NUM_GALVANIZED_REQUIRING_REPLACEMENT_SL)||0, unk=Number(s.NUM_LEAD_STATUS_UNKNOWN_SL)||0, tot=Number(s.TOTAL_NUM_SERVICE_LINES_REPORTED)||0;
- let h='<div class="card"><h3>'+esc(s.PWS_NAME)+'</h3><p class="small" style="margin-top:0">System ID '+esc(s.PWSID)+' · '+esc(s.CITY_SERVED||s.COUNTY_SERVED||'')+' · serves '+num(s.POPULATION_SERVED_COUNT)+' people · '+src+'</p><div class="facts">';
- h+='<div class="fact '+(hbv?'bad':'ok')+'"><div class="k">Health-based violations</div><div class="v">'+(hbv?hbv+' quarter'+(hbv>1?'s':''):'None')+'</div><p>in the last 5 years, per EPA\'s compliance records. '+(s.DFR_URL?'<a href="'+esc(s.DFR_URL)+'" target="_blank" rel="noopener">See the EPA report</a>':'')+'</p></div>';
- h+='<div class="fact '+(ale?'bad':'ok')+'"><div class="k">Lead above the action level</div><div class="v">'+(ale?ale+' time'+(ale>1?'s':''):'None')+'</div><p>in the last 5 years of tap sampling.</p></div>';
- h+='<div class="fact '+((lsl||galv)?'warn':(unk?'warn':'ok'))+'"><div class="k">Lead pipes reported</div><div class="v">'+(tot?num(lsl+galv)+' of '+num(tot):'Not reported')+'</div><p>'+(tot?num(lsl)+' lead and '+num(galv)+' galvanized lines to replace; '+num(unk)+' still unknown.':'This system hasn\'t reported a service line count yet.')+'</p></div>';
+ let h='<div class="card"><h3>'+esc(s.PWS_NAME)+'</h3><p class="small" style="margin-top:0">System ID '+esc(id)+(s.CITY_SERVED?' · '+esc(s.CITY_SERVED):'')+' · serves about '+num(s.POPULATION_SERVED_COUNT)+' people'+(src?' · '+src:'')+'</p><div class="facts">';
+ if(have){
+  h+='<div class="fact '+(hbv?'bad':'ok')+'"><div class="k">Health-based violations</div><div class="v">'+(hbv?hbv+' quarter'+(hbv>1?'s':''):'None')+'</div><p>with a violation in the last 5 years, per EPA compliance records. '+(s.DFR_URL?'<a href="'+esc(s.DFR_URL)+'" target="_blank" rel="noopener">See the EPA report</a>':'')+'</p></div>';
+  h+='<div class="fact '+(ale?'bad':'ok')+'"><div class="k">Lead above the action level</div><div class="v">'+(ale?ale+' time'+(ale>1?'s':''):'None')+'</div><p>in the last 5 years of tap sampling.</p></div>';
+  h+='<div class="fact '+((lsl||galv||unk)?'warn':'ok')+'"><div class="k">Lead pipes reported</div><div class="v">'+(tot?num(lsl+galv)+' of '+num(tot):'Not reported')+'</div><p>'+(tot?num(lsl)+' lead and '+num(galv)+' galvanized lines to replace; '+num(unk)+' still unknown.':'No service line count reported yet.')+'</p></div>';
+ }else{h+='<div class="fact"><div class="k">Violations and lead records</div><p>Not found in EPA\'s system table for this ID. <a href="https://sdwis.epa.gov/ords/safewater/f?p=136:102" target="_blank" rel="noopener">Find your water report</a>.</p></div>';}
  h+='<div class="fact" id="pfasfact"><div class="k">PFAS testing (EPA UCMR)</div><div class="v"><span class="spin"></span></div><p>Checking EPA results…</p></div>';
- h+='</div><p class="small">These records can lag behind. Your utility\'s yearly water quality report has the latest test results.</p></div>';
+ h+='</div><p class="small">These records can lag behind. Your utility\'s yearly water quality report has the latest results.'+(systems.length>1?' <a href="#" onclick="document.getElementById(\'zipform\').requestSubmit();return false">Pick a different system</a>':'')+'</p></div>';
  W.innerHTML=h;
- if(ale||lsl||galv||unk) tick('lead',true);
- let rows=[];
- try{rows=await q(PFASURL,{where:"F_PWS_ID='"+String(s.PWSID).replace(/'/g,"")+"'",outFields:'Contaminant,Analytical_Result_Value__ng_L_,Minimum_Reporting_Level__ng_L_,Result_At_or_Above_UCMR_MRL,UCMR_Cycle,Collection_Date',resultRecordCount:2000});}
- catch(err){document.getElementById('pfasfact').innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><p>We couldn\'t reach EPA\'s PFAS results just now. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">Check the EPA data finder</a>.</p>';return;}
- rows=rows.filter(r=>!/lithium/i.test(r.Contaminant||''));
+ if(ale||lsl||galv||unk) tick('lead');
  const f=document.getElementById('pfasfact');
- if(!rows.length){f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">No results</div><p>EPA\'s national PFAS testing has no results listed for this system. Smaller systems weren\'t all required to test. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">EPA data finder</a></p>';return;}
- const det={};let cycles=new Set();
- rows.forEach(r=>{cycles.add(r.UCMR_Cycle);const v=Number(r.Analytical_Result_Value__ng_L_),m=Number(r.Minimum_Reporting_Level__ng_L_);if(v>0&&(!m||v>=m)){const c=r.Contaminant;if(!det[c]||v>det[c])det[c]=v;}});
- const names=Object.keys(det).sort((a,b)=>det[b]-det[a]);
- const pfoa=Math.max(0,...names.filter(n=>/^PFOA\b|perfluorooctanoic/i.test(n)).map(n=>det[n]));
- const pfos=Math.max(0,...names.filter(n=>/^PFOS\b|perfluorooctanesulfonic|perfluorooctane sulfonic/i.test(n)).map(n=>det[n]));
- if(!names.length){f.className='fact ok';f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">None found</div><p>'+rows.length+' results, none at or above the reporting level ('+esc([...cycles].filter(Boolean).join(', '))+').</p>';return;}
- tick('pfas',true);
- const over=(pfoa>4||pfos>4);
+ let cyc='UCMR 5',rows=[],n=0;
+ try{
+  n=(await (await fetch(PFASURL+'?'+new URLSearchParams({f:'json',where:"F_PWS_ID='"+id+"' AND UCMR_Cycle LIKE 'UCMR 5%'",returnCountOnly:true}))).json()).count||0;
+  if(!n){cyc='UCMR 3';n=(await (await fetch(PFASURL+'?'+new URLSearchParams({f:'json',where:"F_PWS_ID='"+id+"' AND UCMR_Cycle LIKE 'UCMR 3%'",returnCountOnly:true}))).json()).count||0;}
+  if(n)rows=await q(PFASURL,{where:"F_PWS_ID='"+id+"' AND UCMR_Cycle LIKE '"+cyc+"%' AND Result_At_or_Above_UCMR_MRL='Yes'",outFields:'Contaminant,Analytical_Result_Value__ng_L_,Collection_Date',returnGeometry:false,resultRecordCount:2000});
+ }catch(err){f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><p>We couldn\'t reach EPA\'s PFAS results just now. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">Check the EPA data finder</a>.</p>';return;}
+ const label=cyc==='UCMR 5'?'EPA testing 2023 to 2025':'older EPA testing, 2013 to 2015';
+ if(!n){f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">No results</div><p>EPA\'s national PFAS testing lists no results for this system. Smaller systems weren\'t all required to test. <a href="https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule-data-finder" target="_blank" rel="noopener">EPA data finder</a></p>';return;}
+ rows=rows.filter(r=>!/lithium/i.test(r.Contaminant||''));
+ const det={};rows.forEach(r=>{const v=Number(r.Analytical_Result_Value__ng_L_);const c=(r.Contaminant||'').trim();if(v>0&&(!det[c]||v>det[c]))det[c]=v;});
+ const names=Object.keys(det).sort((x,y)=>det[y]-det[x]);
+ if(!names.length){f.className='fact ok';f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">None found</div><p>'+num(n)+' results from '+label+', none at or above EPA\'s reporting level.</p>';return;}
+ tick('pfas');
+ const pfoa=det['PFOA']||0,pfos=det['PFOS']||0,over=(pfoa>4||pfos>4);
  f.className='fact '+(over?'bad':'warn');
- f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">'+names.length+' PFAS found</div><p>'+(pfoa?'Highest PFOA result: <b>'+pfoa+' ppt</b>. ':'')+(pfos?'Highest PFOS result: <b>'+pfos+' ppt</b>. ':'')+'EPA\'s limit for each is 4.0 ppt as a yearly average.</p><details style="margin-top:6px"><summary class="small">All results found</summary><table><tr><th>Chemical</th><th>Highest result</th></tr>'+names.map(n=>'<tr><td>'+esc(n)+'</td><td>'+det[n]+' ppt</td></tr>').join('')+'</table><p class="small">'+esc([...cycles].filter(Boolean).join(', '))+'. One high sample is not the same as breaking the yearly-average limit.</p></details>';
+ f.innerHTML='<div class="k">PFAS testing (EPA UCMR)</div><div class="v">'+names.length+' PFAS found</div><p>From '+label+'. '+(pfoa?'Highest PFOA result: <b>'+pfoa+' ppt</b>. ':'')+(pfos?'Highest PFOS result: <b>'+pfos+' ppt</b>. ':'')+'EPA\'s limit for each is 4.0 ppt as a yearly average.</p><details style="margin-top:6px"><summary class="small">All PFAS found</summary><table><tr><th>Chemical</th><th>Highest result</th></tr>'+names.map(x=>'<tr><td>'+esc(x)+'</td><td>'+det[x]+' ppt</td></tr>').join('')+'</table><p class="small">One high sample is not the same as breaking the yearly-average limit.</p></details>';
 }
-function tick(v,on){const el=document.querySelector('input[name=c][value='+v+']');if(el&&on&&!el.checked){el.checked=true;el.closest('.opt').insertAdjacentHTML('beforeend','<span class="tag auto" style="margin-left:auto;align-self:center">from your records</span>');}}
+function tick(v){const el=document.querySelector('input[name=c][value='+v+']');if(el&&!el.checked){el.checked=true;el.closest('.opt').insertAdjacentHTML('beforeend','<span class="tag auto" style="margin-left:auto;align-self:center">from your records</span>');}}
 document.getElementById('f').addEventListener('submit',e=>{
  e.preventDefault();
  const fd=new FormData(e.target);const home=fd.get('home'),bud=fd.get('bud');
