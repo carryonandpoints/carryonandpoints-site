@@ -66,7 +66,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .ghero h1{color:#fff;font-size:clamp(34px,5vw,52px);margin:0 0 10px;max-width:760px}.ghero p{margin:0;max-width:640px;color:#F1F4F0;font-size:19px}
 .guide{max-width:760px;padding:34px 0 60px}.guide h2{font-size:28px;margin:38px 0 10px}.guide h3{font-size:21px;margin:22px 0 6px}
 .guide ol,.guide ul{padding-left:22px}.guide li{margin:6px 0}
-.rank{counter-reset:r;list-style:none;padding:0}.rank li{counter-increment:r;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin:12px 0}
+.guide .rank{counter-reset:r;list-style:none;padding:0}.rank li{counter-increment:r;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin:12px 0}
 .rank li::before{content:counter(r);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--mist);color:var(--water);font-weight:600;display:grid;place-items:center}
 .rank li b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:20px;color:var(--moss)}
 .srcs{font-size:14px;color:var(--mut)}.srcs li{margin:4px 0}.credit{font-size:13px;color:var(--mut);margin-top:30px}
