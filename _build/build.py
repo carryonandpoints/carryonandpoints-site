@@ -66,6 +66,18 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .coming{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:1000px){.coming{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.coming{grid-template-columns:1fr}}
 .coming div{border:1px dashed #CFC8BA;border-radius:16px;padding:18px;color:var(--mut)}
 .coming b{display:block;color:var(--moss);font-family:Fraunces,serif;font-weight:500;font-size:19px}
+.coming a{display:block;border:1px solid var(--sage);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;background:#fff}.coming a:hover{background:var(--okbg)}
+.coming a b{display:block;color:var(--moss);font-family:Fraunces,serif;font-weight:500;font-size:19px}.coming a i{display:block;font-style:normal;color:var(--water);font-weight:600;font-size:14px;margin-top:8px}
+.ghero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:#cfd8d3 center/cover no-repeat;color:#fff}
+.ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,26,.05) 0%,rgba(20,32,26,.35) 50%,rgba(20,32,26,.75) 100%)}
+.ghero .wrap{position:relative;z-index:1;padding:110px 22px 40px;width:100%}
+.ghero h1{color:#fff;font-size:clamp(34px,5vw,52px);margin:0 0 10px;max-width:760px}.ghero p{margin:0;max-width:640px;color:#F1F4F0;font-size:19px}
+.guide{max-width:760px;padding:34px 0 60px}.guide h2{font-size:28px;margin:38px 0 10px}.guide h3{font-size:21px;margin:22px 0 6px}
+.guide ol,.guide ul{padding-left:22px}.guide li{margin:6px 0}
+.rank{counter-reset:r;list-style:none;padding:0}.rank li{counter-increment:r;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin:12px 0}
+.rank li::before{content:counter(r);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--mist);color:var(--water);font-weight:600;display:grid;place-items:center}
+.rank li b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:20px;color:var(--moss)}
+.srcs{font-size:14px;color:var(--mut)}.srcs li{margin:4px 0}.credit{font-size:13px;color:var(--mut);margin-top:30px}
 .prose{max-width:720px}.prose h1{font-size:44px;margin:56px 0 10px}.prose h2{font-size:27px;margin-top:34px}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:14px}
 footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}footer a{color:var(--mut)}
@@ -94,7 +106,7 @@ def page(path, title, desc, body, scripts="", ld=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=611">
+<link rel="stylesheet" href="/assets/site.css?v=1229">
 {ldj}
 </head>
 <body>
@@ -191,15 +203,15 @@ HOME = f"""
 </div></section>
 
 <section class="band paper"><div class="wrap">
-  <p class="eyebrow">Growing here soon</p>
+  <p class="eyebrow">Guides</p>
   <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
   <div class="coming">
     <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
-    <div><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.</div>
+    <a href="/bottled-water-ranked/"><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.<i>Read the ranking</i></a>
     <div><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.</div>
     <div><b>Refill near you</b>Places near your zip code where you can refill your own container for less.</div>
     <div><b>Data centers and local water</b>Where new data centers draw water, and what it means for nearby supplies.</div>
-    <div><b>Filter won't fit your faucet?</b>Common fixes for fitting a faucet filter: adapters, pull-out and sprayer faucets, and leaks at the connection.</div>
+    <a href="/faucet-filter-wont-fit/"><b>Filter won't fit your faucet?</b>Common fixes for fitting a faucet filter: adapters, pull-out and sprayer faucets, and leaks at the connection.<i>See the fixes</i></a>
   </div>
 </div></section>
 """
@@ -345,7 +357,7 @@ prose("how-we-check/","How we check","Where My Water Match's water records and f
 prose("about/","About","About My Water Match, an independent guide to tap water records and certified filters.","""
 <h1>About</h1>
 <p>My Water Match is an independent guide for people who want to know what is in their tap water and which filters are actually certified to deal with it. It puts public EPA records and filter certifications in one calm place, in plain words.</p>
-<p>We started with the core: your water system's records and a filter match. Next come guides on microplastics, bottled water and water types, a refill finder, fixes for fitting faucet filters, and how new data centers affect local water supplies.</p>
+<p>We started with the core: your water system's records and a filter match. We've added <a href="/bottled-water-ranked/">bottled water, ranked</a> and <a href="/faucet-filter-wont-fit/">fixes for faucet filters that won't fit</a>. Next come guides on microplastics and water types, a refill finder, and how new data centers affect local water supplies.</p>
 <h2>Contact</h2>
 <p>Spotted a mistake or an outdated certification? Email <a href="mailto:hello@mywatermatch.com">hello@mywatermatch.com</a>.</p>
 """)
@@ -361,10 +373,117 @@ prose("privacy/","Privacy","Privacy at My Water Match.","""
 <p>We don't ask for your name or email to use the site. The zip code you enter is sent straight from your browser to the EPA's public data service to look up your water system; we don't store it. Fonts load from Google Fonts and photos from Unsplash, which may see your IP address like any website you visit.</p>
 """)
 
+IMG_FAUCET = "https://images.unsplash.com/photo-1587993730319-7d4b15931268?auto=format&fit=crop&q=72"
+IMG_BOTTLE = "https://images.unsplash.com/photo-1553564552-02656d6a2390?auto=format&fit=crop&q=72"
+
+def guide(path, title, desc, img, pos, h1, lede, inner, credit):
+    body = (f'<section class="ghero" style="background-image:url(\'{img}&w=1800&h=900\');background-position:{pos}"><div class="wrap">'
+            f'<p class="eyebrow" style="color:#E3EAE5">My Water Match guide</p><h1>{h1}</h1><p>{lede}</p></div></section>'
+            f'<main class="wrap"><div class="guide">{inner}<p class="credit">{credit}</p></div></main>')
+    ld = {"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,"image":img+"&w=1200&h=630",
+          "datePublished":"2026-12-29","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"My Water Match","url":SITE+"/"},
+          "mainEntityOfPage":SITE+"/"+path}
+    page(path, title, desc, body, ld=ld)
+
+guide("faucet-filter-wont-fit/",
+ "Faucet filter won't fit? Adapters, pull-out faucets and leaks | My Water Match",
+ "Why a faucet water filter won't fit or leaks, how to read your faucet's threads, which faucets can't take one, and what to use instead.",
+ IMG_FAUCET, "center 45%",
+ "Filter won't fit your faucet?",
+ "Most fit problems come down to the threads at the tip of your faucet. Here's how to check yours, fix a leak, and what to do when a faucet filter just won't work.",
+ """
+<h2>First, look at the tip of your faucet</h2>
+<p>A faucet filter screws on where the aerator is, the small screen at the end of the spout.</p>
+<ol>
+ <li><b>Unscrew the aerator</b> and keep its washer. If it's stuck, PUR suggests gripping it with a rubber jar opener or a rubber band.</li>
+ <li><b>Check where the threads are.</b> Threads on the outside of the spout usually fit a faucet filter without an adapter. Threads on the inside need one of the adapters in the box.</li>
+ <li><b>Try the filter straight out of the box first,</b> then the adapters one at a time. Brita says you may need to try different adapter and washer pairings.</li>
+</ol>
+<div class="note">Hand tighten only. Brita warns that pliers can damage the threads; its adapters have a notch you can turn with a coin.</div>
+
+<h2>The adapters in the box</h2>
+<p>PUR faucet systems come with three adapters: one for outside threads and two for inside threads. Brita includes two adapters for inside threads. If none of them fit, both makers ask you to contact them before you buy anything else.</p>
+<p>The two most common aerator sizes in the US are 15/16 inch with outside threads and 55/64 inch with inside threads, both with 27 threads per inch. Hardware stores sell "dual thread" aerators made to fit either one, which tells you which of the two you likely have.</p>
+
+<h2>Faucets a faucet filter won't fit</h2>
+<ul>
+ <li><b>Pull-out and pull-down faucets.</b> PUR says pull-out and handheld faucets don't work with its systems.</li>
+ <li><b>Faucets with a spray setting built into the end.</b> Brita says its system can't attach to these.</li>
+</ul>
+<p>If that's your faucet, skip the adapter hunt. A pitcher, a countertop dispenser or an under-sink filter does the same job without touching the spout. <a href="/#match">See filters certified for what's in your water</a>.</p>
+
+<h2>Leaking where it meets the faucet?</h2>
+<ol>
+ <li><b>Check the washer.</b> Brita says the washer has to sit between the faucet and the adapter.</li>
+ <li><b>Tighten the mounting collar</b> by hand and make sure the threads went on straight, not crossed.</li>
+ <li><b>Close a small gap with thread seal tape.</b> Philips suggests a few wraps around the adapter's threads.</li>
+ <li><b>Leaking from the filter itself?</b> Brita says to make sure the cartridge is locked in place. Water that leaks or sprays out may not be filtered.</li>
+</ol>
+
+<h2>Cold water only</h2>
+<p>Hot water can ruin a faucet filter. PUR says not to run water above 82°F (28°C) through its filter, and Brita says above 100°F (38°C). Switch the filter to plain tap before you run hot water.</p>
+
+<h2>Sources</h2>
+<ul class="srcs">
+ <li><a href="https://www.pur.com/pur-support-faqs-faucet-systems/" target="_blank" rel="noopener">PUR faucet system support and FAQs</a>: fit, adapters, stuck aerators, cold water limit</li>
+ <li><a href="https://www.brita.com/support/faucet-systems/" target="_blank" rel="noopener">Brita faucet system support</a>: threads and adapters</li>
+ <li><a href="https://assets.ctfassets.net/bugnyha6so6z/4PKC6CQTH7BUVB5MC87taz/bfcf16528eba692147ef6d4e3251e2dc/BritaFaucetUserGuide1.pdf" target="_blank" rel="noopener">Brita faucet system user guide (PDF)</a>: spray faucets, pliers, leaks, hot water</li>
+ <li><a href="https://www.philips.com.hk/en/c-f/XC000018341/why-is-the-connection-nut-leaking" target="_blank" rel="noopener">Philips support: why is the connection nut leaking</a>: thread seal tape</li>
+ <li><a href="https://www.lowes.com/pd/Danco-15-16-in-27M-X-55-64-in-27F-Chrome-Water-saving-Aerator/3646378" target="_blank" rel="noopener">Danco dual thread aerator at Lowe's</a>: the two common aerator sizes</li>
+</ul>
+""",
+ 'Photo: Leif Christoph Gottwald on <a href="https://unsplash.com/photos/silver-steel-tube-on-brown-wooden-table-QRUCRhPKInY" target="_blank" rel="noopener">Unsplash</a>.')
+
+guide("bottled-water-ranked/",
+ "Bottled water, ranked: healthiest to least by source and bottle | My Water Match",
+ "Bottled water ranked by what the bottle is made of and where the water comes from, using FDA label rules and published studies on plastics and PFAS.",
+ IMG_BOTTLE, "center 55%",
+ "Bottled water, ranked",
+ "From healthiest to least, by what the bottle is made of and where the water comes from. No brand pays to be here, and every point links to its source.",
+ """
+<p>No study ranks bottled water brands for health, so this ranking is ours. It's built on what the research and the label rules below actually say. We rank the two things you can see on the shelf: the container and the source on the label.</p>
+
+<h2>The bottle: best to worst</h2>
+<ol class="rank">
+ <li><b>Glass</b>No plastic bottle to shed particles or leach antimony. One catch: a 2025 study by France's food safety agency (ANSES) found paint flakes from metal caps in glass-bottled drinks. In water the levels were low, about 4.5 particles per liter in glass against 1.6 in plastic, and cleaning the caps before bottling cut the flakes sharply. That study and the Columbia one below counted different sizes of particles, so their numbers can't be compared directly. We rank glass first because it avoids the bottle wear and heat leaching tied to plastic bottles.</li>
+ <li><b>Paper carton</b>Mostly paper, with a thin plastic coating and a thin aluminum layer inside. Less plastic than a bottle, but cartons have been studied far less, so we can't say how much they shed.</li>
+ <li><b>Aluminum can</b>Most cans have a thin plastic coating on the inside to protect the metal. In the US these linings are usually made without added BPA. Water touches that lining, not bare metal.</li>
+ <li><b>Plastic (PET) bottle, kept cool</b>A 2024 Columbia University study found an average of about 240,000 plastic particles per liter of bottled water, around 90% of them nanoplastics, small enough to pass into the bloodstream. What that means for health isn't known yet. Antimony from PET barely moves at fridge or room temperature.</li>
+ <li><b>Any plastic bottle left in the heat</b>Antimony from PET rises with heat and time. In one 2023 study, water kept at 60°C (140°F) for a month went over the EU limit for antimony. That's a hot car in summer. The Columbia team also traced PET particles to bottle wear from squeezing and heat.</li>
+</ol>
+
+<h2>The source: what the label tells you</h2>
+<p>In the US, the FDA sets what each name means. Here's what you're buying, from most to least information about the source.</p>
+<ol class="rank">
+ <li><b>Spring, artesian or mineral water</b>Comes from an underground source that the label must identify. Mineral water has at least 250 ppm of naturally dissolved minerals, and nothing may be added.</li>
+ <li><b>Purified, distilled or reverse osmosis water</b>Treated until it meets a set purity standard. It can start as any water, including city tap water, and the label doesn't have to say which.</li>
+ <li><b>Water "from a municipal source"</b>This is tap water in a bottle. The FDA requires that wording unless the water was treated enough to be called purified.</li>
+ <li><b>Sparkling water</b>In Consumer Reports' 2020 tests of more than 40 brands, sparkling waters were more likely than still waters to have higher levels of PFAS, the "forever chemicals." Some still waters had measurable levels too, so check your brand's latest water quality report.</li>
+</ol>
+
+<h2>How bottled water compares with your tap</h2>
+<p>Your tap water is overseen by the EPA, and your utility publishes a yearly report. Bottled water is overseen by the FDA instead. A 2009 government review (GAO) found the FDA's protections for bottled water were often weaker than the EPA's for tap water, and its call for better label information was never put into effect. The Columbia researchers also note that earlier studies found far fewer plastic particles in tap water than in bottled water.</p>
+<p>If you'd rather drink from the tap, <a href="/#water">check what your water system reports</a> and match a certified filter to it.</p>
+
+<h2>Sources</h2>
+<ul class="srcs">
+ <li><a href="https://www.law.cornell.edu/cfr/text/21/165.110" target="_blank" rel="noopener">FDA bottled water rules, 21 CFR 165.110</a>: spring, artesian, mineral, purified and municipal source labels</li>
+ <li><a href="https://news.climate.columbia.edu/2024/01/08/bottled-water-can-contain-hundreds-of-thousands-of-previously-uncounted-tiny-plastic-bits-study-finds/" target="_blank" rel="noopener">Columbia Climate School, January 2024</a>: nanoplastics in bottled water (study in PNAS)</li>
+ <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10609323/" target="_blank" rel="noopener">Antimony in PET-bottled beverages, Molecules (2023)</a>: heat and storage time</li>
+ <li><a href="https://www.zmescience.com/ecology/environmental-issues/glass-more-microplastics-than-plastic" target="_blank" rel="noopener">ZME Science on the 2025 ANSES study</a> (Journal of Food Composition and Analysis): glass bottles and cap paint</li>
+ <li><a href="https://www.foodpackagingforum.org/resources/background-articles/can-coatings" target="_blank" rel="noopener">Food Packaging Forum: can coatings</a>: plastic linings inside cans</li>
+ <li><a href="https://www.fooddive.com/news/boxed-water-sustainability/438179/" target="_blank" rel="noopener">Food Dive: what boxed water cartons are made of</a></li>
+ <li><a href="https://www.cbsnews.com/news/pfas-chemicals-in-sparkling-water-polar-topo-chico-study" target="_blank" rel="noopener">CBS News on Consumer Reports' 2020 PFAS tests</a>: sparkling and still waters</li>
+ <li><a href="https://www.cdc.gov/drinking-water/about/drinking-water-standards-and-regulations-an-overview.html" target="_blank" rel="noopener">CDC: drinking water standards</a>: EPA for tap, FDA for bottled</li>
+ <li><a href="https://www.gao.gov/products/gao-09-610" target="_blank" rel="noopener">GAO-09-610, Bottled Water</a>: FDA protections compared with EPA's</li>
+</ul>
+""",
+ 'Photo: Brendan Church on <a href="https://unsplash.com/photos/person-holding-bottle-pouring-water-on-drinking-glass-4bFKX8G419Q" target="_blank" rel="noopener">Unsplash</a>.')
+
 (OUT/"assets").mkdir(parents=True,exist_ok=True)
 (OUT/"assets/site.css").write_text(CSS)
 (OUT/"favicon.svg").write_text(LOGO.replace('width="28" height="28" ','xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"',''))
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://mywatermatch.com/sitemap.xml\n")
-urls=["","how-we-check/","about/","disclosure/","privacy/"]
-(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-27</lastmod></url>\n' for u in urls)+'</urlset>\n')
+urls=["","faucet-filter-wont-fit/","bottled-water-ranked/","how-we-check/","about/","disclosure/","privacy/"]
+(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-29</lastmod></url>\n' for u in urls)+'</urlset>\n')
 print("built")
