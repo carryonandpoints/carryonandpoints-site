@@ -115,13 +115,14 @@ def page(path, title, desc, body, scripts="", ld=None):
   <nav><ul>
     <li><a href="/#water">Check your water</a></li>
     <li><a href="/#match">Filter match</a></li>
+    <li><a href="/#guides">Guides</a></li>
     <li class="hide-s"><a href="/how-we-check/">How we check</a></li>
   </ul></nav>
 </div></header>
 {body}
 <footer><div class="wrap">
   <div>My Water Match is an independent guide. We explain what public records and filter certifications say; we don't test water or give medical advice.</div>
-  <nav><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
+  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
 {scripts}
 </body>
@@ -202,7 +203,7 @@ HOME = f"""
   </div>
 </div></section>
 
-<section class="band paper"><div class="wrap">
+<section class="band paper" id="guides" style="scroll-margin-top:80px"><div class="wrap">
   <p class="eyebrow">Guides</p>
   <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
   <div class="coming">
