@@ -86,7 +86,7 @@ def page(path, title, desc, h1, dek, meta, body, extra_head="", scripts=""):
 <main class="art">
 {body}
 </main>
-<footer><div class="wrap"><span>Carry-on and Points is run by Executive Management Group LLC. Airline rules change; confirm with your airline before you fly. As an Amazon Associate I earn from qualifying purchases.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span>Carry-on and Points. Airline rules change; confirm with your airline before you fly. As an Amazon Associate I earn from qualifying purchases.</span><nav><a href="/about/">About</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav></div></footer>
 {scripts}
 </body>
 </html>
@@ -237,11 +237,11 @@ ABOUT = """
 <li><b>Points guides.</b> Written for travellers who pack light and want the most from their miles and cards.</li>
 </ul>
 <h2>Who is behind it</h2>
-<p>Carry-on and Points is run by Executive Management Group LLC. It's written by a traveller who loves good gear and has spent a lot of time in airports on both sides of the Atlantic. We keep the focus on the rules and the gear, not on us.</p>
+<p>A traveller who loves good gear and has spent a lot of time in airports on both sides of the Atlantic. We keep the focus on the rules and the gear, not on us.</p>
 <h2>How we stay independent</h2>
 <p>No brand can pay for a place in a guide. Some links may earn us a commission, which never changes what we recommend. The full details are on our <a href="/disclosure/">disclosure page</a>.</p>
 <h2>Contact</h2>
-<p>Spotted an airline rule that changed, or a mistake? Email <a href="mailto:hello@carryonandpoints.com">hello@carryonandpoints.com</a>.</p>
+<p>Spotted an airline rule that changed, or a mistake? Email <b>hello@carryonandpoints.com</b>.</p>
 """
 page("about", "About Carry-on and Points",
      "An independent guide to airline bag limits, carry-on bags and points, for people who travel with one bag.",
