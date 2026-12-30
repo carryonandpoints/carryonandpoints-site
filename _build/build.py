@@ -107,7 +107,7 @@ def page(path, title, desc, body, scripts="", ld=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=1229b">
+<link rel="stylesheet" href="/assets/site.css?v=1230">
 {ldj}
 </head>
 <body>
@@ -123,7 +123,7 @@ def page(path, title, desc, body, scripts="", ld=None):
 {body}
 <footer><div class="wrap">
   <div>My Water Match is an independent guide. We explain what public records and filter certifications say; we don't test water or give medical advice.</div>
-  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
+  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/water-types/">Know your water types</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
 {scripts}
 </body>
@@ -210,7 +210,7 @@ HOME = f"""
   <div class="coming">
     <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
     <a href="/bottled-water-ranked/"><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.<i>Read the ranking</i></a>
-    <div><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.</div>
+    <a href="/water-types/"><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.<i>Learn the types</i></a>
     <div><b>Refill near you</b>Places near your zip code where you can refill your own container for less.</div>
     <div><b>Data centers and local water</b>Where new data centers draw water, and what it means for nearby supplies.</div>
     <a href="/faucet-filter-wont-fit/"><b>Filter won't fit your faucet?</b>Common fixes for fitting a faucet filter: adapters, pull-out and sprayer faucets, and leaks at the connection.<i>See the fixes</i></a>
@@ -359,7 +359,7 @@ prose("how-we-check/","How we check","Where My Water Match's water records and f
 prose("about/","About","About My Water Match, an independent guide to tap water records and certified filters.","""
 <h1>About</h1>
 <p>My Water Match is an independent guide for people who want to know what is in their tap water and which filters are actually certified to deal with it. It puts public EPA records and filter certifications in one calm place, in plain words.</p>
-<p>We started with the core: your water system's records and a filter match. We've added <a href="/bottled-water-ranked/">bottled water, ranked</a> and <a href="/faucet-filter-wont-fit/">fixes for faucet filters that won't fit</a>. Next come guides on microplastics and water types, a refill finder, and how new data centers affect local water supplies.</p>
+<p>We started with the core: your water system's records and a filter match. We've added <a href="/bottled-water-ranked/">bottled water, ranked</a>, <a href="/water-types/">a guide to water types</a> and <a href="/faucet-filter-wont-fit/">fixes for faucet filters that won't fit</a>. Next come a guide on microplastics, a refill finder, and how new data centers affect local water supplies.</p>
 <h2>Contact</h2>
 <p>Spotted a mistake or an outdated certification? Email <a href="mailto:hello@mywatermatch.com">hello@mywatermatch.com</a>.</p>
 """)
@@ -378,12 +378,12 @@ prose("privacy/","Privacy","Privacy at My Water Match.","""
 IMG_FAUCET = "https://images.unsplash.com/photo-1587993730319-7d4b15931268?auto=format&fit=crop&q=72"
 IMG_BOTTLE = "https://images.unsplash.com/photo-1553564552-02656d6a2390?auto=format&fit=crop&q=72"
 
-def guide(path, title, desc, img, pos, h1, lede, inner, credit):
+def guide(path, title, desc, img, pos, h1, lede, inner, credit, date="2026-12-29"):
     body = (f'<section class="ghero" style="background-image:url(\'{img}&w=1800&h=900\');background-position:{pos}"><div class="wrap">'
             f'<p class="eyebrow" style="color:#E3EAE5">My Water Match guide</p><h1>{h1}</h1><p>{lede}</p></div></section>'
             f'<main class="wrap"><div class="guide">{inner}<p class="credit">{credit}</p></div></main>')
     ld = {"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,"image":img+"&w=1200&h=630",
-          "datePublished":"2026-12-29","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"My Water Match","url":SITE+"/"},
+          "datePublished":date,"dateModified":date,"publisher":{"@type":"Organization","name":"My Water Match","url":SITE+"/"},
           "mainEntityOfPage":SITE+"/"+path}
     page(path, title, desc, body, ld=ld)
 
@@ -412,7 +412,7 @@ guide("faucet-filter-wont-fit/",
  <li><b>Pull-out and pull-down faucets.</b> PUR says pull-out and handheld faucets don't work with its systems.</li>
  <li><b>Faucets with a spray setting built into the end.</b> Brita says its system can't attach to these.</li>
 </ul>
-<p>If that's your faucet, skip the adapter hunt. A pitcher, a countertop dispenser or an under-sink filter does the same job without touching the spout. <a href="/#match">See filters certified for what's in your water</a>.</p>
+<p>If that's your faucet, skip the adapter hunt. A pitcher, a countertop dispenser or an under-sink filter does the same job without touching the spout. <a href="/#match">See filters certified for what's in your water</a>, or read <a href="/water-types/">how filtered and reverse osmosis water compare</a>.</p>
 
 <h2>Leaking where it meets the faucet?</h2>
 <ol>
@@ -462,7 +462,7 @@ guide("bottled-water-ranked/",
 <div class="prod"><b>Aluminum: Proud Source Water</b>Spring water from Mackay, Idaho, in an aluminum bottle. Its 2022 report from NSF's lab lists all 17 PFAS tested as not detected. Like cans, aluminum bottles have a thin plastic lining inside.<div class="src">Source: <a href="https://inruqrymqosbfeygykdx.supabase.co/storage/v1/object/public/website/items/124/Water%20Quality%20Report%202022.pdf" target="_blank" rel="noopener">Proud Source 2022 water report</a></div><a class="amz" href="https://www.amazon.com/s?k=Proud+Source+Water+aluminum+bottle+12+pack&amp;tag=mywatermatch-20" target="_blank" rel="sponsored noopener">See it on Amazon</a></div>
 <p class="small">Close behind: Boxed Water Is Better, a purified water in a carton, measured 0.64 parts per trillion in the same Massachusetts test. We don't pick a plastic bottle, since plastic ranks last above. We left out Acqua Panna: Greenpeace Italy's 2025 tests found it had the highest TFA level of the eight Italian brands tested. Check the brand's newest report before you buy, because results change.</p>
 <h2>The source: what the label tells you</h2>
-<p>In the US, the FDA sets what each name means. Here's what you're buying, from most to least information about the source.</p>
+<p>In the US, the FDA sets what each name means. Here's what you're buying, from most to least information about the source. For more on each one, see <a href="/water-types/">Know your water types</a>.</p>
 <ol class="rank">
  <li><b>Spring, artesian or mineral water</b>Comes from an underground source that the label must identify. Mineral water has at least 250 ppm of naturally dissolved minerals, and nothing may be added.</li>
  <li><b>Purified, distilled or reverse osmosis water</b>Treated until it meets a set purity standard. It can start as any water, including city tap water, and the label doesn't have to say which.</li>
@@ -492,10 +492,87 @@ guide("bottled-water-ranked/",
 """,
  'Photo: Brendan Church on <a href="https://unsplash.com/photos/person-holding-bottle-pouring-water-on-drinking-glass-4bFKX8G419Q" target="_blank" rel="noopener">Unsplash</a>.')
 
+
+IMG_TYPES = "https://images.unsplash.com/photo-1782713301199-d7cf499e67b3?auto=format&fit=crop&q=72"
+
+guide("water-types/",
+ "Know your water types: tap, spring, mineral, purified, distilled, RO, alkaline | My Water Match",
+ "What tap, spring, mineral, sparkling, purified, distilled, reverse osmosis and alkaline water each are, who checks them, and what you give up with each one.",
+ IMG_TYPES, "center 40%",
+ "Know your water types",
+ "Tap, spring, mineral, purified, distilled, reverse osmosis and alkaline water. What each one is, who checks it, and what you give up, in plain words.",
+ """
+<p>In the US, the EPA oversees the water from your tap and the FDA oversees bottled water. The FDA defines what most bottled water names mean. A word that isn't in those rules, like "alkaline," is a description the seller chose, not a defined type.</p>
+
+<h2>At a glance</h2>
+<table>
+<tr><th>Type</th><th>What it is</th><th>Who sets the rules</th></tr>
+<tr><td><b>Tap</b></td><td>Water from your public water system</td><td>EPA; your utility reports yearly</td></tr>
+<tr><td><b>Spring</b></td><td>Underground water that flows to the surface on its own</td><td>FDA; the label must name the source</td></tr>
+<tr><td><b>Artesian or well</b></td><td>Water from a well that taps an underground aquifer</td><td>FDA</td></tr>
+<tr><td><b>Mineral</b></td><td>Underground water with at least 250 ppm of natural minerals, none added</td><td>FDA</td></tr>
+<tr><td><b>Sparkling</b></td><td>Water with the same fizz it had at its source</td><td>FDA</td></tr>
+<tr><td><b>Purified</b></td><td>Treated until it meets a set purity standard, by distilling, reverse osmosis or another method</td><td>FDA</td></tr>
+<tr><td><b>Alkaline</b></td><td>Water with a pH above 7, often raised with added minerals</td><td>No FDA definition</td></tr>
+</table>
+
+<h2>Tap water</h2>
+<p>Your public water system has to meet EPA limits on more than 90 contaminants, and it has to send you a water quality report at least once a year. If it breaks a limit, it has to tell you. These rules cover public systems, not private wells.</p>
+<p>Meeting the limits isn't the same as having nothing in the water. <a href="/#water">Check what your water system reports</a>.</p>
+
+<h2>Filtered tap water</h2>
+<p>A pitcher, faucet or under-sink filter cleans the tap water you already have. The EPA says three kinds of home filter can reduce PFAS: activated carbon, reverse osmosis and ion exchange. Look for NSF/ANSI 53 or 58 on the box for PFAS, and change the filter on the maker's schedule. The EPA warns that an old filter stops doing its job.</p>
+<p><a href="/#match">See filters certified for what's in your water</a>. If one won't go on your faucet, here's <a href="/faucet-filter-wont-fit/">how to fix the fit</a>.</p>
+
+<h2>Spring and artesian water</h2>
+<p>Spring water comes from an underground source that flows to the surface naturally, and the label must say where the spring is. Artesian water comes from a well that taps a confined aquifer, where the water rises above the top of the aquifer on its own. Well water is any water pumped from a well into an aquifer.</p>
+<p>The tradeoff: a natural source doesn't mean nothing else got in. In Massachusetts' 2023 tests, low levels of PFAS turned up in some bottled spring waters, so check the brand's newest water report. Our <a href="/bottled-water-ranked/">bottled water ranking</a> covers which containers shed the least.</p>
+
+<h2>Mineral water</h2>
+<p>Mineral water must have at least 250 parts per million of dissolved minerals, come from a protected underground source, and keep a steady mix of minerals at the source. Nothing may be added. Below 500 ppm the label must say "low mineral content," and above 1,500 ppm it must say "high mineral content."</p>
+<p>The tradeoff: the minerals change the taste, and each brand's mix is different. Read the label if you're watching something like sodium.</p>
+
+<h2>Sparkling water</h2>
+<p>Sparkling bottled water has the same amount of carbon dioxide it had at its source. The maker may take the gas out while treating the water and put it back, but only up to that level.</p>
+<p>The tradeoff: in Consumer Reports' 2020 tests, sparkling waters were more likely than still waters to have higher PFAS levels. Some still waters had measurable levels too.</p>
+
+<h2>Purified water</h2>
+<p>Purified water is made by distilling, deionizing, reverse osmosis or another method until it meets the US Pharmacopeia's standard for purified water. It can also be labeled "demineralized," "deionized," "distilled" or "reverse osmosis" water, depending on how it was made.</p>
+<p>It can start as any water, including city tap water. A bottle from a city supply has to say "from a municipal source," unless the water was treated enough to be called purified. So a bottle of purified water may be treated tap water, and the label doesn't have to tell you.</p>
+
+<h3>Distilled water</h3>
+<p>A distiller boils water and collects the steam as it cools. The University of Nebraska says this removes nearly all impurities, including minerals, nitrate and lead, and kills most bacteria and viruses. Some chemicals that turn to vapor easily, like benzene, can carry over with the steam unless the unit has a vent or a carbon filter. People often call the taste flat. At home it's slow, about 3 to 10 gallons a day, and one of the more expensive ways to treat water because of the electricity.</p>
+
+<h3>Reverse osmosis water</h3>
+<p>Reverse osmosis pushes water through a very thin membrane that holds back many contaminants. It also takes out minerals like calcium, magnesium and sodium. The EPA lists it as one of the filter types that can reduce PFAS. The University of Nebraska notes that some pesticides, solvents and volatile chemicals aren't removed by reverse osmosis alone.</p>
+<p>The tradeoff is water. The EPA says a typical home system sends five gallons or more down the drain for each gallon you drink. Systems with the EPA's WaterSense label waste 2.3 gallons or less.</p>
+
+<h2>Alkaline water</h2>
+<p>Alkaline water has a pH above 7, the neutral point. Bottled alkaline water often has minerals like calcium and magnesium added to raise it. "Alkaline" isn't one of the FDA's defined bottled water names.</p>
+<p>Mayo Clinic says that for most people, alkaline water isn't better than plain water. Claims that it prevents disease need more research. Mayo also notes safety concerns, mainly when the pH is above 9.8, including high blood potassium, which is most dangerous for people with kidney disease.</p>
+
+<h2>So which should you drink?</h2>
+<p>This part is our view, not a health recommendation. For most homes, the simplest choice is your tap water, checked against your water system's report and run through a filter certified for what's in it. It costs the least and skips the plastic. If you buy bottled, the source on the label and the container matter more than words like "alkaline." <a href="/bottled-water-ranked/">See our bottled water ranking</a>.</p>
+
+<h2>Sources</h2>
+<ul class="srcs">
+ <li><a href="https://www.law.cornell.edu/cfr/text/21/165.110" target="_blank" rel="noopener">FDA bottled water rules, 21 CFR 165.110</a>: spring, artesian, well, mineral, sparkling and purified water, and municipal source labels</li>
+ <li><a href="https://www.cdc.gov/drinking-water/about/drinking-water-standards-and-regulations-an-overview.html" target="_blank" rel="noopener">CDC: drinking water standards</a>: EPA for tap, FDA for bottled, more than 90 contaminants, yearly reports</li>
+ <li><a href="https://www.epa.gov/system/files/documents/2024-04/water-filter-fact-sheet.pdf" target="_blank" rel="noopener">EPA water filter fact sheet (PDF)</a>: filter types that can reduce PFAS, NSF/ANSI 53 and 58, changing filters</li>
+ <li><a href="https://extensionpubs.unl.edu/publication/g1493/html/view" target="_blank" rel="noopener">University of Nebraska, Drinking Water Treatment: Distillation</a></li>
+ <li><a href="https://extensionpubs.unl.edu/publication/g1490/na/html/view" target="_blank" rel="noopener">University of Nebraska, Drinking Water Treatment: Reverse Osmosis</a></li>
+ <li><a href="https://www.epa.gov/watersense/point-use-reverse-osmosis-systems" target="_blank" rel="noopener">EPA WaterSense: reverse osmosis systems</a>: water sent down the drain</li>
+ <li><a href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/alkaline-water/faq-20058029" target="_blank" rel="noopener">Mayo Clinic: Alkaline water, better than plain water?</a></li>
+ <li><a href="https://www.cbsnews.com/news/pfas-chemicals-in-sparkling-water-polar-topo-chico-study" target="_blank" rel="noopener">CBS News on Consumer Reports' 2020 PFAS tests</a>: sparkling and still waters</li>
+ <li><a href="https://www.mass.gov/doc/2023-pfas-bottled-water-surveillance-pilot-program/download" target="_blank" rel="noopener">Massachusetts 2023 bottled water PFAS pilot</a>: PFAS in bottled spring waters</li>
+</ul>
+""",
+ 'Photo: Mustafa ak&#305;n on <a href="https://unsplash.com/photos/a-hand-catches-fresh-water-flowing-from-a-stone-fountain-At6KKhzvSg4" target="_blank" rel="noopener">Unsplash</a>.', date="2026-12-30")
+
 (OUT/"assets").mkdir(parents=True,exist_ok=True)
 (OUT/"assets/site.css").write_text(CSS)
 (OUT/"favicon.svg").write_text(LOGO.replace('width="28" height="28" ','xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"',''))
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://mywatermatch.com/sitemap.xml\n")
-urls=["","faucet-filter-wont-fit/","bottled-water-ranked/","how-we-check/","about/","disclosure/","privacy/"]
-(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-29</lastmod></url>\n' for u in urls)+'</urlset>\n')
+urls=["","water-types/","faucet-filter-wont-fit/","bottled-water-ranked/","how-we-check/","about/","disclosure/","privacy/"]
+(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-30</lastmod></url>\n' for u in urls)+'</urlset>\n')
 print("built")
