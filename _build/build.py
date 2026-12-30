@@ -123,7 +123,7 @@ def page(path, title, desc, body, scripts="", ld=None):
 {body}
 <footer><div class="wrap">
   <div>My Water Match is an independent guide. We explain what public records and filter certifications say; we don't test water or give medical advice.</div>
-  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/water-types/">Know your water types</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
+  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/water-types/">Know your water types</a><a href="/microplastics/">Microplastics</a><a href="/filter-reminder/">Filter change reminder</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
 {scripts}
 </body>
@@ -208,7 +208,7 @@ HOME = f"""
   <p class="eyebrow">Guides</p>
   <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
   <div class="coming">
-    <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
+    <a href="/microplastics/"><b>Microplastics</b>What's known, what filters can claim, and what they can't.<i>Read the guide</i></a>
     <a href="/bottled-water-ranked/"><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.<i>Read the ranking</i></a>
     <a href="/water-types/"><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.<i>Learn the types</i></a>
     <div><b>Refill near you</b>Places near your zip code where you can refill your own container for less.</div>
@@ -322,7 +322,7 @@ document.getElementById('f').addEventListener('submit',e=>{
   h+='<div class="card pick"><h3>'+type+'</h3><p>'+why+'</p>'+needs.map(n=>'<span class="tag">'+NEEDS[n].label+'</span>').join('')+'<table><tr><th>For</th><th>The certification to look for</th></tr>'+needs.map(n=>'<tr><td>'+NEEDS[n].label+'</td><td>'+NEEDS[n].cert+'</td></tr>').join('')+'</table></div>';
   const list=PRODUCTS.filter(p=>needs.every(n=>p.covers.includes(n))&&!(home==='rent'&&p.under));
   const fit=list.filter(p=>p.cost===bud),other=list.filter(p=>p.cost!==bud);
-  const card=p=>'<div class="prod"><b>'+p.name+'</b><span class="tag">'+p.kind+'</span><br>'+p.what+'<div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>. Check the certifier\'s listing before you buy.</div>'+(p.amz?'<a class="amz" href="'+(p.asin?'https://www.amazon.com/dp/'+p.asin+'?tag=mywatermatch-20':'https://www.amazon.com/s?k='+encodeURIComponent(p.amz)+'&tag=mywatermatch-20')+'" target="_blank" rel="sponsored noopener">See it on Amazon</a>'+(p.asin?'':'<div class="src">Match the model name on Amazon to the one above.</div>')+'':'')+'</div>';
+  const card=p=>'<div class="prod"><b>'+p.name+'</b><span class="tag">'+p.kind+'</span><br>'+p.what+'<div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>. Check the certifier\'s listing before you buy.</div>'+(p.amz?'<a class="amz" href="'+(p.asin?'https://www.amazon.com/dp/'+p.asin+'?tag=mywatermatch-20':'https://www.amazon.com/s?k='+encodeURIComponent(p.amz)+'&tag=mywatermatch-20')+'" target="_blank" rel="sponsored noopener">See it on Amazon</a>'+(p.asin?'':'<div class="src">Match the model name on Amazon to the one above.</div>')+'':'')+'<div class="src"><a href="/filter-reminder/">Set a reminder to change it</a></div></div>';
   h+='<div class="card"><h3>Filters that carry every claim you ticked</h3>';
   if(fit.length)h+=fit.map(card).join('');
   if(other.length)h+=(fit.length?'<p><b>'+(bud==='low'?'If you can spend more':'Cheaper options that also qualify')+':</b></p>':'<p>'+(bud==='low'?'Nothing in the low price range carries every claim you ticked. These do, and cost more:':'These carry every claim you ticked:')+'</p>')+other.map(card).join('');
@@ -359,7 +359,7 @@ prose("how-we-check/","How we check","Where My Water Match's water records and f
 prose("about/","About","About My Water Match, an independent guide to tap water records and certified filters.","""
 <h1>About</h1>
 <p>My Water Match is an independent guide for people who want to know what is in their tap water and which filters are actually certified to deal with it. It puts public EPA records and filter certifications in one calm place, in plain words.</p>
-<p>We started with the core: your water system's records and a filter match. We've added <a href="/bottled-water-ranked/">bottled water, ranked</a>, <a href="/water-types/">a guide to water types</a> and <a href="/faucet-filter-wont-fit/">fixes for faucet filters that won't fit</a>. Next come a guide on microplastics, a refill finder, and how new data centers affect local water supplies.</p>
+<p>We started with the core: your water system's records and a filter match. We've added <a href="/bottled-water-ranked/">bottled water, ranked</a>, <a href="/water-types/">a guide to water types</a>, <a href="/faucet-filter-wont-fit/">fixes for faucet filters that won't fit</a>, <a href="/microplastics/">a guide to microplastics</a> and a <a href="/filter-reminder/">filter change reminder</a>. Next come a refill finder and how new data centers affect local water supplies.</p>
 <h2>Contact</h2>
 <p>Spotted a mistake or an outdated certification? Email <a href="mailto:hello@mywatermatch.com">hello@mywatermatch.com</a>.</p>
 """)
@@ -373,6 +373,7 @@ prose("disclosure/","Disclosure","How My Water Match is funded.","""
 prose("privacy/","Privacy","Privacy at My Water Match.","""
 <h1>Privacy</h1>
 <p>We don't ask for your name or email to use the site. The zip code you enter is sent straight from your browser to the EPA's public data service to look up your water system; we don't store it. Fonts load from Google Fonts and photos from Unsplash, which may see your IP address like any website you visit.</p>
+<p>The filter change reminder works entirely in your browser. The filter and date you pick aren't sent to us. If you add the reminder to Google Calendar, Google's own privacy terms apply to it there.</p>
 """)
 
 IMG_FAUCET = "https://images.unsplash.com/photo-1587993730319-7d4b15931268?auto=format&fit=crop&q=72"
@@ -569,10 +570,12 @@ guide("water-types/",
 """,
  'Photo: Mustafa ak&#305;n on <a href="https://unsplash.com/photos/a-hand-catches-fresh-water-flowing-from-a-stone-fountain-At6KKhzvSg4" target="_blank" rel="noopener">Unsplash</a>.', date="2026-12-30")
 
+exec(open(pathlib.Path(__file__).parent/'pages_more.py').read())
+
 (OUT/"assets").mkdir(parents=True,exist_ok=True)
 (OUT/"assets/site.css").write_text(CSS)
 (OUT/"favicon.svg").write_text(LOGO.replace('width="28" height="28" ','xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"',''))
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://mywatermatch.com/sitemap.xml\n")
-urls=["","water-types/","faucet-filter-wont-fit/","bottled-water-ranked/","how-we-check/","about/","disclosure/","privacy/"]
-(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-30</lastmod></url>\n' for u in urls)+'</urlset>\n')
+urls=["","water-types/","microplastics/","filter-reminder/","faucet-filter-wont-fit/","bottled-water-ranked/","how-we-check/","about/","disclosure/","privacy/"]
+(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-31</lastmod></url>\n' for u in urls)+'</urlset>\n')
 print("built")

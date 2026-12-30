@@ -103,7 +103,7 @@
   <p class="eyebrow">Guides</p>
   <h2 style="font-size:30px;margin:0 0 18px">More about the water you live with</h2>
   <div class="coming">
-    <div><b>Microplastics</b>What's known, what filters can claim, and what they can't.</div>
+    <a href="/microplastics/"><b>Microplastics</b>What's known, what filters can claim, and what they can't.<i>Read the guide</i></a>
     <a href="/bottled-water-ranked/"><b>Bottled water, ranked</b>From healthiest to least, by where the water comes from and what the bottle is made of.<i>Read the ranking</i></a>
     <a href="/water-types/"><b>Know your water types</b>Tap, purified, spring, alkaline, reverse osmosis and more, in plain words.<i>Learn the types</i></a>
     <div><b>Refill near you</b>Places near your zip code where you can refill your own container for less.</div>
@@ -114,7 +114,7 @@
 
 <footer><div class="wrap">
   <div>My Water Match is an independent guide. We explain what public records and filter certifications say; we don't test water or give medical advice.</div>
-  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/water-types/">Know your water types</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
+  <nav><a href="/faucet-filter-wont-fit/">Faucet filter won't fit?</a><a href="/bottled-water-ranked/">Bottled water, ranked</a><a href="/water-types/">Know your water types</a><a href="/microplastics/">Microplastics</a><a href="/filter-reminder/">Filter change reminder</a><a href="/about/">About</a><a href="/how-we-check/">How we check</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
 
 <script>
@@ -220,7 +220,7 @@ document.getElementById('f').addEventListener('submit',e=>{
   h+='<div class="card pick"><h3>'+type+'</h3><p>'+why+'</p>'+needs.map(n=>'<span class="tag">'+NEEDS[n].label+'</span>').join('')+'<table><tr><th>For</th><th>The certification to look for</th></tr>'+needs.map(n=>'<tr><td>'+NEEDS[n].label+'</td><td>'+NEEDS[n].cert+'</td></tr>').join('')+'</table></div>';
   const list=PRODUCTS.filter(p=>needs.every(n=>p.covers.includes(n))&&!(home==='rent'&&p.under));
   const fit=list.filter(p=>p.cost===bud),other=list.filter(p=>p.cost!==bud);
-  const card=p=>'<div class="prod"><b>'+p.name+'</b><span class="tag">'+p.kind+'</span><br>'+p.what+'<div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>. Check the certifier\'s listing before you buy.</div>'+(p.amz?'<a class="amz" href="'+(p.asin?'https://www.amazon.com/dp/'+p.asin+'?tag=mywatermatch-20':'https://www.amazon.com/s?k='+encodeURIComponent(p.amz)+'&tag=mywatermatch-20')+'" target="_blank" rel="sponsored noopener">See it on Amazon</a>'+(p.asin?'':'<div class="src">Match the model name on Amazon to the one above.</div>')+'':'')+'</div>';
+  const card=p=>'<div class="prod"><b>'+p.name+'</b><span class="tag">'+p.kind+'</span><br>'+p.what+'<div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>. Check the certifier\'s listing before you buy.</div>'+(p.amz?'<a class="amz" href="'+(p.asin?'https://www.amazon.com/dp/'+p.asin+'?tag=mywatermatch-20':'https://www.amazon.com/s?k='+encodeURIComponent(p.amz)+'&tag=mywatermatch-20')+'" target="_blank" rel="sponsored noopener">See it on Amazon</a>'+(p.asin?'':'<div class="src">Match the model name on Amazon to the one above.</div>')+'':'')+'<div class="src"><a href="/filter-reminder/">Set a reminder to change it</a></div></div>';
   h+='<div class="card"><h3>Filters that carry every claim you ticked</h3>';
   if(fit.length)h+=fit.map(card).join('');
   if(other.length)h+=(fit.length?'<p><b>'+(bud==='low'?'If you can spend more':'Cheaper options that also qualify')+':</b></p>':'<p>'+(bud==='low'?'Nothing in the low price range carries every claim you ticked. These do, and cost more:':'These carry every claim you ticked:')+'</p>')+other.map(card).join('');
