@@ -17,8 +17,14 @@ guide("microplastics/",
 <p>Studies use different methods, so counts from one study can't be lined up neatly against another. What the Columbia work showed is that the smallest particles, the ones most tests missed, make up most of the count.</p>
 
 <h2>What it means for your health</h2>
-<p>Nobody knows yet. In 2019 the World Health Organization reviewed the research on microplastics in drinking water, found no evidence that they were a health concern at the levels seen, and called for more research because the data was thin. The Columbia researchers note that nanoplastics are small enough to pass into the blood and reach organs, and that scientists are still studying what that does.</p>
-<p>Our view: when the risk is unknown and the steps to lower it are cheap, it's reasonable to take them.</p>
+<p>The science isn't conclusive yet. But independent researchers and health authorities are uneasy about how much plastic is now turning up in people's bodies, and some early findings are hard to ignore.</p>
+<ul>
+ <li><b>Heart and arteries:</b> In a 2024 study in the New England Journal of Medicine, doctors in Italy followed 257 people who had surgery to clear a neck artery. The 58% whose removed plaque held plastic particles were about 4.5 times as likely to have a heart attack or stroke, or to die, over the next three years or so. The authors note that this doesn't prove the plastic caused it.</li>
+ <li><b>Fertility, gut and lungs:</b> A 2024 University of California San Francisco review of 31 studies, mostly in animals, concluded that microplastics are suspected to harm reproductive, digestive and lung health. An earlier University of California report for California lawmakers found compelling evidence in animal studies that microplastics harm fertility.</li>
+ <li><b>Into the body:</b> The Columbia researchers behind the bottled water study note that nanoplastics are small enough to pass into the blood and reach organs.</li>
+ <li><b>World Health Organization:</b> In 2019 the WHO found no evidence of a health concern at the levels then measured in drinking water, but said the data was too thin to be sure and called for more research.</li>
+</ul>
+<p>Our view: when the risk is still being worked out and the steps to lower it are cheap, it's reasonable to take them.</p>
 
 <h2>Who regulates microplastics</h2>
 <p>No US agency sets a limit for microplastics in drinking water yet.</p>
@@ -48,6 +54,9 @@ guide("microplastics/",
 <ul class="srcs">
  <li><a href="https://news.columbia.edu/news/bottled-water-can-contain-hundreds-thousands-previously-uncounted-tiny-plastic-bits-study" target="_blank" rel="noopener">Columbia University on the 2024 PNAS bottled water study</a>: particle counts, nanoplastic share</li>
  <li><a href="https://www.npr.org/2019/08/22/753324757/who-study-finds-no-evidence-of-health-concerns-from-microplastics-in-drinking-wa" target="_blank" rel="noopener">NPR on the WHO's 2019 review</a> and <a href="https://www.who.int/publications/i/item/9789241516198" target="_blank" rel="noopener">the WHO report, Microplastics in drinking-water</a></li>
+ <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11009876/" target="_blank" rel="noopener">Marfella and others, New England Journal of Medicine, 2024</a>: plastic in artery plaque and heart attack, stroke and death</li>
+ <li><a href="https://www.sciencealert.com/microplastics-suspected-to-cause-fertility-gut-and-lung-issues-warns-new-review" target="_blank" rel="noopener">ScienceAlert on the 2024 UCSF review</a> (Environmental Science &amp; Technology)</li>
+ <li><a href="https://prhe.ucsf.edu/press-release/microplastics-can-harm-human-health-and-existing-national-policy-responses-are" target="_blank" rel="noopener">UCSF on the 2023 University of California report for California lawmakers</a></li>
  <li><a href="https://www.epa.gov/newsreleases/epa-takes-bold-action-ensure-drinking-water-safe-microplastics-pharmaceuticals-and" target="_blank" rel="noopener">EPA, April 2026: draft Contaminant Candidate List 6</a></li>
  <li><a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/microplastics.html" target="_blank" rel="noopener">California State Water Board: microplastics in drinking water</a> and <a href="https://calmatters.org/environment/2022/09/california-microplastics-testing-drinking-water-sources/" target="_blank" rel="noopener">CalMatters on the 2022 vote</a></li>
  <li><a href="https://www.sciencedaily.com/releases/2024/02/240228115326.htm" target="_blank" rel="noopener">ScienceDaily on the 2024 boiling study</a> (Environmental Science &amp; Technology Letters)</li>
